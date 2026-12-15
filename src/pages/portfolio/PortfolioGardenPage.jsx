@@ -13,7 +13,7 @@ import '../../styles/garden.css';
 function PortfolioGardenPage() {
   usePageMetadata({
     title: '后花园 | 刘唱',
-    description: '刘唱和 AI 一起做的四个网页小游戏和两部 AI 短片，点开就能玩、能看。',
+    description: '刘唱在鹅创营做的游戏和短片，包括《鹅羽鮨》试玩、《碧山》制作记录和《这一年》节选。',
   });
 
   return (

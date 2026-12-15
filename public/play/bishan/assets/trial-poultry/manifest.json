@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "assetId": "animal_hen",
+      "label": "母鸡",
+      "file": "hen_idle.webp",
+      "framePx": [
+        470,
+        585
+      ],
+      "pivotPx": [
+        276.375,
+        516.5
+      ],
+      "headYPx": 42.5,
+      "contactsPx": [
+        [
+          232.25,
+          542.0
+        ],
+        [
+          320.5,
+          491.0
+        ]
+      ],
+      "heightM": 0.5,
+      "renderOffsetM": 0.026899,
+      "groundContactRule": "Deepest resized row at alpha >= 128, or the lowest measured contact, whichever is lower; root unchanged.",
+      "orientation": "image_front_right",
+      "frames": 1,
+      "status": "internal_trial",
+      "userStyleAdopted": false,
+      "source": "01_即梦美术/第四批_鸡与雏鸡/individuals/hen/exports/hen_idle_3q_right_rgba_v1.png",
+      "sourceSubmitId": "6dbe236e-53be-4236-947d-3a2c53874893",
+      "sourceSha256": "a40bdc7593d8227deb0f13d4bac2add8a6b2ce3b5b3c487bc0b7563db4762ac1",
+      "sourceFramePx": [
+        940,
+        1170
+      ],
+      "sourceBytes": 746662,
+      "runtimeSha256": "2fc9f648766dad02f6449f5f4e3bc66f746bfaaa1d5dc55df38dd6be7d738f00",
+      "runtimeBytes": 144222,
+      "scale": 0.5
+    },
+    {
+      "assetId": "item_egg",
+      "label": "鸡蛋",
+      "file": "egg_idle.webp",
+      "framePx": [
+        215,
+        265
+      ],
+      "pivotPx": [
+        110.5,
+        231.0
+      ],
+      "headYPx": 42.5,
+      "contactsPx": [
+        [
+          110.5,
+          231.0
+        ]
+      ],
+      "heightM": 0.08,
+      "renderOffsetM": 0.0,
+      "groundContactRule": "Deepest resized row at alpha >= 128, or the lowest measured contact, whichever is lower; root unchanged.",
+      "orientation": "image_front_right",
+      "frames": 1,
+      "status": "internal_trial",
+      "userStyleAdopted": false,
+      "source": "01_即梦美术/第四批_鸡与雏鸡/individuals/egg/exports/egg_idle_3q_right_rgba_v1.png",
+      "sourceSubmitId": "6dbe236e-53be-4236-947d-3a2c53874893",
+      "sourceSha256": "4f529295d4a01788da7b79bc148be4d5dce48ab9e85279e7bb4c27158eab01fa",
+      "sourceFramePx": [
+        430,
+        530
+      ],
+      "sourceBytes": 116415,
+      "runtimeSha256": "ce393bef230391a2cb93bec7f59fef697409bf5741540101b749df09f725e0df",
+      "runtimeBytes": 22646,
+      "scale": 0.5
+    },
+    {
+      "assetId": "animal_chick",
+      "label": "雏鸡",
+      "file": "chick_idle.webp",
+      "framePx": [
+        335,
+        440
+      ],
+      "pivotPx": [
+        205.125,
+        377.25
+      ],
+      "headYPx": 38.0,
+      "contactsPx": [
+        [
+          161.25,
+          394.5
+        ],
+        [
+          249.0,
+          360.0
+        ]
+      ],
+      "heightM": 0.22,
+      "renderOffsetM": 0.011186,
+      "groundContactRule": "Deepest resized row at alpha >= 128, or the lowest measured contact, whichever is lower; root unchanged.",
+      "orientation": "image_front_right",
+      "frames": 1,
+      "status": "internal_trial",
+      "userStyleAdopted": false,
+      "source": "01_即梦美术/第四批_鸡与雏鸡/individuals/chick/exports/chick_idle_3q_right_rgba_v1.png",
+      "sourceSubmitId": "6dbe236e-53be-4236-947d-3a2c53874893",
+      "sourceSha256": "31204d6ff4a490c4f2f3255b3462845c73cc65f03467f4fe004c66a7de912612",
+      "sourceFramePx": [
+        670,
+        880
+      ],
+      "sourceBytes": 412603,
+      "runtimeSha256": "e707e123f58c01c7dcfaea1d0dd8fa6cdcf2b6b454164cbd65861ed42b6ee6c3",
+      "runtimeBytes": 81958,
+      "scale": 0.5
+    }
+  ]
+}

@@ -1,0 +1,1215 @@
+{
+  "version": 1,
+  "note": "可替换资产注册表。status: concept=概念参考（不导入）, approved=已批准可导入, placeholder=用占位。approved 且 file 能载入才用文件。图片只认真实 alpha 通道，不按底色抠图，也不按外接框拉伸；世界尺寸按 heightM 和 footY-headY 的像素高度换算，脚底锚点 footX/footY 是双脚接地中点（像素，左上为原点）。碰撞来自世界数据的占地格，不看图片透明区。 本机v4试装：仅?trialAssets=1启用char_boy/tex_wall/tex_floor三个internal_trial槽位；不改变approved或用户采用状态。",
+  "slots": [
+    {
+      "id": "char_boy",
+      "kind": "billboard",
+      "status": "placeholder",
+      "file": "assets/art/char_boy.png",
+      "label": "男",
+      "color": "#4a7fc1",
+      "heightM": 1.2,
+      "footX": 128,
+      "footY": 488,
+      "headY": 32,
+      "atlas": {
+        "frameW": 256,
+        "frameH": 512,
+        "cols": 1,
+        "rows": 1,
+        "anims": {
+          "idle": {
+            "from": 0,
+            "to": 0,
+            "fps": 1
+          },
+          "walk": {
+            "from": 0,
+            "to": 0,
+            "fps": 8
+          }
+        }
+      },
+      "facing": "billboard-y",
+      "alpha": "straight-png"
+    },
+    {
+      "id": "char_girl",
+      "kind": "billboard",
+      "status": "placeholder",
+      "file": "assets/art/char_girl.png",
+      "label": "女",
+      "color": "#d0607a",
+      "heightM": 1.2,
+      "footX": 128,
+      "footY": 488,
+      "headY": 32,
+      "atlas": {
+        "frameW": 256,
+        "frameH": 512,
+        "cols": 1,
+        "rows": 1,
+        "anims": {
+          "idle": {
+            "from": 0,
+            "to": 0,
+            "fps": 1
+          },
+          "walk": {
+            "from": 0,
+            "to": 0,
+            "fps": 8
+          }
+        }
+      },
+      "facing": "billboard-y",
+      "alpha": "straight-png"
+    },
+    {
+      "id": "char_cat",
+      "kind": "billboard",
+      "status": "placeholder",
+      "file": "assets/art/char_cat.png",
+      "label": "猫",
+      "color": "#e0a040",
+      "heightM": 0.45,
+      "footX": 128,
+      "footY": 236,
+      "headY": 30,
+      "atlas": {
+        "frameW": 256,
+        "frameH": 256,
+        "cols": 1,
+        "rows": 1,
+        "anims": {
+          "idle": {
+            "from": 0,
+            "to": 0,
+            "fps": 1
+          },
+          "walk": {
+            "from": 0,
+            "to": 0,
+            "fps": 8
+          }
+        }
+      },
+      "facing": "billboard-y",
+      "alpha": "straight-png"
+    },
+    {
+      "id": "tex_wall",
+      "kind": "texture",
+      "status": "placeholder",
+      "file": "assets/art/tex_wall.png",
+      "color": "#e8e1d2",
+      "tileM": 1.0,
+      "texturePx": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "tex_floor",
+      "kind": "texture",
+      "status": "placeholder",
+      "file": "assets/art/tex_floor.png",
+      "color": "#b99a72",
+      "tileM": 1.0,
+      "texturePx": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "tex_ground",
+      "kind": "texture",
+      "status": "placeholder",
+      "file": "assets/art/tex_ground.png",
+      "color": "#8fae6a",
+      "tileM": 2.0,
+      "texturePx": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "model_wall_seg",
+      "kind": "model",
+      "status": "placeholder",
+      "file": "assets/wall_seg.glb",
+      "color": "#e8e1d2",
+      "sizeM": [
+        1.0,
+        2.6,
+        0.15
+      ],
+      "anchor": "segment-center-bottom"
+    },
+    {
+      "id": "model_door",
+      "kind": "model",
+      "status": "placeholder",
+      "file": "assets/door_module.glb",
+      "color": "#6b4a30",
+      "sizeM": [
+        1.0,
+        2.6,
+        0.15
+      ],
+      "openingM": [
+        1.0,
+        2.1
+      ],
+      "anchor": "segment-center-bottom"
+    },
+    {
+      "id": "model_eave",
+      "kind": "model",
+      "status": "placeholder",
+      "file": "assets/eave_trim.glb",
+      "color": "#7d6a58",
+      "sizeM": [
+        1.0,
+        0.06,
+        0.6
+      ],
+      "anchor": "wall-top-outer"
+    },
+    {
+      "id": "model_stove",
+      "kind": "model",
+      "status": "placeholder",
+      "file": "assets/stove.glb",
+      "color": "#9b6b4a",
+      "sizeM": [
+        1.0,
+        0.9,
+        0.6
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": "model_table",
+      "kind": "model",
+      "status": "placeholder",
+      "file": "assets/table_wood.glb",
+      "color": "#a07848",
+      "sizeM": [
+        0.9,
+        0.75,
+        0.9
+      ],
+      "anchor": "bottom-center"
+    },
+    {
+      "id": "model_lamp",
+      "kind": "model",
+      "status": "placeholder",
+      "file": "assets/lamp.glb",
+      "color": "#555555",
+      "sizeM": [
+        0.3,
+        1.6,
+        0.3
+      ],
+      "anchor": "bottom-center",
+      "lightOffsetM": [
+        0,
+        1.5,
+        0
+      ]
+    },
+    {
+      "id": "ui_panel",
+      "kind": "ui",
+      "status": "placeholder",
+      "file": "assets/art/ui_panel.png",
+      "color": "#f3ead6"
+    }
+  ],
+  "internalTrials": {
+    "char_boy": {
+      "id": "char_boy",
+      "kind": "billboard",
+      "status": "internal_trial",
+      "file": "assets/art/char_boy_trial.png",
+      "label": "男",
+      "color": "#4a7fc1",
+      "heightM": 1.2,
+      "footX": 805.5,
+      "footY": 1731,
+      "headY": 300,
+      "atlas": {
+        "frameW": 1536,
+        "frameH": 2048,
+        "cols": 1,
+        "rows": 1,
+        "anims": {
+          "idle": {
+            "from": 0,
+            "to": 0,
+            "fps": 1
+          }
+        }
+      },
+      "facing": "billboard-y",
+      "alpha": "straight-png",
+      "user_style_adopted": false,
+      "source_sha256": "4e0007741bb2b257d799b8fa8aba90b8d417bb87019c82f204a63dd0c87578d0",
+      "renderOffsetY": 0.041,
+      "footContactsPx": [
+        [
+          670,
+          1778
+        ],
+        [
+          941,
+          1684
+        ]
+      ]
+    },
+    "tex_wall": {
+      "id": "tex_wall",
+      "kind": "texture",
+      "status": "internal_trial",
+      "file": "assets/art/wall_trial.png",
+      "color": "#e8e1d2",
+      "tileM": 1.0,
+      "texturePx": [
+        2048,
+        2048
+      ],
+      "user_style_adopted": false,
+      "source_sha256": "d11753bb60bc10bdb3086aba517195a9db7c5a291c93ff7629d82064bc9102a3",
+      "usage": "single wall face; start with one sample"
+    },
+    "tex_floor": {
+      "id": "tex_floor",
+      "kind": "texture",
+      "status": "internal_trial",
+      "file": "assets/art/wood_board_trial.png",
+      "color": "#b99a72",
+      "tileM": 1.0,
+      "texturePx": [
+        2048,
+        2048
+      ],
+      "user_style_adopted": false,
+      "source_sha256": "9a34b55a7c32e1b21aece08809955ff8177706ba4a160a1d568bb2d147f82119",
+      "usage": "one independent board surface; one sample; grain along board length"
+    }
+  },
+  "internalRuntimeTrials": {
+    "char_boy": {
+      "id": "char_boy",
+      "kind": "billboard",
+      "status": "internal_trial",
+      "file": "assets/runtime/char_boy_trial.webp",
+      "label": "男",
+      "color": "#4a7fc1",
+      "heightM": 1.2,
+      "footX": 402.75,
+      "footY": 865.5,
+      "headY": 150.0,
+      "atlas": {
+        "frameW": 768,
+        "frameH": 1024,
+        "cols": 1,
+        "rows": 1,
+        "anims": {
+          "idle": {
+            "from": 0,
+            "to": 0,
+            "fps": 1
+          }
+        }
+      },
+      "facing": "billboard-y",
+      "alpha": "straight-png",
+      "user_style_adopted": false,
+      "source_sha256": "4e0007741bb2b257d799b8fa8aba90b8d417bb87019c82f204a63dd0c87578d0",
+      "renderOffsetY": 0.041,
+      "footContactsPx": [
+        [
+          335.0,
+          889.0
+        ],
+        [
+          470.5,
+          842.0
+        ]
+      ],
+      "runtime_sha256": "869565d1c3f62566f2fe3e8e5d544b23e48cdc5cbcec6ede40e312035782d728",
+      "source_file": "assets/art/char_boy_trial.png"
+    },
+    "tex_wall": {
+      "id": "tex_wall",
+      "kind": "texture",
+      "status": "internal_trial",
+      "file": "assets/runtime/wall_trial.webp",
+      "color": "#e8e1d2",
+      "tileM": 1.0,
+      "texturePx": [
+        512,
+        512
+      ],
+      "user_style_adopted": false,
+      "source_sha256": "d11753bb60bc10bdb3086aba517195a9db7c5a291c93ff7629d82064bc9102a3",
+      "usage": "single wall face; start with one sample",
+      "runtime_sha256": "f7326f654ab6e7d9186beecb058cce77771523b780009024403fee201a507f94",
+      "source_file": "assets/art/wall_trial.png"
+    },
+    "tex_floor": {
+      "id": "tex_floor",
+      "kind": "texture",
+      "status": "internal_trial",
+      "file": "assets/runtime/wood_board_trial.webp",
+      "color": "#b99a72",
+      "tileM": 1.0,
+      "texturePx": [
+        512,
+        512
+      ],
+      "user_style_adopted": false,
+      "source_sha256": "9a34b55a7c32e1b21aece08809955ff8177706ba4a160a1d568bb2d147f82119",
+      "usage": "one independent board surface; one sample; grain along board length",
+      "runtime_sha256": "0a8b71034f8b88914db530768656ad405857c7fdf08db506c09f6fb508b318fc",
+      "source_file": "assets/art/wood_board_trial.png"
+    }
+  },
+  "walkCycleTrial": {
+    "id": "char_boy",
+    "kind": "billboard",
+    "status": "internal_trial",
+    "file": "assets/runtime/boy_walk_front_right_trial_atlas.webp",
+    "heightM": 1.2,
+    "footX": 201.375,
+    "footY": 432.75,
+    "headY": 75.0,
+    "user_style_adopted": false,
+    "renderOffsetY_trial": 0.06,
+    "floorSurfaceY_added_separately": true,
+    "alpha": "straight",
+    "atlas": {
+      "frameW": 384,
+      "frameH": 512,
+      "cols": 4,
+      "rows": 4,
+      "anims": {
+        "walk": {
+          "from": 0,
+          "to": 13,
+          "fps": 16
+        },
+        "idle": {
+          "from": 14,
+          "to": 14,
+          "fps": 1
+        }
+      }
+    },
+    "footContactsPx": [
+      [
+        167.5,
+        444.5
+      ],
+      [
+        235.25,
+        421.0
+      ]
+    ],
+    "frameContactsPx": [
+      {
+        "frame": 0,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              571.0,
+              1389.0
+            ],
+            "point_runtime_px": [
+              175.6923076923077,
+              427.3846153846154
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              838.5,
+              1400.0
+            ],
+            "point_runtime_px": [
+              258.0,
+              430.7692307692308
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 1,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              580.0,
+              1368.0
+            ],
+            "point_runtime_px": [
+              178.46153846153848,
+              420.92307692307696
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              813.5,
+              1400.0
+            ],
+            "point_runtime_px": [
+              250.30769230769232,
+              430.7692307692308
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 2,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              603.5,
+              1365.0
+            ],
+            "point_runtime_px": [
+              185.6923076923077,
+              420.0
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              807.0,
+              1398.0
+            ],
+            "point_runtime_px": [
+              248.30769230769232,
+              430.1538461538462
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 3,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              635.5,
+              1372.0
+            ],
+            "point_runtime_px": [
+              195.53846153846155,
+              422.1538461538462
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              801.0,
+              1395.0
+            ],
+            "point_runtime_px": [
+              246.46153846153848,
+              429.2307692307692
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 4,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              658.0,
+              1383.0
+            ],
+            "point_runtime_px": [
+              202.46153846153848,
+              425.53846153846155
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              795.0,
+              1391.0
+            ],
+            "point_runtime_px": [
+              244.61538461538464,
+              428.0
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 5,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              668.5,
+              1399.0
+            ],
+            "point_runtime_px": [
+              205.6923076923077,
+              430.4615384615385
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              701.5,
+              1393.0
+            ],
+            "point_runtime_px": [
+              215.84615384615387,
+              428.61538461538464
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left",
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 6,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              665.0,
+              1427.0
+            ],
+            "point_runtime_px": [
+              204.6153846153846,
+              439.0769230769231
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              701.5,
+              1420.0
+            ],
+            "point_runtime_px": [
+              215.84615384615387,
+              436.92307692307696
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 7,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              645.0,
+              1457.0
+            ],
+            "point_runtime_px": [
+              198.46153846153848,
+              448.3076923076923
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              753.0,
+              1341.0
+            ],
+            "point_runtime_px": [
+              231.6923076923077,
+              412.61538461538464
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 8,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              629.0,
+              1458.0
+            ],
+            "point_runtime_px": [
+              193.53846153846155,
+              448.61538461538464
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              759.5,
+              1316.0
+            ],
+            "point_runtime_px": [
+              233.6923076923077,
+              404.92307692307696
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 9,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              625.5,
+              1457.0
+            ],
+            "point_runtime_px": [
+              192.46153846153848,
+              448.3076923076923
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              781.0,
+              1313.0
+            ],
+            "point_runtime_px": [
+              240.30769230769232,
+              404.0
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 10,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              621.5,
+              1454.0
+            ],
+            "point_runtime_px": [
+              191.23076923076925,
+              447.3846153846154
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              812.5,
+              1319.0
+            ],
+            "point_runtime_px": [
+              250.0,
+              405.84615384615387
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 11,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              616.0,
+              1451.0
+            ],
+            "point_runtime_px": [
+              189.53846153846155,
+              446.4615384615385
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              841.0,
+              1329.0
+            ],
+            "point_runtime_px": [
+              258.7692307692308,
+              408.92307692307696
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 12,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              603.0,
+              1442.0
+            ],
+            "point_runtime_px": [
+              185.53846153846155,
+              443.69230769230774
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              862.0,
+              1343.0
+            ],
+            "point_runtime_px": [
+              265.2307692307692,
+              413.2307692307692
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 13,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              584.0,
+              1426.0
+            ],
+            "point_runtime_px": [
+              179.6923076923077,
+              438.7692307692308
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              860.0,
+              1369.0
+            ],
+            "point_runtime_px": [
+              264.61538461538464,
+              421.2307692307692
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 14,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              547.0,
+              1445.0
+            ],
+            "point_runtime_px": [
+              168.30769230769232,
+              444.61538461538464
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              764.5,
+              1368.0
+            ],
+            "point_runtime_px": [
+              235.23076923076925,
+              420.92307692307696
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left",
+          "screen_right"
+        ]
+      }
+    ],
+    "renderOffsetY": 0.06,
+    "direction": "image_front_right",
+    "strideM_trial": 0.61,
+    "entryFrame": 5
+  },
+  "boyFacingTrials": {
+    "image_front_left": {
+      "id": "char_boy",
+      "kind": "billboard",
+      "file": "assets/runtime/boy_left_walk_240.webp",
+      "heightM": 1.2,
+      "direction": "image_front_left",
+      "footX": 111.6015625,
+      "footY": 269.140625,
+      "headY": 39.13669064748201,
+      "renderOffsetY": 0.08,
+      "footContactsPx": [
+        [
+          95.546875,
+          257.1875
+        ],
+        [
+          127.65625,
+          281.09375
+        ]
+      ],
+      "visibleSoleY": [
+        272.518,
+        271.079,
+        269.64,
+        272.518,
+        271.942,
+        270.791,
+        269.64,
+        268.489,
+        267.338,
+        268.489,
+        272.518,
+        277.122,
+        280.0,
+        281.439,
+        280.863,
+        280.288,
+        280.863,
+        283.741,
+        286.906,
+        286.619,
+        285.468,
+        284.317,
+        282.878,
+        281.727,
+        280.288,
+        278.561,
+        277.122,
+        275.971,
+        274.82,
+        273.381,
+        280.863
+      ],
+      "naturalContactShadows": false,
+      "stanceFrames": [
+        1,
+        12,
+        13,
+        28,
+        29
+      ],
+      "entryFrame": 1,
+      "strideM_trial": 0.79,
+      "atlas": {
+        "frameW": 240,
+        "frameH": 320,
+        "cols": 5,
+        "rows": 7,
+        "anims": {
+          "idle": {
+            "from": 30,
+            "to": 30,
+            "fps": 1
+          },
+          "walk": {
+            "from": 0,
+            "to": 29,
+            "fps": 28.846153846153847
+          }
+        }
+      },
+      "runtime_sha256": "6be33c8dff9e2df97326bf77e3955c36fb48dc6a89e4b6e54dc52643e3bf2198",
+      "source_atlas_sha256": "f876e4691dc3dd1e49e4b6be8e3b04bf75ca410433cb9f9ff9a5ce6e6fc45cca",
+      "source_frames": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "idleFallback": {
+        "id": "char_boy",
+        "kind": "billboard",
+        "file": "assets/runtime/boy_idle_front_left.webp",
+        "heightM": 1.2,
+        "direction": "image_front_left",
+        "footX": 357.125,
+        "footY": 861.25,
+        "headY": 125.5,
+        "renderOffsetY": 0.063,
+        "footContactsPx": [
+          [
+            305.75,
+            823
+          ],
+          [
+            408.5,
+            899.5
+          ]
+        ],
+        "atlas": {
+          "frameW": 768,
+          "frameH": 1024,
+          "cols": 1,
+          "rows": 1,
+          "anims": {
+            "idle": {
+              "from": 0,
+              "to": 0,
+              "fps": 1
+            }
+          }
+        },
+        "source_sha256": "43527274de8ca67fcfff6946763703fc0a642218b3f11969c20ec5bf56b9b81d",
+        "runtime_sha256": "8388a0db2774c022aafed172624f6181907c3c3369d5537dd39313916479b321"
+      }
+    },
+    "image_back": {
+      "id": "char_boy",
+      "kind": "billboard",
+      "file": "assets/runtime/boy_back_walk_240.webp",
+      "heightM": 1.2,
+      "direction": "image_back",
+      "footX": 120.28776978417267,
+      "footY": 274.24460431654677,
+      "headY": 47.48201438848922,
+      "renderOffsetY": 0.015,
+      "footContactsPx": [
+        [
+          102.73381294964028,
+          274.24460431654677
+        ],
+        [
+          137.84172661870505,
+          274.24460431654677
+        ]
+      ],
+      "visibleSoleY": [
+        272.518,
+        273.094,
+        273.669,
+        272.806,
+        271.367,
+        270.791,
+        270.791,
+        268.489,
+        265.899,
+        263.885,
+        265.612,
+        267.05,
+        268.489,
+        269.928,
+        271.079,
+        271.942,
+        272.806,
+        273.094,
+        272.518,
+        271.367,
+        270.504,
+        270.216,
+        269.353,
+        266.475,
+        263.022,
+        264.173,
+        265.612,
+        267.05,
+        268.489,
+        269.928,
+        270.791,
+        274.245
+      ],
+      "naturalContactShadows": false,
+      "stanceFrames": [
+        0,
+        1,
+        14,
+        15,
+        29,
+        30
+      ],
+      "entryFrame": 1,
+      "strideM_trial": 0.76,
+      "atlas": {
+        "frameW": 240,
+        "frameH": 320,
+        "cols": 5,
+        "rows": 7,
+        "anims": {
+          "idle": {
+            "from": 31,
+            "to": 31,
+            "fps": 1
+          },
+          "walk": {
+            "from": 0,
+            "to": 30,
+            "fps": 29.807692307692307
+          }
+        }
+      },
+      "runtime_sha256": "119747a244533f052f11ee7afdc38ed1755b2b5b60f48ec13859ecbe7d82b2de",
+      "source_atlas_sha256": "8c91ee7de2e98f3eda67a3ba92e80022cdfd2f7e5ccc57bf3c9b6be0d9e4d897",
+      "source_frames": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ]
+    }
+  }
+}

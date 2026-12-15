@@ -830,6 +830,14 @@
 }
 
 .portfolio-page--newsroom .portfolio-project-card__media--phone { width: min(100%, 228px); }
+.portfolio-page--newsroom .portfolio-project-card.portfolio-project-card--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+.portfolio-page--newsroom .portfolio-project-card.portfolio-project-card--text .portfolio-project-card__content {
+  max-width: 860px;
+  padding-inline: 0;
+  border-inline: 0;
+}
 .portfolio-page--newsroom .portfolio-project-card__media figcaption { text-shadow: none; }
 .portfolio-page--newsroom .portfolio-project-card__asset-pending { background: #2a2b2d; }
 .portfolio-page--newsroom .portfolio-project-card__media > a:hover img { transform: none; opacity: 0.92; }

@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "assetId": "animal_hen",
+  "status": "internal_trial",
+  "actualFrames": true,
+  "fallback": "nearest_provided",
+  "sourceSHA256": "5231815f5c4df35a740e51a110659e21d153266d4727797fbca358d6e8cfb69f",
+  "runtimeSHA256": "ea3a0d585e9774a846ee67f6235531189cdf2fd79923d9cfc7289b4a05892c18",
+  "sourceManifest": "/Users/liuchang/Desktop/鹅创营/W8作业/碧山/制作协作/01_即梦美术/母鸡迈步/资产清单.json",
+  "directions": [
+    {
+      "orientation": "image_front_right",
+      "file": "hen-walk-3q-right.webp",
+      "framePx": [
+        256,
+        256
+      ],
+      "cols": 4,
+      "rows": 13,
+      "metersPerPixel": 0.002329026187570453,
+      "strideM": 0.19951812512585848,
+      "idleFrame": 4,
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "frames": [
+        {
+          "cell": 0,
+          "sourceFrame": 46,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              132.14814814814815,
+              236.74074074074073
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 1,
+          "sourceFrame": 47,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              130.66666666666666,
+              236.14814814814812
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 2,
+          "sourceFrame": 48,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              129.1851851851852,
+              235.85185185185185
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 3,
+          "sourceFrame": 49,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              127.7037037037037,
+              235.55555555555554
+            ],
+            [
+              187.85185185185185,
+              224.29629629629628
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 4,
+          "sourceFrame": 50,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              126.22222222222221,
+              235.25925925925924
+            ],
+            [
+              186.5185185185185,
+              224.29629629629628
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 5,
+          "sourceFrame": 51,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              125.03703703703702,
+              234.96296296296296
+            ],
+            [
+              184.88888888888889,
+              223.7037037037037
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 6,
+          "sourceFrame": 52,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              123.55555555555554,
+              234.66666666666666
+            ],
+            [
+              184.0,
+              223.7037037037037
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 7,
+          "sourceFrame": 53,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              122.07407407407406,
+              234.37037037037035
+            ],
+            [
+              182.2222222222222,
+              223.1111111111111
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 8,
+          "sourceFrame": 54,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              120.59259259259258,
+              233.77777777777777
+            ],
+            [
+              180.74074074074073,
+              222.8148148148148
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 9,
+          "sourceFrame": 55,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              119.1111111111111,
+              233.48148148148147
+            ],
+            [
+              179.55555555555554,
+              222.5185185185185
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 10,
+          "sourceFrame": 56,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              117.62962962962962,
+              232.88888888888889
+            ],
+            [
+              178.07407407407408,
+              221.92592592592592
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 11,
+          "sourceFrame": 57,
+          "support": "both",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              115.7037037037037,
+              232.59259259259258
+            ],
+            [
+              176.59259259259258,
+              221.92592592592592
+            ]
+          ],
+          "contactFeet": [
+            "near",
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 12,
+          "sourceFrame": 58,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              173.92592592592592,
+              221.33333333333331
+            ]
+          ],
+          "contactFeet": [
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 13,
+          "sourceFrame": 59,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              172.44444444444443,
+              220.74074074074073
+            ]
+          ],
+          "contactFeet": [
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 14,
+          "sourceFrame": 60,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              171.25925925925924,
+              220.74074074074073
+            ]
+          ],
+          "contactFeet": [
+            "far"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 15,
+          "sourceFrame": 61,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 16,
+          "sourceFrame": 62,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 17,
+          "sourceFrame": 63,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 18,
+          "sourceFrame": 64,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 19,
+          "sourceFrame": 65,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 20,
+          "sourceFrame": 66,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 21,
+          "sourceFrame": 67,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 22,
+          "sourceFrame": 68,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 23,
+          "sourceFrame": 69,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 24,
+          "sourceFrame": 70,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 25,
+          "sourceFrame": 71,
+          "support": "far",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 26,
+          "sourceFrame": 72,
+          "support": "transfer_near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 27,
+          "sourceFrame": 73,
+          "support": "transfer_near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 28,
+          "sourceFrame": 74,
+          "support": "transfer_near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 29,
+          "sourceFrame": 75,
+          "support": "transfer_near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [],
+          "contactFeet": [],
+          "contactKnown": false
+        },
+        {
+          "cell": 30,
+          "sourceFrame": 76,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              160.29629629629628,
+              243.85185185185185
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 31,
+          "sourceFrame": 77,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              158.8148148148148,
+              243.25925925925924
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 32,
+          "sourceFrame": 78,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              157.33333333333331,
+              242.96296296296296
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 33,
+          "sourceFrame": 79,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              156.14814814814815,
+              242.66666666666666
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 34,
+          "sourceFrame": 80,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              154.66666666666666,
+              242.37037037037035
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 35,
+          "sourceFrame": 81,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              153.33333333333331,
+              242.07407407407405
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 36,
+          "sourceFrame": 82,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              152.0,
+              241.48148148148147
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 37,
+          "sourceFrame": 83,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              150.5185185185185,
+              241.18518518518516
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 38,
+          "sourceFrame": 84,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              149.33333333333331,
+              240.88888888888889
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 39,
+          "sourceFrame": 85,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              147.85185185185185,
+              240.29629629629628
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 40,
+          "sourceFrame": 86,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              146.37037037037035,
+              240.0
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 41,
+          "sourceFrame": 87,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              145.1851851851852,
+              239.7037037037037
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 42,
+          "sourceFrame": 88,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              143.7037037037037,
+              239.1111111111111
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 43,
+          "sourceFrame": 89,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              142.22222222222223,
+              238.8148148148148
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 44,
+          "sourceFrame": 90,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              140.88888888888889,
+              238.5185185185185
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 45,
+          "sourceFrame": 91,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              139.55555555555554,
+              237.92592592592592
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 46,
+          "sourceFrame": 92,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              138.07407407407408,
+              237.62962962962962
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 47,
+          "sourceFrame": 93,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              136.59259259259258,
+              237.33333333333331
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 48,
+          "sourceFrame": 94,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              134.96296296296296,
+              237.037037037037
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        },
+        {
+          "cell": 49,
+          "sourceFrame": 95,
+          "support": "near",
+          "pivotPx": [
+            146.638,
+            230.089
+          ],
+          "renderOffsetM": 0.026899,
+          "contactsPx": [
+            [
+              133.33333333333331,
+              236.44444444444443
+            ]
+          ],
+          "contactFeet": [
+            "near"
+          ],
+          "contactKnown": true
+        }
+      ]
+    }
+  ]
+}

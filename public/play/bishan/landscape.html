@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>碧山</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#272d28}
+body{--top:env(safe-area-inset-top,0px);--right:env(safe-area-inset-right,0px);
+  --bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);
+  --view-w:calc(100dvw - var(--left) - var(--right));--view-h:calc(100dvh - var(--top) - var(--bottom))}
+iframe{position:absolute;inset:var(--top) auto auto var(--left);width:var(--view-w);height:var(--view-h);border:0}
+@media(orientation:portrait){
+  iframe{inset:auto;left:calc(var(--left) + var(--view-w) / 2);top:calc(var(--top) + var(--view-h) / 2);
+    width:var(--view-h);height:var(--view-w);transform:translate(-50%,-50%) rotate(90deg)}
+}
+</style>
+</head>
+<body>
+<iframe title="碧山横屏游戏" allow="autoplay; fullscreen"></iframe>
+<script>
+const game = new URL('index.html', location.href);
+game.search = location.search;
+game.hash = location.hash;
+game.searchParams.set('landscapeFrame', '1');
+document.querySelector('iframe').src = game;
+</script>
+</body>
+</html>

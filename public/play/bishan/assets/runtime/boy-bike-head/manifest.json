@@ -1,0 +1,83 @@
+[
+  {
+    "direction": "image_front_right",
+    "asset": "assets/runtime/boy-bike-head/front-right.webp",
+    "source": "assets/runtime/boy_walk_front_right_trial_atlas.webp",
+    "sourceSha256": "9940a5c383b266bfaa4f3295ee3fe403506daed7daf9dbefe6d8b5dbfeb8e1f1",
+    "frame": 14,
+    "sourceAtlasXY": [
+      768,
+      1536
+    ],
+    "cutBox": [
+      105,
+      70,
+      268,
+      237
+    ],
+    "pixelSize": [
+      163,
+      167
+    ],
+    "anchorPx": [
+      100,
+      161
+    ],
+    "metersPerPixel": 0.0033542976939203353,
+    "sha256": "d2d93c1e4186042da0d4f56b72fbf4873bcd68d0a4207d36017b5f8d0d7bb541"
+  },
+  {
+    "direction": "image_front_left",
+    "asset": "assets/runtime/boy-bike-head/front-left.webp",
+    "source": "assets/runtime/boy_left_walk_240.webp",
+    "sourceSha256": "b777c1abea9f3d6781b341d49137063fd7667d59f21d6cd72cd03d85ffd6d272",
+    "frame": 30,
+    "sourceAtlasXY": [
+      0,
+      1920
+    ],
+    "cutBox": [
+      77,
+      34,
+      185,
+      152
+    ],
+    "pixelSize": [
+      108,
+      118
+    ],
+    "anchorPx": [
+      44,
+      112
+    ],
+    "metersPerPixel": 0.005217302057802225,
+    "sha256": "5f2e0add22f0cda433a1ea813b13d65973d062c1da07d4244a26933180c3e89f"
+  },
+  {
+    "direction": "image_back",
+    "asset": "assets/runtime/boy-bike-head/back.webp",
+    "source": "assets/runtime/boy_back_walk_240.webp",
+    "sourceSha256": "d028b50e585338ed4331c6fc852a77bbdb4fc47f688f6760a823da807043e6d7",
+    "frame": 31,
+    "sourceAtlasXY": [
+      240,
+      1920
+    ],
+    "cutBox": [
+      71,
+      43,
+      173,
+      151
+    ],
+    "pixelSize": [
+      102,
+      108
+    ],
+    "anchorPx": [
+      51,
+      102
+    ],
+    "metersPerPixel": 0.005291878172588833,
+    "sha256": "b9354a073e27e2090fb30a9ce48e1cdda0d09da8eb91c8d391687468a5d6016b"
+  }
+]

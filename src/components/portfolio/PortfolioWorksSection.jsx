@@ -48,8 +48,12 @@ function PortfolioWorksSection({ works }) {
           const cover = <img src={work.screenshot} alt={work.screenshotAlt ?? `${work.title} 产品截图`} loading="lazy" />;
 
           return (
-            <article key={work.title} className="portfolio-project-card">
-              <figure className={mediaClass}>
+            <article
+              id={work.id}
+              key={work.title}
+              className={work.hideMedia ? 'portfolio-project-card portfolio-project-card--text' : 'portfolio-project-card'}
+            >
+              {!work.hideMedia && <figure className={mediaClass}>
                 {!work.screenshot && (
                   <div className="portfolio-project-card__asset-pending">
                     <span>项目视觉素材待补</span>
@@ -78,7 +82,7 @@ function PortfolioWorksSection({ works }) {
                 {work.screenshot && work.href && gallery.length === 0 && (
                   <WorkLink href={work.href} aria-label={`查看 ${work.title}`}>
                     {cover}
-                    <span>{work.mediaLabel && linkKind(work.href) === 'route' ? work.mediaLabel : `查看产品 ${arrow}`}</span>
+                    <span>{work.mediaLabel ?? `查看产品 ${arrow}`}</span>
                   </WorkLink>
                 )}
                 {work.screenshot && !work.href && (
@@ -88,7 +92,7 @@ function PortfolioWorksSection({ works }) {
                   </div>
                 )}
                 <figcaption>项目 {String(index + 1).padStart(2, '0')} · {work.subtitle}</figcaption>
-              </figure>
+              </figure>}
 
               <div className="portfolio-project-card__content">
                 <div className="portfolio-project-card__title">
@@ -136,7 +140,7 @@ function PortfolioWorksSection({ works }) {
                     <WorkLink className="portfolio-project-card__link" href={work.href}>
                       {work.actionLabel} <span aria-hidden="true">{arrow}</span>
                     </WorkLink>
-                  ) : (
+                  ) : work.actionLabel && (
                     <span className="portfolio-project-card__link portfolio-project-card__link--disabled">{work.actionLabel}</span>
                   )}
                 </div>

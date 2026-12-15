@@ -80,9 +80,9 @@ describe('Portfolio 详情页回退入口', () => {
   test('每个项目都先交代角色、取舍和要说明的限制', () => {
     renderDetailPage(<PortfolioWorksPage />);
 
-    expect(screen.getAllByText('我的角色')).toHaveLength(9);
-    expect(screen.getAllByText('我的取舍')).toHaveLength(9);
-    expect(screen.getAllByText('要说明的')).toHaveLength(9);
+    expect(screen.getAllByText('我的角色')).toHaveLength(13);
+    expect(screen.getAllByText('我的取舍')).toHaveLength(13);
+    expect(screen.getAllByText('要说明的')).toHaveLength(13);
     expect(screen.getByText('团队实践')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '查看 灵溪大院：高玫对话' }))
       .toHaveAttribute('href', 'http://47.103.122.202:8799/?invite=lingxi2026');
@@ -99,5 +99,15 @@ describe('Portfolio 详情页回退入口', () => {
     expect(screen.getByText(/页面没有接模型，示例依据摘要拟写/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '查看 B 站学习助手' })).toHaveAttribute('href', '/play/bili/index.html');
     expect(screen.getByRole('link', { name: '查看 B 站学习助手：选课表' })).toHaveAttribute('href', '/play/bili/course.html');
+  });
+
+  test('新增值周和采写案例，专访可以打开公开原文', () => {
+    renderDetailPage(<PortfolioWorksPage />);
+
+    expect(screen.getByRole('heading', { name: /轻鹅易举美食街/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /微信小微隐私研究/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /用 AI 做个人作品网站/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /阅读人民日报客户端原文/ }))
+      .toHaveAttribute('href', 'https://www.peopleapp.com/column/30047133626-500005868009');
   });
 });

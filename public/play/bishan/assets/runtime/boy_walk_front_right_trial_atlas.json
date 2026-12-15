@@ -1,0 +1,1562 @@
+{
+  "asset_id": "char_boy_walk_front_right",
+  "version": "V01_native_cycle_trial_1",
+  "user_style_adopted": false,
+  "source_video": "originals/V01_walk_in_place/d485c093-4eea-41d0-831f-eb27fc2dc8d2_video_1.mp4",
+  "source_video_sha256": "1811a2e98f83d0e560efc9f23384fa9ed407a7d9d08c3c708604d9d52a05dc5d",
+  "source_video_frames": 97,
+  "source_video_first_pts_sec": 0.0,
+  "source_video_last_pts_sec": 4.0,
+  "source_frame_indices": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+  ],
+  "source_period_next_start_frame": 57,
+  "source_period_seconds": 0.5833333333333333,
+  "source_frame_timing_ms": [
+    33.333333333333215,
+    50.00000000000004,
+    33.333333333333435,
+    49.99999999999982,
+    33.333333333333435,
+    49.99999999999982,
+    33.333333333333655,
+    49.99999999999982,
+    33.333333333333215,
+    50.00000000000027,
+    33.333333333333215,
+    49.99999999999982,
+    33.333333333333655,
+    49.99999999999982
+  ],
+  "trial_playback_fps": 16,
+  "trial_period_seconds": 0.875,
+  "playback_note": "原PTS GIF约0.583秒一周期；16FPS预览仅变更帧显示时长至0.875秒，无插帧或新姿态。",
+  "native_frame_size": [
+    1248,
+    1664
+  ],
+  "runtime_frame_size": [
+    384,
+    512
+  ],
+  "scale": [
+    0.3076923076923077,
+    0.3076923076923077
+  ],
+  "atlas": {
+    "file": "boy_walk_front_right_trial_atlas.webp",
+    "cols": 4,
+    "rows": 4,
+    "frameW": 384,
+    "frameH": 512,
+    "walk": {
+      "from": 0,
+      "to": 13,
+      "fps": 16
+    },
+    "idle": {
+      "from": 14,
+      "to": 14,
+      "fps": 1
+    }
+  },
+  "direction": "image_front_right",
+  "world_direction_mapping": null,
+  "per_frame_translation_applied": false,
+  "per_frame_scaling_applied": false,
+  "RGB_processing": "Native RGBA RGB samples equal source decoded PNG; alpha only modified. Runtime uses uniform Lanczos scale and lossless WebP encoding.",
+  "normal_speed_subjective_review_done": false,
+  "inspection_scope": "逐帧接触表、选定原帧与边缘图；可播放预览待主控/玩家主观审看。",
+  "credits_added_by_processing": 0,
+  "frames": [
+    {
+      "source_frame": 43,
+      "source_pts_sec": 1.8,
+      "source_file": "qa/V01_recovered/f043.png",
+      "source_frame_sha256": "91f5b43a148aabe04e09ab4b24e2d9d0332fd86ac4384caa5a2777f299c2e8d1",
+      "native_rgba_sha256": "beddd7d0074c605b2a2180d292589ac15de1d8b604065e6dcd32353108f7e63c",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        416,
+        227,
+        981,
+        1401
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_00.png",
+      "runtime_sha256": "8c7d17665896255fdf8dc8e8a1b6d0f1ebc955ba5f6f93dd71e116c623975576",
+      "support_phase_visual": [
+        "screen_right"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            571.0,
+            1389.0
+          ],
+          "point_runtime_px": [
+            175.6923076923077,
+            427.3846153846154
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            838.5,
+            1400.0
+          ],
+          "point_runtime_px": [
+            258.0,
+            430.7692307692308
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 33.333333333333215
+    },
+    {
+      "source_frame": 44,
+      "source_pts_sec": 1.8333333333333333,
+      "source_file": "qa/V01_recovered/f044.png",
+      "source_frame_sha256": "ee985e46a1bb22ff96c5f8356ce35bdbd49814a9e1bdced4931e3070c705e000",
+      "native_rgba_sha256": "f67f768f12a3358058aae09161fa69bde180a21fe69a8e035c4fa6e09362b77a",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        420,
+        239,
+        1013,
+        1401
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_01.png",
+      "runtime_sha256": "e9d68902163ec37af6b0b012868dcf67b1a4cbeeef3d38ef1bf8b45a8aea855c",
+      "support_phase_visual": [
+        "screen_right"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            580.0,
+            1368.0
+          ],
+          "point_runtime_px": [
+            178.46153846153848,
+            420.92307692307696
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            813.5,
+            1400.0
+          ],
+          "point_runtime_px": [
+            250.30769230769232,
+            430.7692307692308
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 50.00000000000004
+    },
+    {
+      "source_frame": 45,
+      "source_pts_sec": 1.8833333333333333,
+      "source_file": "qa/V01_recovered/f045.png",
+      "source_frame_sha256": "e912cc41397982dff728061ee516e21b6d7edde9a79185810273fba0a645fd33",
+      "native_rgba_sha256": "58d8ad899ff3da30c344c37b85cd168a16c6c208eff85a42787e7b2a46fa02e6",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        426,
+        253,
+        1029,
+        1399
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_02.png",
+      "runtime_sha256": "6813f0dec0da4f3958cfe3c433ec7f5c19d1b78f492877eba057dc705b318fc5",
+      "support_phase_visual": [
+        "screen_right"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            603.5,
+            1365.0
+          ],
+          "point_runtime_px": [
+            185.6923076923077,
+            420.0
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            807.0,
+            1398.0
+          ],
+          "point_runtime_px": [
+            248.30769230769232,
+            430.1538461538462
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 33.333333333333435
+    },
+    {
+      "source_frame": 46,
+      "source_pts_sec": 1.9166666666666667,
+      "source_file": "qa/V01_recovered/f046.png",
+      "source_frame_sha256": "818402e048c4bb47c8b9673c669d77543b069632fd0422489902310f041f3705",
+      "native_rgba_sha256": "7b1ed74760d24896adaaa1bdf84a779ebd8003e881345e6742ef56aef07647a6",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        394,
+        252,
+        1031,
+        1396
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_03.png",
+      "runtime_sha256": "e4965356a35ec72ef0ca4378749252e563193c4067d862b49b4c6dd38647561e",
+      "support_phase_visual": [
+        "screen_right"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            635.5,
+            1372.0
+          ],
+          "point_runtime_px": [
+            195.53846153846155,
+            422.1538461538462
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            801.0,
+            1395.0
+          ],
+          "point_runtime_px": [
+            246.46153846153848,
+            429.2307692307692
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 49.99999999999982
+    },
+    {
+      "source_frame": 47,
+      "source_pts_sec": 1.9666666666666666,
+      "source_file": "qa/V01_recovered/f047.png",
+      "source_frame_sha256": "ec4eb3cb98074eeee03d58c885ae0de6329e380ceaf282c07d19a1afb230bfc1",
+      "native_rgba_sha256": "4adca4ed4e5edf33c82930a524849804308c95cf9ed0b50bc78a82f7c88f88cb",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        361,
+        245,
+        1020,
+        1392
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_04.png",
+      "runtime_sha256": "b2612289e221f5ba34d9f78f6933b00ea54322f1b3085ba8911290aa170dd985",
+      "support_phase_visual": [
+        "screen_right"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            658.0,
+            1383.0
+          ],
+          "point_runtime_px": [
+            202.46153846153848,
+            425.53846153846155
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            795.0,
+            1391.0
+          ],
+          "point_runtime_px": [
+            244.61538461538464,
+            428.0
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 33.333333333333435
+    },
+    {
+      "source_frame": 48,
+      "source_pts_sec": 2.0,
+      "source_file": "qa/V01_recovered/f048.png",
+      "source_frame_sha256": "0566d819278a136f7ca89c878d078bb32f8a41f643de189942df0a3f85e818bd",
+      "native_rgba_sha256": "3cb11d4127c7c43857ec6b37431c439418d24bdb48609bdd7c51744d225c3411",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        342,
+        236,
+        1007,
+        1400
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_05.png",
+      "runtime_sha256": "49c2ad00686cba73ae1be74e8cd56447f97c698f749558cdad597f0f4c3a19fa",
+      "support_phase_visual": [
+        "screen_left",
+        "screen_right"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            668.5,
+            1399.0
+          ],
+          "point_runtime_px": [
+            205.6923076923077,
+            430.4615384615385
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            701.5,
+            1393.0
+          ],
+          "point_runtime_px": [
+            215.84615384615387,
+            428.61538461538464
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 49.99999999999982
+    },
+    {
+      "source_frame": 49,
+      "source_pts_sec": 2.05,
+      "source_file": "qa/V01_recovered/f049.png",
+      "source_frame_sha256": "1acad4222f70651667054eecf2adbcf083e52f32f73276be89e70c12ab540611",
+      "native_rgba_sha256": "e3fc484289b3916846a831704e78e0f93b8f47b566c16da1adfd7fbf6c79bbf1",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        334,
+        231,
+        997,
+        1428
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_06.png",
+      "runtime_sha256": "02bf44b87873b99493b3a99a529ede44492dbfb9709b538838ed1f8fe153d004",
+      "support_phase_visual": [
+        "screen_left"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            665.0,
+            1427.0
+          ],
+          "point_runtime_px": [
+            204.6153846153846,
+            439.0769230769231
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            701.5,
+            1420.0
+          ],
+          "point_runtime_px": [
+            215.84615384615387,
+            436.92307692307696
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 33.333333333333655
+    },
+    {
+      "source_frame": 50,
+      "source_pts_sec": 2.0833333333333335,
+      "source_file": "qa/V01_recovered/f050.png",
+      "source_frame_sha256": "57b1dfab7807798b39049fb915518a6db2dfd7ca962601586f81eb7a053efbff",
+      "native_rgba_sha256": "c6b25ac8f528f21a635e87ec877698bfe36d883b66851618685805975f8490be",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        335,
+        233,
+        991,
+        1458
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_07.png",
+      "runtime_sha256": "a2479a7927ab08deaee020ea15ef004b4a6b31963ea75542a5970be633dc4cd9",
+      "support_phase_visual": [
+        "screen_left"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            645.0,
+            1457.0
+          ],
+          "point_runtime_px": [
+            198.46153846153848,
+            448.3076923076923
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            753.0,
+            1341.0
+          ],
+          "point_runtime_px": [
+            231.6923076923077,
+            412.61538461538464
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 49.99999999999982
+    },
+    {
+      "source_frame": 51,
+      "source_pts_sec": 2.1333333333333333,
+      "source_file": "qa/V01_recovered/f051.png",
+      "source_frame_sha256": "5891074da6498edae4346d9cb0c2166f010cccafcc97f9cfa5e496d700417787",
+      "native_rgba_sha256": "67748c7a9dd57e553b2e072afb9cc3408adafb2a39e4eee8520c5df3088826d2",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        354,
+        244,
+        985,
+        1459
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_08.png",
+      "runtime_sha256": "7a6fb64b3ff86965fc7cc90b56c9083dd99f4703d915932945c3ac59889a052f",
+      "support_phase_visual": [
+        "screen_left"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            629.0,
+            1458.0
+          ],
+          "point_runtime_px": [
+            193.53846153846155,
+            448.61538461538464
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            759.5,
+            1316.0
+          ],
+          "point_runtime_px": [
+            233.6923076923077,
+            404.92307692307696
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 33.333333333333215
+    },
+    {
+      "source_frame": 52,
+      "source_pts_sec": 2.1666666666666665,
+      "source_file": "qa/V01_recovered/f052.png",
+      "source_frame_sha256": "e537eff0ee3124dd2f6c864326984eeb95fc16bb08a1aeba749db5d59c05e80e",
+      "native_rgba_sha256": "36db6ae30ba183e6dcfef492ccb4d9fc29898676a39d26e8d169f128ea94c585",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        375,
+        257,
+        970,
+        1458
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_09.png",
+      "runtime_sha256": "30b015ed70bd539c675e72688f0459ce2756a7c4360b72e0722715f68394024d",
+      "support_phase_visual": [
+        "screen_left"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            625.5,
+            1457.0
+          ],
+          "point_runtime_px": [
+            192.46153846153848,
+            448.3076923076923
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            781.0,
+            1313.0
+          ],
+          "point_runtime_px": [
+            240.30769230769232,
+            404.0
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 50.00000000000027
+    },
+    {
+      "source_frame": 53,
+      "source_pts_sec": 2.216666666666667,
+      "source_file": "qa/V01_recovered/f053.png",
+      "source_frame_sha256": "b15bba9028a3c83bc29f8c8efd76cab8a7a28bbf3cdf91ea9bb30663b6c4a326",
+      "native_rgba_sha256": "d2fdfa0439a9ab2aaba39f49b2281666ffb268db2d9e52aa61357bab1c249155",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        384,
+        258,
+        955,
+        1455
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_10.png",
+      "runtime_sha256": "07d2b10e654a366eb082ca71aa629f18acc689da55995f6391241a0164eeec61",
+      "support_phase_visual": [
+        "screen_left"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            621.5,
+            1454.0
+          ],
+          "point_runtime_px": [
+            191.23076923076925,
+            447.3846153846154
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            812.5,
+            1319.0
+          ],
+          "point_runtime_px": [
+            250.0,
+            405.84615384615387
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 33.333333333333215
+    },
+    {
+      "source_frame": 54,
+      "source_pts_sec": 2.25,
+      "source_file": "qa/V01_recovered/f054.png",
+      "source_frame_sha256": "97c2e0ee8a56444297d51f1b1dddaba1e0fb813c14651451b0fd24cb35cc445a",
+      "native_rgba_sha256": "55b7e2799d32ca5931e38eb47295db1ca5c2e1bf258a1f13d753d3b4c97f5ae0",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        395,
+        249,
+        947,
+        1452
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_11.png",
+      "runtime_sha256": "513c7906f4ab6c9d75c3d41d0f2e5147394cb652cd7b5cb4bb3507fecb6f74b8",
+      "support_phase_visual": [
+        "screen_left"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            616.0,
+            1451.0
+          ],
+          "point_runtime_px": [
+            189.53846153846155,
+            446.4615384615385
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            841.0,
+            1329.0
+          ],
+          "point_runtime_px": [
+            258.7692307692308,
+            408.92307692307696
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 49.99999999999982
+    },
+    {
+      "source_frame": 55,
+      "source_pts_sec": 2.3,
+      "source_file": "qa/V01_recovered/f055.png",
+      "source_frame_sha256": "a8e5a2dd4065cd720f7a1ec1f66e2e6d21f066fbca18e5ae6ade7ff79ed2add2",
+      "native_rgba_sha256": "98359819dde00c33b8175e6ca4b04a2f402a5c5f695122bf4e7db4a4918a03d8",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        407,
+        235,
+        949,
+        1443
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_12.png",
+      "runtime_sha256": "dc2fc460d9b695f1398c964e576a4343ce49a302f1d08b252b519b3feda3e40a",
+      "support_phase_visual": [
+        "screen_left"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            603.0,
+            1442.0
+          ],
+          "point_runtime_px": [
+            185.53846153846155,
+            443.69230769230774
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            862.0,
+            1343.0
+          ],
+          "point_runtime_px": [
+            265.2307692307692,
+            413.2307692307692
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 33.333333333333655
+    },
+    {
+      "source_frame": 56,
+      "source_pts_sec": 2.3333333333333335,
+      "source_file": "qa/V01_recovered/f056.png",
+      "source_frame_sha256": "66d398ba8f0a5ae8b3236130f7a1e890d8defbbf863427e1d1e2c4791d2906d7",
+      "native_rgba_sha256": "7c236274b0ed8f4e533d8ee2849ea39b398f874a0e09976afe6b28a512feb7c7",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        413,
+        228,
+        959,
+        1427
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_13.png",
+      "runtime_sha256": "b23d4ba1d214bfc5e13ac6215c252e2e369f697d7d64162dea878792a758c3d8",
+      "support_phase_visual": [
+        "screen_left"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            584.0,
+            1426.0
+          ],
+          "point_runtime_px": [
+            179.6923076923077,
+            438.7692307692308
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            860.0,
+            1369.0
+          ],
+          "point_runtime_px": [
+            264.61538461538464,
+            421.2307692307692
+          ],
+          "support_inferred": false,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": 62.5,
+      "source_duration_ms": 49.99999999999982
+    },
+    {
+      "source_frame": 0,
+      "source_pts_sec": 0.0,
+      "source_file": "qa/V01_recovered/f000.png",
+      "source_frame_sha256": "2dfb7211c94c14965d950a4a42cd7bc134777e17c65cca740a1692344019a089",
+      "native_rgba_sha256": "b66abcfe9b1fac8efc32e9a8e227ce41c6c8c5d908ed0e77ef78929f151ab8d1",
+      "rgb_samples_unchanged": true,
+      "visible_bbox_px": [
+        357,
+        243,
+        856,
+        1446
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "runtime_file": "runtime_frames/frame_14.png",
+      "runtime_sha256": "e09916cc669c15b7e0d55a5208c84d5f9385ccffcfc778a391622a0682d8ba21",
+      "support_phase_visual": [
+        "screen_left",
+        "screen_right"
+      ],
+      "sole_contact_samples": [
+        {
+          "side_in_image": "screen_left",
+          "point_native_px": [
+            547.0,
+            1445.0
+          ],
+          "point_runtime_px": [
+            168.30769230769232,
+            444.61538461538464
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        },
+        {
+          "side_in_image": "screen_right",
+          "point_native_px": [
+            764.5,
+            1368.0
+          ],
+          "point_runtime_px": [
+            235.23076923076925,
+            420.92307692307696
+          ],
+          "support_inferred": true,
+          "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+        }
+      ],
+      "stable_pivot_runtime_px": [
+        201.375,
+        432.75
+      ],
+      "frame_duration_ms_trial": null,
+      "source_duration_ms": null
+    }
+  ],
+  "native_reference": {
+    "headY": 243.75,
+    "footX": 654.46875,
+    "footY": 1406.4375,
+    "head_to_anchor_px": 1162.6875,
+    "source": "原男孩静态接入元数据按源视频统一分辨率换算；全周期固定，不逐帧重新居中"
+  },
+  "slot": {
+    "id": "char_boy",
+    "kind": "billboard",
+    "status": "internal_trial",
+    "file": "boy_walk_front_right_trial_atlas.webp",
+    "heightM": 1.2,
+    "footX": 201.375,
+    "footY": 432.75,
+    "headY": 75.0,
+    "user_style_adopted": false,
+    "renderOffsetY_trial": 0.06,
+    "floorSurfaceY_added_separately": true,
+    "alpha": "straight",
+    "atlas": {
+      "frameW": 384,
+      "frameH": 512,
+      "cols": 4,
+      "rows": 4,
+      "anims": {
+        "walk": {
+          "from": 0,
+          "to": 13,
+          "fps": 16
+        },
+        "idle": {
+          "from": 14,
+          "to": 14,
+          "fps": 1
+        }
+      }
+    },
+    "footContactsPx": [
+      [
+        167.5,
+        444.5
+      ],
+      [
+        235.25,
+        421.0
+      ]
+    ],
+    "frameContactsPx": [
+      {
+        "frame": 0,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              571.0,
+              1389.0
+            ],
+            "point_runtime_px": [
+              175.6923076923077,
+              427.3846153846154
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              838.5,
+              1400.0
+            ],
+            "point_runtime_px": [
+              258.0,
+              430.7692307692308
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 1,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              580.0,
+              1368.0
+            ],
+            "point_runtime_px": [
+              178.46153846153848,
+              420.92307692307696
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              813.5,
+              1400.0
+            ],
+            "point_runtime_px": [
+              250.30769230769232,
+              430.7692307692308
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 2,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              603.5,
+              1365.0
+            ],
+            "point_runtime_px": [
+              185.6923076923077,
+              420.0
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              807.0,
+              1398.0
+            ],
+            "point_runtime_px": [
+              248.30769230769232,
+              430.1538461538462
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 3,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              635.5,
+              1372.0
+            ],
+            "point_runtime_px": [
+              195.53846153846155,
+              422.1538461538462
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              801.0,
+              1395.0
+            ],
+            "point_runtime_px": [
+              246.46153846153848,
+              429.2307692307692
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 4,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              658.0,
+              1383.0
+            ],
+            "point_runtime_px": [
+              202.46153846153848,
+              425.53846153846155
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              795.0,
+              1391.0
+            ],
+            "point_runtime_px": [
+              244.61538461538464,
+              428.0
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 5,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              668.5,
+              1399.0
+            ],
+            "point_runtime_px": [
+              205.6923076923077,
+              430.4615384615385
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              701.5,
+              1393.0
+            ],
+            "point_runtime_px": [
+              215.84615384615387,
+              428.61538461538464
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left",
+          "screen_right"
+        ]
+      },
+      {
+        "frame": 6,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              665.0,
+              1427.0
+            ],
+            "point_runtime_px": [
+              204.6153846153846,
+              439.0769230769231
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              701.5,
+              1420.0
+            ],
+            "point_runtime_px": [
+              215.84615384615387,
+              436.92307692307696
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 7,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              645.0,
+              1457.0
+            ],
+            "point_runtime_px": [
+              198.46153846153848,
+              448.3076923076923
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              753.0,
+              1341.0
+            ],
+            "point_runtime_px": [
+              231.6923076923077,
+              412.61538461538464
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 8,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              629.0,
+              1458.0
+            ],
+            "point_runtime_px": [
+              193.53846153846155,
+              448.61538461538464
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              759.5,
+              1316.0
+            ],
+            "point_runtime_px": [
+              233.6923076923077,
+              404.92307692307696
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 9,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              625.5,
+              1457.0
+            ],
+            "point_runtime_px": [
+              192.46153846153848,
+              448.3076923076923
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              781.0,
+              1313.0
+            ],
+            "point_runtime_px": [
+              240.30769230769232,
+              404.0
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 10,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              621.5,
+              1454.0
+            ],
+            "point_runtime_px": [
+              191.23076923076925,
+              447.3846153846154
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              812.5,
+              1319.0
+            ],
+            "point_runtime_px": [
+              250.0,
+              405.84615384615387
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 11,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              616.0,
+              1451.0
+            ],
+            "point_runtime_px": [
+              189.53846153846155,
+              446.4615384615385
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              841.0,
+              1329.0
+            ],
+            "point_runtime_px": [
+              258.7692307692308,
+              408.92307692307696
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 12,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              603.0,
+              1442.0
+            ],
+            "point_runtime_px": [
+              185.53846153846155,
+              443.69230769230774
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              862.0,
+              1343.0
+            ],
+            "point_runtime_px": [
+              265.2307692307692,
+              413.2307692307692
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 13,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              584.0,
+              1426.0
+            ],
+            "point_runtime_px": [
+              179.6923076923077,
+              438.7692307692308
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              860.0,
+              1369.0
+            ],
+            "point_runtime_px": [
+              264.61538461538464,
+              421.2307692307692
+            ],
+            "support_inferred": false,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left"
+        ]
+      },
+      {
+        "frame": 14,
+        "contacts": [
+          {
+            "side_in_image": "screen_left",
+            "point_native_px": [
+              547.0,
+              1445.0
+            ],
+            "point_runtime_px": [
+              168.30769230769232,
+              444.61538461538464
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          },
+          {
+            "side_in_image": "screen_right",
+            "point_native_px": [
+              764.5,
+              1368.0
+            ],
+            "point_runtime_px": [
+              235.23076923076925,
+              420.92307692307696
+            ],
+            "support_inferred": true,
+            "measurement": "该鞋近底缘alpha样本；转接相位/接触真实性仍待游戏检查"
+          }
+        ],
+        "support_phase_visual": [
+          "screen_left",
+          "screen_right"
+        ]
+      }
+    ]
+  },
+  "root_note": "源视频全画布固定，本包没有逐帧几何平移/缩放。统一root沿用静态男孩换算基准；源动作自身仍有头部俯仰和重心起伏。",
+  "floor_note": "走路两脚前后投影使最低鞋边低于脚底中点，1.2m映射下约-0.054m；0.060m是试装显示抬升起点，不是生产采用值，须连实际地板/门槛检查。",
+  "movement_speed_note": "16FPS为放慢预览，不可照搬原2m/s移速。用实际游戏直路校准移速和周期；本机地面没有标尺，不能从原地动作宣称已证明无脚滑。",
+  "support_note": "按画面左右鞋与可见支撑姿态标注，非角色解剖左右腿；接触点来自指定鞋区alpha>=128最低可见底缘的中点，带约5px估计误差。",
+  "known_limits": [
+    "抬膝偏高，略有原地踏步/小跑感",
+    "头部俯仰和服装细纹小变化保留",
+    "源视频左右交替但没有世界朝向全套",
+    "边缘可见极细纸色线，未证明游戏缩放或局部灯下全干净",
+    "循环f056→f043可见鞋形微变，未做插帧或重绘抹平",
+    "未在游戏中实走/穿门/切idle验证",
+    "未独立正常速度主观观影，已交原速与16FPS预览供复核"
+  ],
+  "atlas_sha256": {
+    "boy_walk_front_right_trial_atlas.png": "61f67b20cf941e30326ae873cb29f1057b7cff720a5e50ca3e69880ef5ab8b5d",
+    "boy_walk_front_right_trial_atlas.webp": "85fa47501f017e4d1c204ad7d6e5b017bee57a6ea6b968ae7807029882b10f29"
+  },
+  "source_average_rate": "5820/241",
+  "source_time_base": "1/15360",
+  "source_nominal_frame_rate_note": "原视频97帧、PTS 0—4秒；不要按30FPS误算。",
+  "preview_gif_timing_ms": {
+    "original": [
+      30,
+      50,
+      40,
+      50,
+      30,
+      50,
+      30,
+      50,
+      40,
+      50,
+      30,
+      50,
+      30,
+      50
+    ],
+    "16fps": [
+      60,
+      60,
+      70,
+      60,
+      60,
+      70,
+      60,
+      60,
+      60,
+      60,
+      70,
+      60,
+      60,
+      70
+    ],
+    "note": "GIF以10ms量化，HTML使用精确时长；原速GIF总580ms、慢放GIF总880ms。"
+  },
+  "runtime_webp_note": "WebP编码器规范化alpha=0像素的不可见RGB；所有非零alpha像素RGB与PNG一致，alpha逐像素一致。原native RGBA仍保留源RGB。"
+}

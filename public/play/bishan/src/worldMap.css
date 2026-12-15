@@ -1,0 +1,164 @@
+.world-map {
+  --wm-paper:#f5edda; --wm-ink:#243a31; --wm-muted:#4c5848; --wm-outline:#bfb797; --wm-copper:#823a24;
+  box-sizing:border-box; width:min(1160px, calc(100vw - 36px)); max-width:none;
+  max-height:calc(100dvh - 30px); margin:auto; padding:0; overflow:hidden;
+  border:1px solid var(--wm-outline); border-radius:8px; background:var(--wm-paper); color:var(--wm-ink);
+  box-shadow:0 16px 42px #171c1473; text-align:left; touch-action:auto;
+  font:15px/1.5 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+.world-map *, .world-map *::before, .world-map *::after{box-sizing:border-box}
+.world-map::backdrop {background:#202922a3}
+.wm-wrap {max-height:calc(100dvh - 32px); display:grid; grid-template-rows:auto minmax(0,1fr)}
+.wm-header,.wm-heading,.wm-controls {display:flex; align-items:center}
+.wm-header {justify-content:space-between; gap:12px; min-height:68px; padding:9px 17px; border-bottom:1px solid var(--wm-outline)}
+.wm-heading,.wm-controls {gap:11px; min-width:0}
+.wm-heading h2,.wm-detail h3 {font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif; color:var(--wm-ink); margin:0; line-height:1.2}
+.wm-heading h2 {font-size:clamp(24px,3.6vw,36px);white-space:nowrap;letter-spacing:.04em}
+.wm-location {padding-left:11px; border-left:1px solid var(--wm-outline); color:var(--wm-copper); font-size:14px; font-weight:650; overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.world-map button,.wm-finder select {font:inherit; color:var(--wm-ink); min-height:44px; border:1px solid #a69e80; border-radius:4px; background:#f6efdc}
+.world-map button {padding:0 11px;cursor:pointer;white-space:nowrap}
+.world-map button:hover {background:#e8e1c5}
+.world-map button:focus-visible,.wm-finder select:focus-visible {outline:2px solid var(--wm-copper);outline-offset:2px}
+.world-map .wm-close {background:#304b3a;color:#fff9e9;border-color:#304b3a}
+.world-map .wm-close:hover {background:#3e6049}
+.world-map .wm-controls .wm-locate {color:var(--wm-copper);font-weight:700}
+.world-map .wm-controls .wm-locate:hover {box-shadow:inset 0 0 0 1px var(--wm-copper)}
+.wm-body {display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,25%); min-height:0}
+.wm-viewport {min-width:0; min-height:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-x pan-y;
+  display:flex; align-items:center; justify-content:center; background:#d8ddc0}
+.wm-chart {display:block; width:100%; height:auto; max-height:100%; aspect-ratio:1416/824; overflow:hidden; min-width:0}
+.wm-viewport.is-zoomed {display:block}
+.wm-viewport.is-zoomed .wm-chart {width:max(980px,140%); max-width:none;max-height:none}
+.wm-error {position:absolute; left:16px;bottom:16px;z-index:1;padding:7px;background:var(--wm-paper)}
+.wm-guide {min-width:0;min-height:0;overflow:auto;padding:15px 16px 17px;border-left:1px solid var(--wm-outline);scrollbar-color:#8b9374 var(--wm-paper)}
+.wm-legend {display:flex;flex-wrap:wrap;gap:6px 11px;list-style:none;margin:0;padding:0 0 12px;border-bottom:1px solid var(--wm-outline)}
+.wm-legend li {display:inline-flex;gap:5px;align-items:center;font-size:12px;white-space:nowrap}
+.wm-key {display:inline-block;width:13px;height:13px}
+.wm-key.here {width:11px;height:11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--wm-copper);border:1px solid #fff3d4;outline:1px solid var(--wm-copper)}
+.wm-key.walk {height:4px;background:#996223}
+.wm-key.view {border:1px solid #6b6a55;border-radius:50%;background:#eae4c5}
+.wm-finder {display:grid; gap:4px; margin:11px 0 0}
+.wm-finder span,.wm-next-title {font-size:13px;color:var(--wm-muted);font-weight:650}
+.wm-finder select {width:100%;padding:0 7px}
+.wm-detail {margin-top:14px}
+.wm-detail-top {display:grid;gap:5px;justify-items:start}
+.wm-detail h3 {font-size:25px}
+.wm-badge {font-size:12px;color:#4a5141;border-bottom:1px solid #a5aa86;line-height:1.65}
+.wm-badge[data-status=here] {color:var(--wm-copper);border-color:#a8553a;font-weight:650}
+.wm-directions {margin:9px 0 0;font-size:14px}
+.wm-next-title {margin:13px 0 4px}
+.wm-neighbors {display:flex;flex-wrap:wrap;gap:4px 9px}
+.wm-neighbors button {text-decoration:underline;text-underline-offset:3px;border:none;padding:0 4px 0 0;background:none;white-space:normal;min-width:44px;text-align:left;font-size:13px}
+.wm-road, .wm-road-rim {fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.wm-road {stroke:#9b5525;stroke-width:2.1;vector-effect:non-scaling-stroke}
+.wm-road-rim {stroke:#fff1be;stroke-width:4.6;vector-effect:non-scaling-stroke}
+.wm-counter {stroke-dasharray:2 3}
+.wm-counter[hidden] {display:none}
+.wm-pin {cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.wm-pin-hit {fill:transparent}
+.wm-pin-disk {fill:#345744;stroke:#f7efd7;stroke-width:2.3}
+.wm-pin-number {font:750 14px Arial,sans-serif;fill:#fff9e6;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+.wm-pin[data-status=soon] .wm-pin-disk,.wm-pin[data-status=view] .wm-pin-disk {fill:#e4dfbd;stroke:#6b705a}
+.wm-pin[data-status=soon] .wm-pin-number,.wm-pin[data-status=view] .wm-pin-number {fill:#4d5145}
+.wm-pin:is(:hover,:focus-visible,.is-selected) .wm-pin-disk {stroke:#f9e4a8;stroke-width:6}
+.wm-pin:is(:focus-visible,.is-selected) .wm-pin-hit {stroke:#863f26;stroke-width:3}
+.wm-player {pointer-events:none}
+.wm-player-pin {fill:var(--wm-copper);stroke:#fff3d4;stroke-width:2.2;stroke-linejoin:round;filter:drop-shadow(0 1px 2px #342613a6)}
+.wm-player-dot {fill:#fff3d4}
+.wm-player-tag rect {fill:var(--wm-copper);stroke:#fff3d4;stroke-width:1.4}
+.wm-player-tag text {font:700 13px "PingFang SC","Noto Sans CJK SC",sans-serif;fill:#fff3d4;text-anchor:middle;dominant-baseline:central}
+.wm-player-pulse {opacity:0;transform-box:fill-box;transform-origin:center}
+.wm-pulse-rim,.wm-pulse-ink {fill:none;vector-effect:non-scaling-stroke}
+.wm-pulse-rim {stroke:#fff3d4;stroke-width:5}
+.wm-pulse-ink {stroke:var(--wm-copper);stroke-width:2.5}
+@media(prefers-reduced-motion:reduce) {.wm-player-pulse {display:none}}
+@media(max-height:510px) and (orientation:landscape) {
+  .world-map {width:calc(100vw - 18px);max-height:calc(100dvh - 14px);border-radius:5px}
+  .wm-wrap {height:calc(100dvh - 16px)}
+  .wm-header {min-height:54px;padding:4px 9px}
+  .wm-heading,.wm-controls {gap:6px}
+  .wm-heading h2 {font-size:25px}
+  .wm-location {font-size:12px;padding-left:6px}
+  .wm-guide {padding:8px 10px}
+  .wm-legend {padding-bottom:6px;gap:3px 8px}
+  .wm-finder {margin-top:5px;gap:1px}
+  .wm-detail {margin-top:7px}
+  .wm-detail h3 {font-size:20px}
+  .wm-detail-top {display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 7px}
+  .wm-directions {margin-top:4px;font-size:13px}
+  .wm-next-title {margin-top:6px}
+}
+@media(max-width:620px) and (orientation:portrait) {
+  .world-map {width:calc(100vw - 16px);max-height:calc(100dvh - 16px)}
+  .wm-wrap {max-height:calc(100dvh - 18px);grid-template-columns:minmax(0,1fr);overflow:auto}
+  .wm-header {padding:5px 8px;align-items:flex-start;flex-wrap:wrap;gap:4px;min-height:0}
+  .wm-heading {width:100%}
+  .wm-controls {display:grid;grid-template-columns:1.15fr .9fr 1.15fr;width:100%;gap:4px}
+  .world-map .wm-controls button,.bishan-game .world-map .wm-controls button {min-width:0;border-width:4px;padding-inline:2px;font-size:13px}
+  .wm-controls .bs-action-icon {width:13px;height:13px;margin-inline-end:3px}
+  .wm-body {display:block;min-height:auto}
+  .wm-viewport {min-height:190px;max-height:45dvh}
+  .wm-guide {border-left:0;border-top:1px solid var(--wm-outline)}
+}
+
+.world-map [hidden]{display:none!important}
+.wm-road.wm-on-route{stroke:#972c1a;stroke-width:4px;stroke-dasharray:none}
+.wm-pin.wm-on-route .wm-pin-disk{fill:#922f1c}
+.wm-pin.is-selected .wm-pin-disk{stroke:#fff3bd}
+.wm-pin.is-selected .wm-pin-hit{stroke-width:4px}
+.wm-body{grid-template-columns:minmax(0,1fr) clamp(270px,28%,338px)}
+.wm-guide{touch-action:pan-y;scrollbar-width:thin}
+.wm-finder{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.wm-finder span{white-space:nowrap}
+.wm-finder select{flex:1;min-width:0}
+.wm-detail-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wm-trip{margin:10px 0 5px;border-bottom:1px solid var(--wm-outline);padding-bottom:8px}
+.world-map .wm-depart{
+  width:100%;font:600 16px "PingFang SC",sans-serif;color:#fff5da;
+  border:8px solid transparent;border-image:url('../assets/game-ui/primary.webp') 18% fill / 13px;
+  padding:3px 8px;white-space:normal;background:none
+}
+.world-map .wm-depart:hover{filter:brightness(1.12)}
+.world-map .wm-depart:disabled{opacity:.6;cursor:default}
+.wm-suggestion{color:#703721;font-size:14px;margin:8px 0 0}
+.wm-itinerary summary{font-weight:600;font-size:14px;cursor:pointer;min-height:44px;align-content:center}
+.wm-stops{margin:0;padding-left:26px;line-height:1.9}
+.wm-bulletin h3{margin:0 0 4px 6px;color:var(--wm-copper);font:600 17px 'Songti SC',serif}
+.world-map .wm-notice{
+  background:none;border:none;border-radius:0;border-bottom:1px solid var(--wm-outline);
+  padding:12px 6px;display:block;white-space:normal;text-align:left;width:100%
+}
+.wm-notice b{display:block;font:700 17px/1.45 'Songti SC',serif;color:#25493b}
+.wm-notice span{font-size:14px;display:block;line-height:1.5;color:#4c3c29}
+.world-map .wm-notice:hover{background-color:#d6c49a66}
+.world-map .wm-notice:focus-visible{outline-offset:-2px}
+.bishan-game .world-map .wm-controls .wm-toggle{border-image-source:url('../assets/game-ui/primary.webp');color:#fff5da}
+@media(max-height:510px) and (orientation:landscape){
+ .bishan-game .world-map{padding:2px 4px;border-width:12px}
+ .bishan-game .world-map .wm-wrap{max-height:calc(100dvh - 44px)}
+ .wm-body{grid-template-columns:minmax(0,1fr) clamp(226px,34vw,300px)}
+ .wm-heading h2{font-size:23px}
+ .wm-controls{gap:4px}
+ .wm-guide{padding:7px}
+ .wm-notice span,.wm-suggestion{font-size:13px}
+ .world-map .wm-notice{padding:6px 4px}
+ .wm-notice b{font-size:15px}
+ .wm-finder{margin-bottom:4px}
+ .wm-trip{margin-top:5px;padding-bottom:2px}
+ .world-map .wm-controls button{padding:0 5px;font-size:13px}
+}
+@media(max-width:700px){
+ .wm-controls .bs-action-icon{display:none}
+ .wm-header{gap:3px;padding-inline:4px}
+ .wm-location{max-width:16vw}
+}
+@media(max-width:620px) and (orientation:portrait){
+ .wm-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .wm-location{max-width:45vw}
+ .wm-guide{max-height:39dvh}
+}
+@media(max-width:570px) and (orientation:landscape){
+ .wm-location{display:none}
+ .wm-heading h2{font-size:20px}
+ .bishan-game .world-map .wm-controls button{padding:0 2px;border-width:5px}
+}

@@ -1,0 +1,211 @@
+{
+  "version": 1,
+  "assets": {
+    "char_girl": {
+      "file": "assets/trial-girl-cat/girl-idle.webp",
+      "width": 768,
+      "height": 1024,
+      "footX": 410.75,
+      "footY": 904.75,
+      "headY": 144.5,
+      "footContactsPx": [
+        [
+          345.75,
+          932.5
+        ],
+        [
+          475.75,
+          877.0
+        ]
+      ],
+      "visibleSoleY": 932,
+      "label": "女孩",
+      "worldHeightM": 1.2,
+      "metersPerPixel": 0.0015784281,
+      "suggestedGroundOffsetM": 0.048012167,
+      "headToAnchorPx": 760.25,
+      "alphaBBox128XYXYExclusive": [
+        185,
+        145,
+        565,
+        933
+      ],
+      "alphaMode": "RGBA straight",
+      "encoding": "lossless WebP (VP8L)",
+      "srgbInterpretation": true,
+      "source": {
+        "file": "来源/角色原件/女孩/girl_idle_3q_right_rgba_v1.png",
+        "sourceFromW8": "碧山/制作协作/01_即梦美术/第二阶段_角色试装/女孩/exports/girl_idle_3q_right_rgba_v1.png",
+        "sha256": "6aa4871a9ff7b1f8db1ed7ba192cbedafee9d099f63bcab7bbc5e29efb91bb56",
+        "bytes": 1651697
+      },
+      "sourceMetadata": {
+        "file": "来源/角色原件/女孩/girl_metadata.json",
+        "sourceFromW8": "碧山/制作协作/01_即梦美术/第二阶段_角色试装/女孩/exports/girl_metadata.json",
+        "sha256": "29cceefd23e7430bc0d9fa8ff7697d81b08d34dd6f723a9110e3a9613dfba71c",
+        "bytes": 2568
+      },
+      "sourceShadowReference": {
+        "file": "来源/角色原件/女孩/contact_shadow_source_reference.png",
+        "sourceFromW8": "碧山/制作协作/01_即梦美术/第二阶段_角色试装/女孩/exports/contact_shadow_source_reference.png",
+        "sha256": "b5173041d276265401f419c3e6fbc546af44fa930526fa97ae27d22c6606a751",
+        "bytes": 174389
+      },
+      "sourceDimensions": [
+        1536,
+        2048
+      ],
+      "sourceReferenceSubmitId": "5201fa7c-f540-4495-9c0b-491127363707",
+      "sourceToRuntimeScale": 0.5,
+      "sourceToRuntimeFormula": "runtimeXY = sourceXY × 0.5",
+      "resampling": "Pillow LANCZOS; no crop, repaint, or mirror; lossless encoding after resampling",
+      "facing": "image_front_right",
+      "frames": 1,
+      "assetSHA256": "465a5396518c819fc00838398025af6a4469d1b9482412f3fab3b9203e26fcb6",
+      "assetBytes": 216596,
+      "validation": {
+        "decodedMatchesResampledRGBA": true,
+        "decodedProfileMatchesInput": true,
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alpha1To127Count": 4488,
+        "alpha128To254Count": 4740,
+        "actualLowestAlpha128Y": 932,
+        "scaledSourceLowestY": 932.5,
+        "contactScan": [
+          {
+            "roiXYXYExclusive": [
+              321,
+              917,
+              370,
+              940
+            ],
+            "lowestAlpha128Y": 932,
+            "medianXOfLowest3Rows": 345.0
+          },
+          {
+            "roiXYXYExclusive": [
+              451,
+              862,
+              500,
+              885
+            ],
+            "lowestAlpha128Y": 876,
+            "medianXOfLowest3Rows": 474.5
+          }
+        ]
+      }
+    },
+    "char_cat": {
+      "file": "assets/trial-girl-cat/cat-idle.webp",
+      "width": 768,
+      "height": 1024,
+      "footX": 431.25,
+      "footY": 883.5,
+      "headY": 160.5,
+      "footContactsPx": [
+        [
+          357.0,
+          897.5
+        ],
+        [
+          505.5,
+          869.5
+        ]
+      ],
+      "visibleSoleY": 897,
+      "label": "猫",
+      "worldHeightM": 0.78,
+      "metersPerPixel": 0.0010788382,
+      "suggestedGroundOffsetM": 0.019564315,
+      "headToAnchorPx": 723.0,
+      "alphaBBox128XYXYExclusive": [
+        88,
+        161,
+        627,
+        898
+      ],
+      "alphaMode": "RGBA straight",
+      "encoding": "lossless WebP (VP8L)",
+      "srgbInterpretation": true,
+      "source": {
+        "file": "来源/角色原件/猫/cat_idle_3q_right_rgba_v1.png",
+        "sourceFromW8": "碧山/制作协作/01_即梦美术/第二阶段_角色试装/猫/exports/cat_idle_3q_right_rgba_v1.png",
+        "sha256": "458607d01757b737819805b43e7d8d26aeb0de5e2d49b5cb5749e1f5c04c1e61",
+        "bytes": 1828862
+      },
+      "sourceMetadata": {
+        "file": "来源/角色原件/猫/cat_metadata.json",
+        "sourceFromW8": "碧山/制作协作/01_即梦美术/第二阶段_角色试装/猫/exports/cat_metadata.json",
+        "sha256": "4919e27b6dc3206c9abcb7a1bdda48a6c77cc4bda8e4f2c7cd1b07e9171d6689",
+        "bytes": 2553
+      },
+      "sourceShadowReference": {
+        "file": "来源/角色原件/猫/contact_shadow_source_reference.png",
+        "sourceFromW8": "碧山/制作协作/01_即梦美术/第二阶段_角色试装/猫/exports/contact_shadow_source_reference.png",
+        "sha256": "57c009e06a4ffc875d5598ae8c869b2f1ed129d0c4579e2e860f0112a61f5ada",
+        "bytes": 333644
+      },
+      "sourceDimensions": [
+        1536,
+        2048
+      ],
+      "sourceReferenceSubmitId": "75dc59cb-eaee-4614-889a-ac9680cf2a03",
+      "sourceToRuntimeScale": 0.5,
+      "sourceToRuntimeFormula": "runtimeXY = sourceXY × 0.5",
+      "resampling": "Pillow LANCZOS; no crop, repaint, or mirror; lossless encoding after resampling",
+      "facing": "image_front_right",
+      "frames": 1,
+      "assetSHA256": "d7ca84d56bc8ddd40a564eecd80d5d0b2d2ce01b1bf8c83a2259eb91033943c3",
+      "assetBytes": 300218,
+      "validation": {
+        "decodedMatchesResampledRGBA": true,
+        "decodedProfileMatchesInput": true,
+        "alphaCorners": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "alphaRange": [
+          0,
+          255
+        ],
+        "alpha1To127Count": 5170,
+        "alpha128To254Count": 4888,
+        "actualLowestAlpha128Y": 897,
+        "scaledSourceLowestY": 897.5,
+        "contactScan": [
+          {
+            "roiXYXYExclusive": [
+              333,
+              882,
+              382,
+              905
+            ],
+            "lowestAlpha128Y": 897,
+            "medianXOfLowest3Rows": 355.0
+          },
+          {
+            "roiXYXYExclusive": [
+              481,
+              854,
+              530,
+              877
+            ],
+            "lowestAlpha128Y": 869,
+            "medianXOfLowest3Rows": 505.0
+          }
+        ]
+      }
+    }
+  }
+}

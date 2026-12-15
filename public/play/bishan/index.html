@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" class="bishan-game">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>碧山</title>
+<script src="src/mobileEntry.js"></script>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/arrival/yard-day.webp" as="image">
+<link rel="preload" href="assets/game-ui/subtitle-xiaowei.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="src/bishanSkin.css">
+<link rel="stylesheet" href="src/gameIcons.css">
+<link rel="stylesheet" href="src/farmChores.css">
+<!-- 参数桥：试玩页的参数面板经它把新值发给游戏（不要删；收尾脚本导出时会换成最新的一份） -->
+<script src="onsolo-variables.js"></script>
+<!-- three.js 指到工程里的 lib/（固定 0.186.1），不要改成 CDN 地址 -->
+<script type="importmap">
+{ "imports": { "three": "./lib/three/build/three.module.js", "three/addons/": "./lib/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <!-- 加载页的 id 必须是 status：试玩脚本等它消失才算游戏加载好（和 Godot 的加载页一样） -->
+  <div id="status" class="loading arrival-loading">
+    <div class="arrival-illustration" aria-hidden="true"></div>
+    <div class="arrival-loading-copy" role="status">
+      <div class="loading-title">碧山</div>
+      <div class="loading-text">正在加载游戏…</div>
+      <div class="loading-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+  <section id="boot-title" class="kit-menu arrival-title" aria-label="碧山">
+    <div class="arrival-illustration" aria-hidden="true"></div>
+    <div class="arrival-title-copy">
+      <h1 class="bgs-logo"><img src="assets/game-ui/logo.webp" alt="碧山" fetchpriority="high"></h1>
+      <p>放暑假了，去阿公家住几天。</p>
+      <div class="kit-items">
+        <div class="bgs-role-picker" role="group" aria-label="选择角色">
+          <button class="bgs-role" type="button" data-gender="boy" aria-label="选择男孩" aria-pressed="true"><img src="assets/game-ui/portrait-boy.webp" alt="">男孩</button>
+          <button class="bgs-role" type="button" data-gender="girl" aria-label="选择女孩" aria-pressed="false"><img src="assets/game-ui/portrait-girl.webp" alt="">女孩</button>
+        </div>
+        <button class="bgs-start" type="button" data-boot-start disabled>开始游戏</button>
+      </div>
+    </div>
+  </section>
+  <section id="boot-arrival" class="kit-menu arrival-screen" aria-label="碧山片头" hidden>
+    <div class="arrival-illustration" aria-hidden="true"></div>
+    <div class="kit-items">
+      <button type="button" data-arrival-sound hidden>播放片头音乐</button>
+      <button type="button" data-arrival-skip>跳过片头</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/bootTitle-runtime.js"></script>
+</body>
+</html>

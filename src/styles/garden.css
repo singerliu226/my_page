@@ -56,6 +56,8 @@
 }
 
 .portfolio-page--newsroom .portfolio-garden-lead__shot { margin: 0; }
+.portfolio-page--newsroom .portfolio-garden-lead + .portfolio-garden-lead { border-top: 0; }
+.portfolio-page--newsroom .portfolio-garden-lead__shot figcaption { margin-top: 8px; }
 .portfolio-page--newsroom .portfolio-garden-lead__shot img {
   display: block;
   width: 100%;
@@ -65,6 +67,8 @@
   background: #14122a;
   object-fit: cover;
 }
+
+.portfolio-page--newsroom #bishan .portfolio-garden-lead__shot img { aspect-ratio: 16 / 9; }
 
 .portfolio-page--newsroom .portfolio-garden-game__extra figcaption {
   margin-top: 8px;
@@ -283,6 +287,19 @@
   line-height: 1.8;
 }
 
+.portfolio-page--newsroom .portfolio-garden-film.portfolio-garden-film--landscape {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--news-rule);
+  border-left: 0;
+}
+
+.portfolio-page--newsroom .portfolio-garden-film--landscape .portfolio-garden-film__video {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
 /* 隔壁的放映室 */
 .portfolio-page--newsroom .portfolio-garden-neighbor {
   display: grid;
@@ -439,6 +456,7 @@
   .portfolio-page--newsroom .portfolio-garden-lead { padding: 24px 0 32px; }
   .portfolio-page--newsroom .portfolio-garden__play { width: 100%; justify-content: center; }
   .portfolio-page--newsroom .portfolio-garden-film { grid-template-columns: 132px minmax(0, 1fr); gap: 16px; }
+  .portfolio-page--newsroom .portfolio-garden-film.portfolio-garden-film--landscape { grid-template-columns: minmax(0, 1fr); }
   .portfolio-page--newsroom .portfolio-garden-neighbor { grid-template-columns: 1fr; gap: 8px; }
   .portfolio-page--newsroom .portfolio-garden-neighbor .portfolio-garden__kicker,
   .portfolio-page--newsroom .portfolio-garden-neighbor > p:not([class]),

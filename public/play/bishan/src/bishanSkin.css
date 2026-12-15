@@ -1,0 +1,404 @@
+@font-face{font-family:BishanTitle;src:url('../assets/game-ui/title-font.woff2') format('woff2'),url('../assets/game-ui/title-font.woff') format('woff'),url('../assets/game-ui/title-font.ttf') format('truetype');font-display:swap;font-weight:400 700}
+@font-face{font-family:BishanTitle;src:url('../assets/game-ui/title-font-yard.woff2') format('woff2');font-display:swap;font-weight:400 700;unicode-range:U+20,U+25,U+2F,U+30,U+31,U+32,U+33,U+34,U+35,U+36,U+37,U+38,U+39,U+3002,U+4E0E,U+4E86,U+4E8B,U+4ECA,U+505A,U+508D,U+516C,U+5173,U+51FA,U+5230,U+529B,U+52A8,U+53BB,U+53E3,U+53F6,U+544A,U+56CA,U+56DE,U+56FE,U+5730,U+591A,U+591C,U+5927,U+5929,U+5934,U+5973,U+59CB,U+5B50,U+5B69,U+5BB6,U+5BFC,U+5C0F,U+5C4B,U+5C71,U+5E02,U+5E1A,U+5F00,U+620F,U+623F,U+626B,U+62FF,U+65B0,U+65E5,U+665A,U+66F4,U+6751,U+6CB3,U+6D3B,U+6D41,U+6E05,U+6E38,U+6E7E,U+6EAA,U+7247,U+72D7,U+732B,U+7530,U+7537,U+753B,U+767D,U+7684,U+78A7,U+793A,U+7B24,U+7CBE,U+7EE7,U+7EED,U+80A5,U+80FD,U+81EA,U+843D,U+884C,U+888B,U+8BDD,U+8D28,U+8D77,U+8DEF,U+8FB9,U+8FC7,U+8FD1,U+8FD4,U+91CC,U+91CD,U+94B1,U+95E8,U+95ED,U+95F4,U+9644,U+9662,U+96C6,U+9AD8,U+9E21,U+FF08,U+FF09,U+FF1A}
+@font-face{font-family:BishanBoot;src:url('../assets/game-ui/title-font-boot.woff2') format('woff2');font-display:swap;font-weight:400 700}
+@font-face{font-family:BishanSubtitle;src:url('../assets/game-ui/subtitle-xiaowei.woff2') format('woff2');font-display:swap;font-weight:400}
+#boot-title .bgs-role,#boot-title .kit-items>button.bgs-start{font-family:BishanBoot,'Songti SC',serif}
+:root.bishan-game{--bgs-ink:#392d1d;--bgs-paper:#efe0b9;--bgs-green:#30574d;--bgs-red:#903f2f;--bgs-left:max(14px,env(safe-area-inset-left));--bgs-right:max(14px,env(safe-area-inset-right));--bgs-top:max(12px,env(safe-area-inset-top));--bgs-bottom:max(12px,env(safe-area-inset-bottom))}
+.bishan-game ::selection{color:#fff4d5;background:#466758}
+.bishan-game button{touch-action:manipulation}
+.bishan-game button:focus-visible,.bishan-game summary:focus-visible{outline:3px solid #e1b35c;outline-offset:3px}
+.bishan-game .bs-ui{font-family:'PingFang SC','Microsoft YaHei',sans-serif}
+.bishan-game .bs-ui .bs-top{display:none!important}
+.bishan-game .bs-ui .bgs-hud-source{display:none!important}
+.bishan-game .bgs-developer-action{display:none!important}
+.bgs-icon{display:block;width:30px;height:30px;object-fit:contain;flex:none;pointer-events:none;filter:drop-shadow(0 2px 1px #2d251c33)}
+.bgs-button-label{min-width:0;line-height:1.25}
+.bishan-game .bs-btn,.bishan-game .vu-button,.bishan-game .kit-menu:not(.arrival-screen) button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding:8px 13px;border:10px solid transparent;border-image:url('../assets/game-ui/secondary.webp') 18% fill / 12px / 0 stretch;border-radius:5px;background:transparent;color:var(--bgs-ink);font-size:14px;line-height:1.35;box-shadow:0 3px 6px #24231526;cursor:pointer;transition:filter .13s,translate .13s}
+.bishan-game .bs-btn .bs-action-icon{width:23px;height:23px;flex:none}
+.bishan-game .bs-btn[hidden],.bishan-game .vu-button[hidden],.bishan-game .bs-turns[hidden]{display:none!important}
+.bishan-game .bs-btn:hover,.bishan-game .vu-button:hover,.bishan-game .kit-menu button:hover{filter:brightness(1.07)}
+.bishan-game .kit-menu button:hover{transform:none}
+.bishan-game .bs-btn:active,.bishan-game .vu-button:active{translate:0 1px;filter:brightness(.92)}
+.bishan-game .bs-btn:disabled,.bishan-game .vu-button:disabled{cursor:default;filter:grayscale(.6);opacity:.55;box-shadow:none;translate:none}
+.bishan-game .bs-btn.on,.bishan-game .bs-btn[aria-pressed=true],.bishan-game .vu-button[aria-expanded=true]{border-image-source:url('../assets/game-ui/primary.webp');color:#fff2cc;background:none}
+.bishan-game .bs-btn.on small{color:#fff2cc}
+.bishan-game .bs-panel,.bishan-game .vu-sheet,.bishan-game .bs-toolbar-drawer,.bgs-more-panel,.bgs-audio-panel,.bgs-local-board,.bishan-game .bs-bag,.bishan-game .world-map{box-sizing:border-box;border:14px solid transparent;border-image:url('../assets/game-ui/panel.webp') 14% fill / 18px / 0 stretch;border-radius:4px;padding:10px 12px;background:none;color:var(--bgs-ink);box-shadow:0 8px 24px #27271740;scrollbar-color:#8b7851 #ead9af}
+.bishan-game .bs-bag-header,.bishan-game .bs-bag-contents{background:none}
+.bishan-game .bs-bag-header h2,.bishan-game .wm-heading h2{font-family:BishanTitle,'Songti SC',serif;font-weight:400}
+.bishan-game .world-map .wm-wrap{max-height:calc(100dvh - 80px)}
+.bishan-game .world-map .wm-controls button{border:8px solid transparent;border-image:url('../assets/game-ui/secondary.webp') 18% fill / 10px / 0 stretch;background:none;color:var(--bgs-ink);min-height:44px}
+.bishan-game .bs-panel h3,.bishan-game .vu-sheet h3,.bishan-game .bs-toolbar-heading h3,.bgs-more-panel h3,.bgs-local-board h3,.bishan-game .bs-inventory h2,.bishan-game .bs-map h2{font:400 23px/1.3 BishanTitle,'Songti SC',serif;color:#493922;margin:0 0 7px}
+.bishan-game .bs-panel p{font-size:14px;line-height:1.6}
+.bishan-game .bs-panel .row{gap:7px}
+.bishan-game .bs-stove-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bishan-game .bs-stove-heading h3{margin:0}
+.bishan-game .bs-stove-heading button{flex:none}
+.bishan-game .bgs-stove-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+.bishan-game .bgs-stove-heading h3{margin:0}.bishan-game .bgs-stove-heading button{flex:none}
+.bishan-game .bgs-stove-body{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+.bishan-game .bgs-stove-open .bgs-person{visibility:hidden}
+.bishan-game .bs-ui:has(>.bs-stove-panel:not([style*="display: none"])) .bgs-person{visibility:hidden}
+.bishan-game .bgs-stove-open .bs-msg{left:auto;right:var(--bgs-right)}
+.bishan-game body:has(.bgs-stove-open)>.kit-touch .kit-stick{visibility:hidden}
+.bishan-game .bs-market-item{min-height:62px}
+.bishan-game .bs-panel .bs-item-icon{width:42px;height:42px}
+.bishan-game .bs-btns.bgs-dock{right:var(--bgs-right);bottom:var(--bgs-bottom);max-width:calc(100vw - 176px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;pointer-events:none;padding:8px 9px 7px;border:7px solid transparent;border-image:url('../assets/game-ui/tray.webp') 10% fill / 12px / 0 stretch;box-sizing:border-box;isolation:isolate;z-index:5}
+.bishan-game .bgs-dock>.bs-btn,.bishan-game .bgs-dock>.bs-turns>summary{display:grid;justify-items:center;align-content:center;gap:1px;min-height:67px;min-width:58px;max-width:92px;padding:4px 6px;border:0;border-image:none;border-radius:5px;background:transparent;box-shadow:none;color:#fff2d4;pointer-events:auto;font-size:12px;text-align:center;line-height:1.25}
+.bishan-game .bgs-dock>.bs-btn .bgs-icon,.bishan-game .bgs-dock>.bs-turns>summary .bgs-icon{width:38px;height:38px}
+.bishan-game .bgs-dock>.bs-btn>.bs-action-icon{width:32px;height:32px}
+.bishan-game .bgs-dock>.bs-btn:is(:hover,:focus-visible),.bishan-game .bgs-dock>.bs-btn.on,.bishan-game .bgs-dock>.bs-btn[aria-expanded=true]{background:#bdad7840;box-shadow:inset 0 0 0 1px #e0c78d}
+.bishan-game .bgs-dock>.bs-btn:disabled{color:#ccbda0;opacity:.55}
+.bishan-game .bgs-build-dock>.bs-btn{max-width:108px}
+.bishan-game .bgs-dock>.bs-btn[aria-label^='重试保存']{max-width:110px;color:#ffe2bc}
+.bishan-game .bs-toolbar-drawer,.bgs-more-panel,.bgs-audio-panel{position:absolute;right:0;bottom:calc(100% + 7px);width:min(354px,calc(100vw - 40px));max-height:calc(100dvh - 174px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;z-index:4}
+.bishan-game .bs-toolbar-drawer,.bgs-more-panel{display:flex;flex-direction:column;overflow:hidden}
+.bishan-game .bs-toolbar-heading,.bgs-more-panel>header{flex:none}
+.bgs-more-panel[hidden]{display:none}
+.bgs-more-panel header,.bgs-local-board header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.bgs-more-panel header h3,.bgs-local-board header h3{margin:0}
+.bgs-more-panel header .bs-btn{font-size:12px}
+.bgs-more-body,.bishan-game .bs-toolbar-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#8b7851 #ead9af}
+.bgs-more-body>.bs-btn,.bishan-game .bs-toolbar-body>.bs-btn{display:flex;justify-content:flex-start;max-width:none;min-height:58px;text-align:left;font-size:13px}
+.bgs-more-body .bgs-icon,.bishan-game .bs-toolbar-body .bgs-icon{width:32px;height:32px}
+.bgs-audio-panel{display:flex;flex-wrap:wrap;gap:6px}
+.bgs-audio-panel .bs-music-status{text-align:left}
+.bishan-game .bs-turns{pointer-events:auto}
+.bishan-game .bs-turn-list{max-height:calc(100dvh - 145px);overflow:auto;background:#e9d9b8;z-index:5}
+.bishan-game .bs-turn-list .bs-btn{font-size:13px}
+.bishan-game .bs-music-volume{background:#e7d7b5;color:#493922;border-radius:3px}
+.bgs-hud{position:absolute;top:var(--bgs-top);left:var(--bgs-left);right:var(--bgs-right);display:flex;align-items:flex-start;justify-content:space-between;gap:20px;pointer-events:none;z-index:2;color:var(--bgs-ink)}
+.bgs-hud[hidden]{display:none}
+.bgs-person{display:flex;align-items:center;gap:9px;border:10px solid transparent;border-image:url('../assets/game-ui/tray.webp') 13% fill / 13px / 0 stretch;min-height:57px;padding:0 10px 0 0;box-sizing:border-box;color:#fff0d0}
+.bgs-portrait{display:block;width:58px;height:58px;object-fit:cover;border:3px solid #ba9654;border-radius:50%;background:#ece0c5;box-shadow:0 2px 4px #1c2c2440;margin:-8px 0 -8px -8px}
+.bgs-person>div{display:grid;gap:4px;min-width:118px}
+.bgs-person strong{font:400 19px/1.25 BishanTitle,'Songti SC',serif}
+.bgs-person span{font-size:11px;font-variant-numeric:tabular-nums;color:#f0dfb8}
+.bgs-resources{display:flex;align-items:center;gap:13px;min-height:60px;border:10px solid transparent;border-image:url('../assets/game-ui/panel.webp') 14% fill / 13px / 0 stretch;padding:1px 6px 1px 5px;box-sizing:border-box}
+.bgs-purse{display:grid;grid-template-columns:31px auto;gap:1px 4px;align-items:center;min-width:72px}
+.bgs-purse img{width:31px;height:35px;object-fit:contain;grid-row:span 2}
+.bgs-purse span{font-size:10px;color:#6b573a}
+.bgs-purse output{font:400 23px/1 BishanTitle,'Songti SC',serif;font-variant-numeric:tabular-nums}
+.bgs-energy{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;min-width:142px;font-size:11px;line-height:1}
+.bgs-energy b{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;font-weight:650}
+.bgs-energy [role=meter]{grid-column:1/-1;position:relative;background:#cabc99;box-shadow:inset 0 1px 2px #3e312d60;border-radius:3px;height:9px;overflow:hidden}
+.bgs-energy i{display:block;height:100%;background:#547958;box-shadow:inset 0 2px 1px #a0b07b}
+.bgs-energy em{position:absolute;inset:0;background:linear-gradient(90deg,transparent 24.3%,#ede0bf 24.3% 25.3%,transparent 25.3% 49.3%,#ede0bf 49.3% 50.3%,transparent 50.3% 74.3%,#ede0bf 74.3% 75.3%,transparent 75.3%)}
+.bgs-energy small:empty{display:none}.bgs-energy small{grid-column:1/-1;font-size:10px;color:#923d2a}
+.bgs-energy[data-low=true] i{background:#a65338;box-shadow:inset 0 2px 1px #ce9266}
+.bgs-hud nav{display:flex;gap:4px;pointer-events:auto;margin:-5px 0}
+.bgs-hud-action{display:grid;justify-items:center;gap:0;align-content:center;border:0;border-radius:3px;background:transparent;min-height:48px;min-width:45px;padding:2px 4px;color:#4e3922;font:400 12px/1.2 BishanTitle,'Songti SC',serif;cursor:pointer}
+.bgs-hud-action img{display:block;width:30px;height:30px;object-fit:contain}
+.bgs-hud-action:hover,.bgs-hud-action[aria-expanded=true]{background:#c8b18466}.bgs-hud-action:disabled{opacity:.45;cursor:default}
+.bgs-hud-action.bgs-hud-map {
+  min-width:56px; padding-inline:6px; background:#2e5247; color:#fff1cd;
+  font-size:14px; font-weight:700; box-shadow:inset 0 0 0 1px #bea06a, 0 2px 4px #382e2345;
+}
+.bgs-hud-action.bgs-hud-map:not(:disabled):hover {background:#3b6253}
+.bgs-hud-action.bgs-hud-map:not(:disabled):active {background:#244439}
+.bgs-hud-action.bgs-hud-map img {width:33px;height:33px}
+.bishan-game .bs-stove-open .bgs-person,.bishan-game .bs-tray-open:has(.bs-bay-panel) .bgs-person{visibility:hidden}
+.bishan-game .vu-sheet{top:calc(var(--bgs-top) + 76px);max-height:calc(100dvh - 190px);z-index:3}
+.bishan-game .vu-sheet>header{background:none;padding:0 0 7px;border-bottom:1px solid #baa477}
+.bishan-game .vu-sheet-content{padding:7px 0 0;background:none;scrollbar-color:#8b7851 #ead9af}
+.bishan-game .vu-inventory{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}
+.bishan-game .vu-inventory dt{display:flex;align-items:center;gap:7px;font-size:13px;min-height:44px}
+.bishan-game .vu-inventory dd{display:flex;align-items:center;justify-content:flex-end;font-size:15px}
+.bishan-game .vu-inventory .bs-item-icon{width:39px;height:39px;flex:none}
+.bgs-local-board{position:absolute;right:var(--bgs-right);top:calc(var(--bgs-top) + 76px);width:min(330px,46vw);max-height:calc(100dvh - 180px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;z-index:3;font-size:14px;line-height:1.7;white-space:pre-line}
+.bgs-local-board p{margin:10px 0}
+.bishan-game .bs-msg,.bishan-game .bs-msg.vu-notice{left:var(--bgs-left);right:auto;top:calc(var(--bgs-top) + 80px);bottom:auto;transform:none;text-align:left;max-width:290px;width:max-content;box-sizing:border-box;background:#37564c;color:#fff0cf;border:1px solid #9a885c;border-radius:5px;box-shadow:0 5px 14px #1d291f35;padding:9px 12px;font-size:13px;line-height:1.55;z-index:3}
+.bishan-game .bs-msg.ok{background:#3d6045}.bishan-game .bs-msg.warn{background:#80603c}.bishan-game .bs-msg.bad{background:#814635}
+.bishan-game .bgs-save-error{display:block!important;width:280px!important;pointer-events:auto}
+.bishan-game .bgs-save-error p{margin:0 0 7px}.bishan-game .bgs-save-error .bs-btn{font-size:12px;padding:4px 8px}
+.bishan-game .bs-msg.vu-notice{width:290px;max-height:calc(100dvh - 250px)}
+.bishan-game .vu-notice-copy{max-height:calc(100dvh - 270px)}
+.bishan-game .vu-notice .vu-button{border-image:none;border:1px solid #d7c18a;background:#efe0b8;color:#493220;padding:5px 8px}
+.bishan-game .vu-notice .vu-dismiss{background:transparent;color:#ffe8bb;box-shadow:none;border-color:#aa8a59}
+.bishan-game .bs-stove-open .bs-msg,.bishan-game .bs-tray-open:has(.bs-bay-panel) .bs-msg{left:auto;right:var(--bgs-right)}
+.bishan-game .bs-ui>.bs-nest,.bishan-game .bs-ui>.bs-visitor{display:flex;align-items:center;gap:3px;min-height:44px;padding:3px 7px;border-width:6px;border-image-width:8px;font-size:13px;z-index:1}
+.bishan-game .bs-ui>.bs-nest[hidden],.bishan-game .bs-ui>.bs-visitor[hidden]{display:none}
+.bishan-game .bs-ui>.bs-nest .bgs-icon,.bishan-game .bs-ui>.bs-visitor .bgs-icon{width:28px;height:28px}
+.bishan-game body>.kit-touch .kit-stick{background:#2d574b45;border:2px solid #d2bb7e99;box-shadow:inset 0 0 0 4px #325f514d}
+.bishan-game body>.kit-touch .kit-stick i{background:#d7c898cc;border:1px solid #f7e7be;box-sizing:border-box;box-shadow:0 3px 6px #1b2d2340}
+.bishan-game .kit-menu:not(.arrival-title):not(.arrival-screen){background:#192b27bd;color:#fff0cb}
+.bishan-game .kit-menu:not(.arrival-title):not(.arrival-screen) h1{font:400 44px/1.3 BishanTitle,'Songti SC',serif;text-shadow:0 3px 8px #142a21;letter-spacing:.06em}
+.bishan-game .kit-menu:not(.arrival-title):not(.arrival-screen) .kit-items{border:16px solid transparent;border-image:url('../assets/game-ui/panel.webp') 14% fill / 22px / 0 stretch;padding:18px;min-width:260px;gap:9px}
+.bishan-game .kit-menu:not(.arrival-title):not(.arrival-screen) button{color:#43301c;background:none;font-size:17px}
+.bishan-game .kit-menu.arrival-title{display:block;padding:0;background:#e9dcb8;isolation:isolate}
+.bishan-game .arrival-title>.arrival-illustration{position:absolute;inset:0;display:block;z-index:-2;background-position:55% center;grid-column:auto;grid-row:auto}
+.bishan-game .arrival-title::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#efe4cda6,transparent 52%),linear-gradient(0deg,#3d493338,transparent 26%)}
+.bishan-game .arrival-title>.arrival-title-copy{position:absolute;top:50%;left:clamp(36px,7.5vw,140px);width:330px;max-width:42vw;padding:0;transform:translateY(-50%);max-height:calc(100dvh - 40px);overflow:auto;display:flex;align-items:center;gap:0;background:none;scrollbar-color:#9f8759 #e6d8bb}
+.bishan-game .arrival-title h1.bgs-logo{font-size:0;margin:0;width:300px;max-width:100%;height:150px;letter-spacing:0;text-shadow:none;flex:none}
+.bgs-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 2px #24322636)}
+.bishan-game .arrival-title .arrival-title-copy>p:not(.arrival-title-resume):not(.arrival-title-feedback){
+ font:400 clamp(20px,2vw,24px)/1.35 BishanSubtitle,'Songti SC','Noto Serif CJK SC',serif;
+ letter-spacing:.025em;color:#20392e;
+ margin:5px 0 18px;padding:1px 5px;box-sizing:border-box;text-align:center;text-wrap:balance;
+ background:linear-gradient(90deg,transparent,#f6ecd5b8 4px,#f6ecd5b8 calc(100% - 4px),transparent);
+}
+.bishan-game .arrival-title .kit-items{width:100%;min-width:0;gap:9px;display:flex;flex-direction:column}
+.bishan-game .arrival-title .kit-items>button.bgs-start{width:100%;min-height:61px;border-image:url('../assets/game-ui/primary.webp') 18% fill / 17px / 0 stretch;color:#fff4d5;font:400 26px/1.2 BishanTitle,'Songti SC',serif;letter-spacing:.1em;background:none;justify-content:center}
+.bishan-game .arrival-title .kit-items>button.bgs-start img{width:29px;height:29px}
+.bishan-game .arrival-title .bgs-native-gender{display:none!important}
+.bgs-role-picker{display:flex;justify-content:center;gap:22px;margin-bottom:10px}
+.bishan-game .kit-menu.arrival-title .bgs-role{display:grid;justify-items:center;align-content:center;gap:2px;min-width:94px;min-height:110px;border:0;border-image:none;background:transparent;padding:4px 8px;box-shadow:none;font:400 16px/1.2 BishanTitle,'Songti SC',serif;color:#4c3d27}
+.bgs-role>img{width:75px;height:75px;border:3px solid #9f875c;border-radius:50%;object-fit:cover;background:#ded4b9;box-shadow:0 3px 6px #394d3433}
+.bishan-game .arrival-title .bgs-role[aria-pressed=true]>img{border-color:#d1a85b;outline:2px solid #325b4d;outline-offset:2px}
+.bishan-game .arrival-title .bgs-role[aria-pressed=true]{color:#244a3d}
+.bishan-game .arrival-title button.bgs-new-game{min-height:44px;background:none;justify-content:center;border-image-width:11px;font-size:13px}
+.bishan-game .arrival-title .arrival-title-tools{display:flex;justify-content:center;gap:18px;margin-top:4px}
+.bishan-game .kit-menu.arrival-title .arrival-title-tools button{display:inline-flex;min-height:44px;gap:4px;border:0;border-image:none;box-shadow:none;background:transparent;padding:0;color:#3e4d36;font-size:12px;text-decoration:none;text-shadow:0 1px #f9ebc9}
+.bishan-game .arrival-title .arrival-title-tools .bgs-icon{width:20px;height:20px}
+.bishan-game .arrival-title .arrival-title-resume{font-size:12px;color:#3d4d37;margin:0 0 10px;line-height:1.5;text-align:center;max-width:100%;text-shadow:0 1px #fff0d3}
+.bishan-game .arrival-title .arrival-title-feedback{font-size:12px;margin:4px 0 0;min-height:16px;color:#45583e}
+@media(max-height:480px) and (orientation:landscape){
+ .bishan-game{--bgs-left:max(10px,env(safe-area-inset-left));--bgs-right:max(10px,env(safe-area-inset-right));--bgs-top:max(9px,env(safe-area-inset-top));--bgs-bottom:max(9px,env(safe-area-inset-bottom))}
+ .bgs-person{gap:6px;min-height:51px;border-width:7px;padding-right:5px}.bgs-portrait{width:45px;height:45px;margin:-7px 0 -7px -6px;border-width:2px}.bgs-person>div{min-width:104px;gap:5px}.bgs-person strong{font-size:15px}.bgs-person span{font-size:10px}
+ .bgs-resources{gap:8px;min-height:52px;border-width:7px;padding:1px 3px}.bgs-purse{grid-template-columns:25px auto;min-width:61px;gap:1px 3px}.bgs-purse img{width:25px;height:31px}.bgs-purse output{font-size:20px}.bgs-purse span{font-size:9px}.bgs-energy{min-width:105px;gap:4px 5px;font-size:10px}.bgs-energy b{font-size:11px}.bgs-energy small{font-size:9px}
+ .bgs-hud{gap:8px}.bgs-hud nav{gap:0}.bgs-hud-action{min-width:44px;padding:2px;min-height:46px;font-size:11px}.bgs-hud-action img{width:27px;height:27px}
+ .bgs-hud-action.bgs-hud-map {min-width:50px;font-size:13px}
+ .bgs-hud-action.bgs-hud-map img {width:29px;height:29px}
+ .bishan-game .bs-btns.bgs-dock{max-width:calc(100vw - 155px);padding:4px 6px 3px;gap:3px;border-width:6px}
+ .bishan-game .bgs-dock>.bs-btn,.bishan-game .bgs-dock>.bs-turns>summary{min-height:54px;min-width:47px;max-width:77px;padding:2px 5px;font-size:11px}
+ .bishan-game .bgs-dock>.bs-btn .bgs-icon,.bishan-game .bgs-dock>.bs-turns>summary .bgs-icon{width:31px;height:31px}.bishan-game .bgs-dock>.bs-btn>.bs-action-icon{width:28px;height:28px}
+ .bishan-game .bs-panel,.bishan-game .bs-toolbar-drawer,.bgs-more-panel,.bishan-game .vu-sheet{border-width:10px;border-image-width:14px;padding:6px 7px}
+ .bishan-game .bs-panel h3,.bishan-game .bs-toolbar-heading h3,.bgs-more-panel h3,.bishan-game .vu-sheet h3{font-size:20px}
+ .bishan-game .bs-panel p{font-size:13px;line-height:1.5}.bishan-game .bs-panel .bs-btn{font-size:12px;padding:5px 7px}
+ .bishan-game .bs-panel .bgs-icon{width:26px;height:26px}
+ .bishan-game .bs-ui>.bs-panel{bottom:calc(var(--bgs-dock-height,80px) + var(--bgs-bottom) + 8px);max-height:calc(100dvh - var(--bgs-dock-height,80px) - var(--bgs-bottom) - 83px);overflow:auto}
+ .bishan-game .bs-ui>.bs-panel:is(.bs-bay-panel,.bs-shed-panel,.bgs-stove-panel,.bs-sluice-panel,.bs-fish-lantern-panel){bottom:auto}
+ .bishan-game .bs-ui>.bs-panel.bs-sluice-panel{top:var(--bgs-top);left:var(--bgs-left);max-height:calc(100dvh - var(--bgs-top) - var(--bgs-bottom))}
+ .bishan-game .bs-ui>.bs-panel.bs-fish-lantern-panel{max-height:calc(100dvh - 24px)}
+ .bishan-game .bs-ui>.bgs-stove-panel{top:var(--bgs-top);left:var(--bgs-left);right:auto;width:min(296px,42vw);min-width:0;transform:none;max-height:calc(100dvh - var(--bgs-dock-height,80px) - var(--bgs-bottom) - 22px);overflow:hidden;flex-direction:column}
+ .bishan-game .bs-ui>.bgs-stove-panel[style*='display: block']{display:flex!important}
+ .bishan-game .bs-stove-panel .bs-recipe-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(82px,.62fr)}
+ .bishan-game .bs-stove-panel .bs-ingredient-button .bs-item-icon{width:22px;height:22px}
+ .bishan-game .bs-stove-panel .bs-recipe-choice>.bs-btn{padding-inline:3px;gap:3px;min-width:0}
+
+ .bishan-game .bs-toolbar-drawer,.bgs-more-panel,.bgs-audio-panel{max-height:calc(100dvh - 174px);width:min(330px,calc(100vw - 40px))}
+ .bishan-game .bs-msg,.bishan-game .bs-msg.vu-notice{top:calc(var(--bgs-top) + 64px);max-width:min(280px,43vw);max-height:calc(100dvh - 235px);font-size:12px;padding:7px 10px}
+ .bishan-game .vu-notice-copy{max-height:calc(100dvh - 255px)}
+ .bishan-game .vu-sheet,.bgs-local-board{top:calc(var(--bgs-top) + 63px);max-height:calc(100dvh - 167px)}
+ .bishan-game .arrival-title>.arrival-title-copy{left:max(28px,env(safe-area-inset-left));width:250px;max-width:42vw;max-height:calc(100dvh - 18px)}
+ .bishan-game .arrival-title h1.bgs-logo{width:180px;height:82px}
+ .bishan-game .arrival-title .arrival-title-copy>p:not(.arrival-title-resume):not(.arrival-title-feedback){font-size:clamp(16px,2.7vw,18px);margin:4px 0 9px}
+ .bgs-role-picker{gap:22px;margin-bottom:4px}.bishan-game .kit-menu.arrival-title .bgs-role{min-height:70px;min-width:66px;padding:2px 5px;font-size:12px}.bgs-role>img{width:45px;height:45px}
+ .bishan-game .arrival-title .kit-items{gap:4px}.bishan-game .arrival-title .kit-items>button.bgs-start{min-height:46px;font-size:21px}.bishan-game .arrival-title button.bgs-new-game{min-height:44px;font-size:11px}.bishan-game .kit-menu.arrival-title .arrival-title-tools button{font-size:11px;min-height:44px}.bishan-game .arrival-title .arrival-title-feedback{min-height:12px;font-size:10px;margin-top:0}.bishan-game .arrival-title .arrival-title-resume{font-size:10px;margin-bottom:4px}
+}
+@media(max-width:600px) and (orientation:portrait){.bgs-person>div{min-width:0}.bgs-person strong{font-size:14px}.bgs-person{max-width:40vw;padding-right:2px}.bgs-portrait{width:38px;height:38px}.bgs-resources{gap:5px;padding:1px;border-width:6px}.bgs-purse{min-width:45px;grid-template-columns:20px auto}.bgs-purse img{width:20px}.bgs-energy{min-width:75px;font-size:10px}.bgs-energy b{font-size:10px}.bgs-hud nav{position:absolute;top:65px;right:0;background:#e9dab8;border-radius:4px}.bishan-game .bs-btns.bgs-dock{max-width:calc(100vw - 30px)}.bishan-game .arrival-title>.arrival-title-copy{left:50%;top:auto;bottom:7%;transform:translateX(-50%);width:280px;max-width:86vw;max-height:80dvh}.bishan-game .arrival-title::after{background:linear-gradient(0deg,#efe4cde6,transparent 83%)}.bishan-game .arrival-title>.arrival-illustration{background-position:65% center}.bishan-game .arrival-title h1.bgs-logo{width:240px;height:115px}.bgs-role>img{width:56px;height:56px}.bishan-game .arrival-title .bgs-role{min-height:90px}.bishan-game .bgs-role-picker{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){.bishan-game *{transition:none!important}}
+
+.bishan-game .bs-sluice-view .bgs-hud{visibility:hidden}
+.bishan-game .bs-lantern-open .bgs-hud{visibility:hidden}
+.bishan-game .bs-ui>.bs-sluice-panel{max-height:calc(100dvh - 24px);overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+
+.bishan-game .bs-cat-meal-card {
+  position:absolute; z-index:4; top:calc(var(--bgs-top) + 70px); left:var(--bgs-left);
+  box-sizing:border-box; width:min(340px,calc(100vw - var(--bgs-left) - var(--bgs-right)));
+  padding:6px 9px 8px; border:10px solid transparent;
+  border-image:url('../assets/game-ui/panel.webp') 14% fill / 15px / 0 stretch;
+  color:var(--bgs-ink); pointer-events:auto;
+}
+.bishan-game .bs-cat-meal-card[hidden]{display:none}
+.bs-cat-meal-card h3{margin:0 0 5px;font:400 18px/1.35 BishanTitle,'Songti SC',serif}
+.bs-cat-meal-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bishan-game .bs-cat-meal-actions>.bs-btn{padding:3px 4px;min-height:44px}
+@media (max-height:460px){
+  .bishan-game .bs-cat-meal-card{top:calc(var(--bgs-top) + 59px);width:min(295px,45vw)}
+  .bs-cat-meal-card h3{font-size:16px}
+}
+
+/* 山路和灶台都用旧纸面板，常用动作放在可滚动的食材清单上方。 */
+.bishan-game .bs-bag[open] { display:flex; flex-direction:column; }
+.bishan-game .bs-bag .bs-bag-contents { min-height:0; touch-action:pan-y; }
+.bishan-game .bs-bag .bs-bag-header { flex:none; }
+#app .bs-ui>.bs-gather-panel,
+#app .bs-ui>.bs-stove-panel {
+  top:var(--bgs-top); bottom:auto; left:var(--bgs-left); right:auto; transform:none;
+  min-width:0; width:min(388px,calc(100vw - 32px));
+  max-height:calc(100dvh - var(--bgs-dock-height,90px) - var(--bgs-bottom) - var(--bgs-top) - 10px);
+  flex-direction:column; overflow:hidden;
+}
+#app .bs-ui:has(.bs-gather-panel:not([style*="display: none"])) .bgs-person,
+body:has(.bs-gather-panel:not([style*="display: none"]))>.kit-touch .kit-stick { visibility:hidden; }
+#app .bs-gather-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+#app .bs-gather-list .bs-btn {
+  display:grid; grid-template-columns:auto 1fr; gap:1px 4px; text-align:left;
+  padding:3px; border-width:6px; line-height:1.25; min-height:48px;
+}
+#app .bs-gather-list .bs-item-icon { grid-row:1/3; width:36px; height:36px; }
+#app .bs-gather-list small { color:#674322; font-size:12px; }
+#app .bs-stove-panel .bs-cooking-heading h3 { margin:0; display:flex; align-items:center; gap:6px; }
+#app .bs-stove-panel .bs-cooking-heading small { font:500 13px/1.4 system-ui,sans-serif; color:#4e5435; }
+#app .bs-stove-panel .bs-cooking-body { scrollbar-color:#92723f #ebd9ae; }
+#app .bs-stove-panel .row { align-items:center; }
+.bs-recipe-book { width:100%; min-width:0; }
+.bs-recipe-tabs,.bs-heat-options { display:flex; width:100%; gap:5px; }
+#app .bs-recipe-tabs .bs-btn, #app .bs-heat-options .bs-btn {
+  flex:1 1 auto; min-width:0; border-width:6px; padding:3px 6px; white-space:nowrap;
+}
+#app .bs-recipe-tabs .bs-btn :is(.bgs-icon,.bs-action-icon),
+#app .bs-recipe-choice .bs-btn :is(.bgs-icon,.bs-action-icon),
+#app .bs-heat-options .bs-btn :is(.bgs-icon,.bs-action-icon) { display:none; }
+.bs-recipe-entry { padding:9px 0 7px; border-bottom:1px solid #96764466; }
+#app .bs-recipe-choice { display:grid; grid-template-columns:minmax(0,1fr) minmax(84px,32%); }
+#app .bs-recipe-choice>.bs-btn {
+  min-width:0; border-width:6px; padding:2px 4px; gap:4px; font-size:14px; line-height:1.3;
+}
+#app .bs-recipe-choice .bs-ingredient-button { justify-content:flex-start; }
+#app .bs-recipe-choice .bs-item-icon { width:37px; height:37px; }
+#app .bs-recipe-choice>.bs-btn:disabled { opacity:.8; color:#503f2d; }
+.bs-recipe-needs { display:flex; align-items:center; flex-wrap:wrap; gap:2px 7px; margin-top:4px; font-size:13px; }
+.bs-recipe-needs span { display:inline-flex; align-items:center; }
+#app .bs-recipe-needs .bs-item-icon { width:23px; height:23px; }
+.bs-recipe-short { color:#8c3c27; }
+.bs-recipe-note,.bs-mastered { font-size:12px; color:#56432a; }
+.bs-mastered { font-weight:bold; color:#255c42; }
+.bs-recipe-empty { padding:12px 0; }
+#app .bs-pan-swipe { touch-action:pan-y; }
+#app .bs-ui>.bs-market-panel { width:min(408px,calc(100vw - 24px)); }
+#app .bs-market-heading h3 { white-space:nowrap; }
+#app .bs-market-heading { align-items:center; flex-wrap:wrap; }
+#app .bs-market-panel .bs-btn { padding:4px 6px; border-width:6px; }
+#app .bs-market-item .bs-item-icon { width:32px; height:32px; }
+#app .bs-market-panel .bs-market-tabs .bs-btn :is(.bs-action-icon,.bgs-icon) { display:none; }
+#app .bs-market-panel .bs-market-quantity .bs-btn :is(.bs-action-icon,.bgs-icon) { display:none; }
+#app .bs-market-panel .bs-market-total .bs-item-icon { width:24px; height:24px; }
+#app .bs-market-panel .bs-market-quantity { justify-content:space-between; gap:4px; }
+@media (orientation:landscape) and (max-height:520px) {
+  #app .bs-ui>.bs-stove-panel, #app .bs-ui>.bs-gather-panel { width:min(360px,44vw); }
+  #app .bs-ui>.bs-market-panel { width:min(362px,51vw); }
+  #app .bs-stove-panel .bs-cooking-heading, #app .bs-gather-panel .bs-cooking-heading { margin-bottom:1px; }
+  #app .bs-cooking-heading>.bs-btn { padding:2px 6px; border-width:6px; }
+  #app .bs-stove-panel .bs-cooking-heading small { font-size:12px; }
+  #app .bs-stove-panel .bs-cooking-body p, #app .bs-gather-panel .bs-cooking-body p { margin-bottom:5px; }
+  #app .bs-recipe-choice>.bs-btn { font-size:13px; }
+  #app .bs-recipe-choice .bs-item-icon { width:32px; height:32px; }
+  #app .bs-recipe-needs { gap:1px 5px; font-size:12px; }
+  #app .bs-recipe-needs .bs-item-icon { width:20px; height:20px; }
+  #app .bs-recipe-entry { padding:6px 0; }
+  #app .bs-market-panel .bs-quote-item .bs-item-icon { width:30px; height:30px; }
+  #app .bs-market-panel .row { gap:4px; justify-content:space-between; }
+  #app .bs-market-panel .row .bs-btn :is(.bs-action-icon,.bgs-icon) { display:none; }
+}
+@media (orientation:portrait) {
+  #app .bs-ui>.bs-stove-panel, #app .bs-ui>.bs-gather-panel {
+    top:auto; bottom:calc(var(--bgs-dock-height,100px) + var(--bgs-bottom) + 8px);
+    max-height:calc(100dvh - var(--bgs-dock-height,100px) - 104px);
+  }
+}
+
+#app:has(.bs-panel:not([style*="display: none"]) .bs-cooking-body,.bs-market-panel:not([style*="display: none"]),.bs-bag[open]) { touch-action:pan-y; }
+#app .bs-ui:has(.bs-gather-panel:not([style*="display: none"])) .bs-msg { left:auto; right:var(--bgs-right); }
+#app .bs-ui>.bs-table-panel, #app .bs-ui>.bs-fridge-panel {
+  width:min(394px,calc(100vw - 24px)); min-width:0;
+  max-height:calc(100dvh - var(--bgs-dock-height,92px) - var(--bgs-bottom) - 92px);
+}
+#app .bs-table-panel .bs-meal-choice { width:100%; padding:3px 7px; border-width:6px; white-space:normal; }
+#app .bs-stove-panel .bs-recipe-tabs, #app .bs-gather-list { touch-action:pan-y; }
+@media (orientation:landscape) and (max-height:520px) {
+  #app .bs-gather-panel .bs-cooking-body p { display:none; }
+  #app .bs-gather-panel .bs-cooking-body:has(.bs-gather-list>.bs-btn:only-child.on) p { display:block; }
+  #app .bs-gather-panel .bs-gather-list { gap:4px; }
+  #app .bs-gather-panel .bs-gather-list .bs-btn { min-height:46px; padding-block:0; }
+  #app .bs-gather-panel .bs-gather-list .bs-item-icon { width:30px; height:30px; }
+  #app .bs-ui>.bs-table-panel, #app .bs-ui>.bs-fridge-panel { width:min(352px,52vw); }
+}
+
+/* 远处的图标只占一小圈木牌，手指仍可点到整块区域。 */
+#app .bs-ui > .bs-nest.yard-icon {
+  width:44px; height:44px; padding:0; border:0; border-image:none;
+  box-shadow:none; background:none; isolation:isolate;
+}
+#app .bs-ui > .bs-nest.yard-icon::before {
+  content:""; position:absolute; inset:6px; z-index:-1;
+  background:#f7e8be; border:1px solid #88653b; border-radius:50%;
+  box-shadow:0 2px 4px #2c271e45;
+}
+#app .bs-ui > .bs-nest.yard-icon .bgs-button-label { display:none }
+#app .bs-ui > .bs-nest.yard-icon :is(.bgs-icon,.bs-action-icon) { width:22px; height:22px; margin:0 }
+#app .bs-ui > .bs-nest.yard-icon:hover::before { background:#fff6d8; border-color:#375b49 }
+#app .bs-ui:has(.bgs-more-panel:not([hidden]),.bs-home-room-picker:not([hidden]),.bgs-local-board) > .bs-nest {visibility:hidden}
+#app .bs-yard-night > :is(.bs-nest,.bs-farm-tags,.bs-farm-slip) {filter:brightness(.84)}
+#app .bs-ui:has(.bs-farm-slip:not([hidden])) .bs-msg.info {
+  top:auto; bottom:calc(var(--bgs-dock-height,80px) + 20px); pointer-events:none;
+}
+#app .bs-yard-night .bgs-hud, #app .bs-yard-night .bgs-dock:not(:has(.bgs-more-panel:not([hidden]))) {filter:brightness(.91)}
+#app #bgs-drawer-mountain {width:min(314px,calc(100vw - 32px))}
+@media(max-height:500px) {
+  #app .bs-farm-slip.bs-room-note:not([hidden]) {
+    left:var(--bgs-left);right:auto;display:block;max-width: min(184px,28vw);
+    max-height:calc(100dvh - 214px);overflow:auto;overscroll-behavior:contain;
+  }
+  #app .bs-room-note :is(.farm-notes,.bs-farm-slip-main) {width:100%;min-width:0}
+  #app .bs-room-note .bs-farm-slip-links {margin-top:3px}
+  #app #bgs-drawer-mountain {padding:4px;border-width:9px;max-height:calc(100dvh - 161px)}
+  #app #bgs-drawer-mountain header {margin-bottom:4px}
+  #app #bgs-drawer-mountain .bs-btn {min-height:44px;padding:1px 5px;border-width:6px}
+  #app #bgs-drawer-mountain .bgs-more-body {gap:4px}
+}
+
+/* 标题页与读档 */
+#status[hidden],.bishan-game .kit-menu.arrival-title button[hidden]{display:none!important}
+.bishan-game .arrival-title .arrival-title-copy>p:not(.arrival-title-resume):not(.arrival-title-feedback){
+  width:100%;max-width:none;font-size:min(20px,2.6vw);white-space:nowrap;
+  padding:4px 0;letter-spacing:0;color:#1d3529;
+}
+.bishan-game .arrival-title .arrival-title-resume{
+  font:600 14px/1.6 "PingFang SC",sans-serif;color:#243c31;
+  padding:0 9px;background:#f5e9d0da;
+}
+.bishan-game .arrival-title .arrival-title-feedback:empty{display:none}
+.bishan-game .arrival-title>.arrival-title-copy{overflow-x:hidden}
+.bishan-game .arrival-title .kit-items>button.bgs-start{min-height:56px}
+.bishan-game .arrival-title .arrival-title-tools button{font-size:14px;color:#253b30;text-shadow:0 1px 1px #fff7df}
+.bgs-hud-action.bgs-chosen{background:#faefd2;box-shadow:inset 0 -3px 0 #953f24;color:#793421}
+.bgs-hud-action[aria-label="饭单"]{font-family:"PingFang SC","Songti SC",serif;font-weight:650}
+@media(max-height:560px) and (orientation:landscape){
+ .bishan-game .arrival-title .arrival-title-copy>p:not(.arrival-title-resume):not(.arrival-title-feedback){font-size:16px;margin:2px 0 5px;padding:2px 0}
+ .bishan-game .arrival-title .arrival-title-resume{margin:0 0 5px;font-size:12px}
+ .bishan-game .arrival-title .kit-items>button.bgs-start{min-height:45px;padding-block:0}
+ .bishan-game .arrival-title .kit-items>button.bgs-new-game{padding-block:0;min-height:44px;font-size:13px;border-width:6px}
+ .bishan-game .arrival-title .arrival-title-tools{margin-top:0}
+ .bishan-game .kit-menu.arrival-title .arrival-title-tools button{font-size:12px}
+ .bishan-game .arrival-title h1.bgs-logo{height:clamp(48px,18dvh,92px)}
+ .bishan-game .arrival-title .kit-items{gap:3px}
+ .bishan-game .arrival-title .bgs-role-picker{margin-bottom:0}
+}
+@media(max-height:369px) and (orientation:landscape){
+ .bishan-game .arrival-title .kit-items{display:grid;grid-template-columns:1fr auto;align-items:center}
+ .bishan-game .arrival-title .kit-items>button.bgs-start{font-size:16px;padding:0 3px}
+ .bishan-game .arrival-title .bgs-role-picker,.bishan-game .arrival-title .arrival-title-tools,.bishan-game .arrival-title .kit-items:not(:has(.bgs-new-game:not([hidden]))) .bgs-start{grid-column:1/-1}
+ .bishan-game .arrival-title .bgs-new-game{padding-inline:3px}
+ .bishan-game .arrival-title h1.bgs-logo{height:15dvh}
+}
+@media(max-width:685px){
+  .bgs-energy{min-width:78px}.bgs-purse{min-width:40px}.bgs-person{padding-right:4px}
+  .bgs-resources{gap:5px;padding-inline:3px}.bgs-hud{gap:4px}
+}
+@media(max-width:560px) and (orientation:landscape){
+  .bgs-energy,.bgs-purse span,.bgs-portrait{display:none}
+}
+@media(orientation:portrait){
+ .bishan-game .arrival-title .arrival-title-copy>p:not(.arrival-title-resume):not(.arrival-title-feedback){font-size:min(17px,5vw)}
+}
+
+/* 跟路走时，停步按钮与原来的院内便签共用位置。 */
+.bs-walking{
+  position:absolute;top:calc(var(--bgs-top) + 80px);left:var(--bgs-left);z-index:5;
+  display:flex;align-items:center;gap:10px;pointer-events:auto;
+  color:var(--bgs-ink);font:600 15px/1.3 "Songti SC",serif;
+  border:7px solid transparent;border-image:url('../assets/game-ui/panel.webp') 15% fill / 12px;
+  padding:0 0 0 7px;
+}
+.bs-walking[hidden],.bs-following :is(.bs-farm-slip,.bs-farm-tags){display:none!important}
+.bs-walking button{
+  min-width:52px;min-height:44px;cursor:pointer;font:600 14px "PingFang SC",sans-serif;
+  background:var(--bgs-green);border:0;color:#fff7dc;border-radius:3px;
+}
+.bs-walking button:hover{background:#3f6b59}
+.bs-walking button:active{background:#244439}
+@media(max-height:510px) and (orientation:landscape){
+ .bs-walking{top:calc(var(--bgs-top) + 57px);font-size:14px;gap:6px;border-width:5px}
+}
+

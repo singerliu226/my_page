@@ -39,6 +39,8 @@ describe('后花园', () => {
     const files = [
       gardenContent.headline.play.href,
       gardenContent.headline.image.src,
+      gardenContent.bishan.play.href,
+      gardenContent.bishan.image.src,
       ...gardenContent.games.flatMap((game) => [game.play.href, game.image.src, game.extra?.src]),
       ...gardenContent.films.flatMap((film) => [film.video, film.poster]),
       ...gardenContent.credits.flatMap((credit) => (credit.links ?? []).map((link) => link.href)),
@@ -56,6 +58,25 @@ describe('后花园', () => {
     expect(screen.getByText(/这里是单机版/)).toBeInTheDocument();
     expect(screen.getByText(/走到空凳子旁按 E 坐下/)).toBeInTheDocument();
     expect(screen.getByText(/按住屏幕拖动走路/)).toBeInTheDocument();
+  });
+
+  test('碧山展示实际画面和试玩记录，并整页打开游戏', () => {
+    pretendPhone(false);
+    renderGarden();
+
+    const caseStudy = screen.getByRole('article', { name: '碧山' });
+    expect(within(caseStudy).getByRole('img')).toHaveAttribute('src', '/portfolio/garden/bishan-yard.jpg');
+    expect(within(caseStudy).getByText(/阿粟进不去，饭也做不成/)).toBeInTheDocument();
+    const playLink = within(caseStudy).getByRole('link', { name: /试玩碧山/ });
+    expect(playLink).toHaveAttribute('href', '/play/bishan/index.html');
+    let intercepted;
+    document.addEventListener('click', (event) => {
+      intercepted = event.defaultPrevented;
+      event.preventDefault();
+    }, { once: true });
+    fireEvent.click(playLink);
+    expect(intercepted).toBe(false);
+    expect(document.querySelector('iframe')).toBeNull();
   });
 
   test('电脑上点“开始玩”才加载游戏，在页内的试玩窗里打开，可以关掉', () => {
@@ -89,11 +110,11 @@ describe('后花园', () => {
     expect(document.querySelector('iframe')).toBeNull();
   });
 
-  test('两部短片可以直接播放，不自动加载', () => {
+  test('三部短片可以直接播放，标出无声节选', () => {
     renderGarden();
 
     const films = [...document.querySelectorAll('video')];
-    expect(films).toHaveLength(2);
+    expect(films).toHaveLength(3);
     films.forEach((film) => {
       expect(film).toHaveAttribute('controls');
       expect(film).toHaveAttribute('preload', 'none');
@@ -101,6 +122,8 @@ describe('后花园', () => {
     });
     expect(document.querySelector('video source[src="/media/hey-marvis.mp4"]')).not.toBeNull();
     expect(document.querySelector('video source[src="/media/guo-shengri.mp4"]')).not.toBeNull();
+    expect(document.querySelector('video source[src="/media/zhe-yi-nian-excerpt.mp4"]')).not.toBeNull();
+    expect(screen.getByText(/12 秒无声节选/)).toBeInTheDocument();
   });
 
   test('页尾列出素材署名', () => {

@@ -1,13 +1,12 @@
 /**
- * @fileoverview “后花园”页的内容：能直接玩的小游戏、能直接看的短片。
- * 每件作品只讲两件事：这是什么，怎么玩。玩法照各游戏自带的说明写，按键和按钮名要和游戏里一致。
+ * @fileoverview “后花园”的游戏、试玩记录与短片。
  * 游戏文件由 scripts/garden/sync.mjs 同步进 public/play。
  */
 export const gardenContent = {
   masthead: {
     eyebrow: '副刊 · BACK GARDEN',
     title: '后花园',
-    lead: '正经项目之外，我和 AI 一起做的小东西。游戏点开就能玩，不用登录；短片点开就能看。',
+    lead: '这是我在鹅创营做的游戏和短片。可以进寿司店吃点东西，也可以看看《碧山》里阿公家的院子。',
   },
 
   headline: {
@@ -15,7 +14,7 @@ export const gardenContent = {
     kicker: '头条',
     title: '鹅羽鮨',
     tagline: '一家只招待企鹅的寿司小店',
-    summary: '先给自己的企鹅挑一身打扮，然后进店找个座，点几盘寿司，和邻座干个杯。这里是单机版，店里的其他客人由电脑扮演。',
+    summary: '值周那天，我在群里开了一家像素寿司店，大家进来点餐、干杯，也有人晒了结账小票。这里是单机版，店里的其他客人由电脑扮演。',
     howTitle: '怎么玩',
     how: [
       { label: '电脑', text: 'WASD 或方向键走路。走到空凳子旁按 E 坐下，坐下后按 M 点餐，按 C 干杯。' },
@@ -23,9 +22,28 @@ export const gardenContent = {
     ],
     play: { href: '/play/eyuzu/index.html', label: '进店坐坐', note: '约 0.4 MB' },
     image: {
-      src: '/portfolio/garden/eyu-solo-desktop.jpg',
+      src: '/portfolio/garden/eyu-store.jpg',
       alt: '鹅羽鮨单机版：电脑上看到的整家店，吧台、餐桌和正在吃饭的企鹅',
     },
+  },
+
+  bishan: {
+    id: 'bishan',
+    kicker: '个人创作 · 乡村生活模拟',
+    title: '碧山',
+    tagline: '放暑假了，回阿公家住几天',
+    summary: '本来想做个修屋游戏，写着写着，发现自己想念的是家乡的那间小屋。游戏里可以骑车去溪边钓鱼，回来自己做饭，也可以请猫管家阿粟接手。',
+    howTitle: '试玩时碰到的一件事',
+    how: [
+      { label: '问题', text: '我拿桌子堵住厨房门，再走去溪边，阿粟居然隔着墙把饭做好了。' },
+      { label: '改法', text: '我把“走到灶台前”单独写成一步。再堵门试，阿粟进不去，饭也做不成。' },
+    ],
+    image: {
+      src: '/portfolio/garden/bishan-yard.jpg',
+      alt: '《碧山》实机画面：阿公家的瓦屋、自行车、菜地和门前通往溪边的小路',
+    },
+    caption: '《碧山》实机画面',
+    play: { href: '/play/bishan/index.html', label: '试玩碧山', note: '手机横屏游玩，初次打开需加载素材', fullPage: true },
   },
 
   gamesTitle: '还有三个小游戏',
@@ -58,26 +76,36 @@ export const gardenContent = {
     },
   ],
 
-  filmsTitle: '两部 AI 短片',
-  filmsLead: '都是我在鹅创营的作业，点开就能看。',
+  filmsTitle: '三部 AI 短片',
+  filmsLead: '这三部都做于鹅创营。《这一年》在这里放的是无声节选。',
   films: [
     {
       id: 'guo-shengri',
       title: '过生日',
       meta: '1 分 55 秒',
-      summary: '五位同事给马维斯准备生日惊喜：草莓被偷吃了，音乐放早了，蛋糕还被压坏。马维斯吃了一口，又吃了第二口。',
+      summary: '五位同事给马维斯准备生日惊喜，音乐却放早了，蛋糕也被压坏。我写剧本和分镜，再挑生成的镜头做剪辑。后来补了几处剧情提示，交代误会是怎么回事。',
       video: '/media/guo-shengri.mp4',
       poster: '/media/guo-shengri.jpg',
       posterAlt: '《过生日》片尾：六个戴围巾的角色围着一块蛋糕',
     },
     {
       id: 'hey-marvis',
-      title: 'Hey Marvis',
+      title: 'Hey, Marvis',
       meta: '2 分 12 秒',
-      summary: '像素闯关片。小企鹅在生活、学习、工作三关里被电脑问题卡住，每次喊一声“Hey, Marvis!”，请 Marvis 来帮忙。',
+      summary: '做片子前，我通过小红书收回 51 份问卷，做了 5 次访谈，整理出 29 条有效反馈。我把误删文件、卡顿和断网写成小企鹅的关卡，再让 Marvis 来帮忙。',
       video: '/media/hey-marvis.mp4',
       poster: '/media/hey-marvis.jpg',
       posterAlt: '《Hey Marvis》画面：小企鹅站在书桌上喊出“Hey, Marvis!”',
+    },
+    {
+      id: 'zhe-yi-nian',
+      title: '这一年',
+      meta: '古今对话音乐短片 · 12 秒无声节选',
+      summary: '让古人与现代人坐进同一个小剧场，聊岗位变化、面孔被冒用这些事。我写了剧本和歌词，也负责剪辑。原先想让台上人物轮流唱，生成时常把声音分错，后来改成一个画外声音唱整首歌。',
+      video: '/media/zhe-yi-nian-excerpt.mp4',
+      poster: '/media/zhe-yi-nian.jpg',
+      posterAlt: '《这一年》剧照：古人与现代人在舞台上看一份文件',
+      landscape: true,
     },
   ],
 

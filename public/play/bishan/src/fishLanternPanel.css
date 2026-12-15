@@ -1,0 +1,56 @@
+.bs-lantern-open .bs-btns,
+.bs-lantern-open:has([data-lantern="fish-lantern-eave"]) .bs-top,
+body:has(.bs-lantern-open) .kit-touch {visibility:hidden}
+.bs-fish-lantern-panel .bs-action-icon {width:17px;height:17px; margin-inline-end:4px}
+.bs-fish-lantern-panel .fl-reward {display:flex; padding-top:7px}
+.bs-fish-lantern-panel .fl-paper {white-space:normal}
+.bs-panel.bs-fish-lantern-panel {
+  top:50%; bottom:auto; right:clamp(12px,3vw,42px); left:auto; transform:translateY(-50%);
+  width:clamp(268px,27vw,356px); min-width:0; box-sizing:border-box;
+  max-height:calc(100dvh - 24px); overflow-y:auto; overscroll-behavior:contain;
+  padding:clamp(13px,2vw,22px); border:1px solid #887250; border-radius:12px;
+  background:#f0e3c7; color:#31291f; box-shadow:0 9px 22px #241c1939;
+  scrollbar-color:#9b7853 #e8d9b7;
+}
+.bs-fish-lantern-panel h3 {
+  color:#3a4534; font-family:"Songti SC","Noto Serif SC",serif;
+  font-size:clamp(22px,2.5vw,32px); line-height:1.18; font-weight:700;
+  margin:0 0 12px;
+}
+.bs-fish-lantern-panel p {font-size:16px; line-height:1.58; margin:0 0 15px}
+.bs-fish-lantern-panel ::selection {background:#cbac78;color:#31291f}
+.bs-fish-lantern-panel .bs-btn {min-height:44px; padding:7px 11px; font-size:14px; border-width:1px}
+.bs-fish-lantern-panel .fl-leave {background:transparent}
+.bs-fish-lantern-panel .fl-actions {gap:8px}
+.fl-steps {
+  display:flex; gap:3px 8px; flex-wrap:wrap; list-style:none;
+  padding:0 0 9px; margin:0 0 12px; border-bottom:1px solid #beb092;
+  color:#68583f; font-size:12px; line-height:1.4;
+}
+.fl-steps [aria-current=step] {color:#6a3228; font-weight:740; text-decoration:underline; text-underline-offset:3px}
+.fl-steps [data-done] {color:#42593c}
+.fl-papers {display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; margin-bottom:3px}
+.fl-papers .fl-paper {
+  display:grid; grid-template-columns:23px 1fr; grid-template-rows:auto auto;
+  gap:0 8px; align-content:center; text-align:start; background:#f5e9ce;
+}
+.fl-paper .fl-pattern {align-self:center; grid-row:1/3; height:27px; border:1px solid #795c41; border-radius:3px}
+.fl-paper[data-cloth=red] .fl-pattern {background:#ae5949 radial-gradient(ellipse at 48% 16%,transparent 65%,#e6bd8b 66% 75%,transparent 76%) 0 0 / 9px 10px}
+.fl-paper[data-cloth=blue] .fl-pattern {background:#49677a radial-gradient(ellipse at 54% -80%,transparent 68%,#d7c394 69% 77%,transparent 78%) 0 0 / 14px 7px}
+.fl-paper small {font-size:11px;color:#68583f; line-height:1.28}
+.fl-paper[aria-pressed=true] {outline:2px solid #745035; outline-offset:-2px;background:#e8cf9f}
+.fl-world-hint {position:absolute;width:32px;height:32px; transform:translate(-50%,-50%); pointer-events:none;border:2px solid #f6dc9bf2;box-shadow:0 0 0 1px #3e2d20;border-radius:50%}
+.fl-world-hint[hidden] {display:none}
+.fl-world-hint[data-part=slot] {border-style:dashed}
+@media (min-aspect-ratio: 1/1) and (max-height:460px){
+  .bs-panel.bs-fish-lantern-panel {width:clamp(244px,35vw,300px); padding:13px; right:12px}
+  .bs-fish-lantern-panel .fl-actions > .bs-btn {padding-inline:8px}
+  .bs-fish-lantern-panel h3 {margin-bottom:8px}
+  .bs-fish-lantern-panel p {margin-bottom:11px}
+}
+@media (max-aspect-ratio: 1/1){
+  .bs-panel.bs-fish-lantern-panel {
+    top:auto; bottom:8px; right:8px; left:8px; width:auto; transform:none; max-height:54dvh;
+    padding:12px;
+  }
+}

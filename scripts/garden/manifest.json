@@ -5,6 +5,13 @@
     "note": "交互示例，页面没有接模型",
     "syncedAt": "2026-11-18"
   },
+  "bishan": {
+    "from": "outputs/碧山_回家吃饭/碧山_回家吃饭_手机部署包.zip",
+    "version": "2026.12.15 回家吃饭",
+    "archiveSha256": "fca165c8507e0222dc808124062f327f45645b12782c792b34a43f29e653cf9b",
+    "note": "保留玩家入口与所需素材，原包的 preview/ 为制作预览",
+    "syncedAt": "2026-12-15"
+  },
   "eyuzu": {
     "from": "鹅羽鮨/（server.js、shared/、public/）",
     "version": "1.0.0",

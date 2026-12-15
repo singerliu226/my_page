@@ -22,7 +22,7 @@ npm run build    # 产物输出到 dist/
 personal-homepage/
 ├── public/
 │   ├── play/               # 后花园里能直接玩的小游戏和交互示例（由同步脚本生成）
-│   ├── media/              # 后花园的两部短片和封面（由同步脚本生成）
+│   ├── media/              # 后花园的短片、节选与封面
 │   └── …                   # 头像、简历、项目截图等静态资源
 ├── scripts/garden/         # 后花园素材同步脚本和来源记录 manifest.json
 ├── src/
@@ -45,7 +45,7 @@ personal-homepage/
 - `/` — 首页（hero + experience timeline + contact）
 - `/experience` — 关键经历（实习、个人项目、训练营）
 - `/works` — 项目 / vibe coding
-- `/garden` — 后花园：四个小游戏、两部 AI 短片
+- `/garden` — 后花园：五款可试玩的游戏和三部 AI 短片
 - `/notes` — 产品心得与工作方法；`/notes/:slug` 是单篇长文
 - `/contact` — 联系方式
 - `/method` — 旧地址，自动跳到 `/notes`
@@ -62,7 +62,7 @@ personal-homepage/
 
 ## 后花园的素材
 
-`public/play/` 和 `public/media/` 里的文件不是手写的，是从本机的鹅创营目录同步过来的成品。
+`public/play/` 和 `public/media/` 里的文件来自本机的鹅创营交付材料。
 源目录默认是 `~/Desktop/鹅创营`，脚本只读不改。
 
 ```bash
@@ -72,8 +72,10 @@ node scripts/garden/sync.mjs eyuzu tongsui    # 只同步指定的几项
 ```
 
 每项素材的来源路径、版本和校验值记在 `scripts/garden/manifest.json`。
+《这一年》使用独立的无声节选，文件名为 `zhe-yi-nian-excerpt.mp4`。
 
 - 鹅羽鮨放的是单机包：正式版 `server.js` 原样搬进页面里运行，店里只有电脑客人。联机版要一个常驻的 Node 服务，得另外部署，不在这个仓库里。
+- 碧山使用“回家吃饭”手机部署包。游戏从 `public/play/bishan/index.html` 整页打开，手机会进入横屏布局。
 - 糖水小铺的背景音乐保留原曲。以后要撤下它，加 `--mute-tongsui-bgm` 重新同步，会换成静音占位。
 - 页面上的文字和数字在 `src/data/portfolio/garden.js`，素材署名也在那里。
 - 新增长文：在 `src/content/essays/` 放一篇 Markdown，再到 `src/data/portfolio/essays.js` 登记标题和导语。

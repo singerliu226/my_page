@@ -1,0 +1,101 @@
+.bs-action-icon {
+  width:17px; height:17px; flex:none; vertical-align:-.25em;
+  margin-inline-end:4px; overflow:visible;
+}
+.bs-btn .bs-action-icon{pointer-events:none}
+.bs-btns .bs-action-icon{width:16px;height:16px}
+.bs-btn:has(.bs-action-icon),.wm-controls button:has(.bs-action-icon) {
+  white-space:nowrap;
+}
+.bs-btn:has(.bs-item-icon) .bs-action-icon {display:none}
+.bs-gain-note {display:inline;vertical-align:middle}
+.bs-gain-set{display:inline-flex;gap:4px;align-items:center;vertical-align:middle;margin-left:7px}
+.bs-gain-chip{
+ display:inline-flex;align-items:center;gap:3px;min-height:27px;
+ padding:0 5px 0 2px;background:#f4e9cd;color:#34281a;border-radius:4px;
+ font:700 12px/1.1 system-ui,sans-serif;white-space:nowrap;
+}
+.bs-gain-chip .bs-item-icon{width:25px;height:25px;object-fit:contain}
+.bs-bag{
+ box-sizing:border-box; width:min(700px,calc(100vw - 22px));max-height:calc(100dvh - 20px);
+ margin:auto;padding:0;overflow:hidden;background:#f5ecd4;color:#2c382d;
+ border:1px solid #9b875f;border-radius:9px;box-shadow:0 12px 35px #28231965;
+ font:15px/1.4 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+}
+.bs-bag *, .bs-bag *::before, .bs-bag *::after{box-sizing:border-box}
+.bs-bag::backdrop {background:#1d29225e}
+.bs-bag-header{display:flex;gap:12px;align-items:center;min-height:58px;padding:7px 14px;border-bottom:1px solid #cabd98}
+.bs-bag-header h2{margin:0 auto 0 0;font:700 28px/1.25 "Songti SC",serif}
+.bs-bag-header button{min-height:44px}
+.bs-bag-header button:focus-visible{outline:2px solid #885737;outline-offset:2px}
+.bs-bag-purse{display:flex;gap:4px;align-items:center;font-weight:700;white-space:nowrap}
+.bs-bag-contents{max-height:calc(100dvh - 80px);min-height:110px;overflow:auto;overscroll-behavior:contain;padding:6px 14px 11px}
+.bs-bag-section + .bs-bag-section{border-top:1px solid #d5c7a2;margin-top:10px}
+.bs-bag-section h3{font-size:13px;font-weight:650;color:#515740;margin:7px 0 5px}
+.bs-bag-items{margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:5px 10px;list-style:none}
+.bs-bag-entry{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:5px;min-height:48px;padding:0 4px;border-bottom:1px solid #e1d6b2}
+.bs-bag-entry .bs-item-icon{width:39px;height:39px}
+.bs-bag-name{font-size:13px;color:#30362e}
+.bs-bag-quantity{font-size:12px;color:#645031;font-variant-numeric:tabular-nums}
+.bs-bag-empty{color:#515740;margin:22px 0}
+@media(max-height:460px) and (orientation:landscape) {
+ .bs-btns .bs-action-icon{width:14px;height:14px;margin-inline-end:3px}
+ .bs-btns .bs-btn:has(.bs-action-icon){padding-inline:7px}
+ .bs-bag-header{min-height:53px;padding-block:4px}
+ .bs-bag-contents{max-height:calc(100dvh - 73px)}
+}
+@media(max-width:510px) and (orientation:portrait) {
+ .bs-btns .bs-action-icon{width:14px;height:14px}
+ .bs-bag-items{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+ .bs-bag-header{gap:6px;padding-inline:9px}
+}
+
+/* 布袋上的纸签、竹席托格和旧铜扣，用同一组乡间颜色。 */
+.bs-bag {
+  border-color:#a48a5e;
+  background:#f6ecd4;
+}
+.bs-bag-header {
+  background:linear-gradient(93deg,#dfd3ac 0,#eee4c3 41%,#f3e8c7 100%);
+  border-bottom:1px solid #ad976d;
+}
+.bs-bag-header h2 { text-shadow:0 1px #fff7df; padding-left:2px; }
+.bs-bag-purse {
+  background:#e9dbb5;padding:2px 7px;border:1px solid #b5a574;
+  border-radius:5px;
+}
+.bs-bag-contents {
+  background-color:#f6ecd4;
+}
+.bs-bag-section h3 {letter-spacing:.08em}
+.bs-bag-items {grid-template-columns:repeat(auto-fill,minmax(143px,1fr))}
+.bs-bag-entry {
+  grid-template-columns:49px minmax(0,1fr) auto;
+  min-height:54px;
+}
+.bs-bag-icon-tray {
+  width:46px;height:46px;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 45% 32%,#fff0c7 0,#e9d9af 78%);
+  border:1px solid #bcab81;border-radius:5px;
+  box-shadow:inset 0 1px 2px #80673c2c;
+}
+.bs-bag-icon-tray .bs-item-icon {width:42px;height:42px}
+.bs-bag-quantity {
+  padding:1px 4px;
+  border-bottom:1px solid #af9870;
+}
+.bs-gain-chip {
+  background:#f4e6c3;
+  border:1px solid #ad9465;
+}
+.bs-btns .bs-action-icon {width:19px;height:19px}
+@media(max-height:460px) and (orientation:landscape){
+  .bs-btns .bs-action-icon{width:16px;height:16px}
+}
+@media(max-width:510px) and (orientation:portrait){
+  .bs-bag-items {grid-template-columns:repeat(auto-fill,minmax(135px,1fr))}
+}
+
+.bs-market-item:has(.bs-item-icon) {display:flex;align-items:center;gap:5px;text-align:left}
+.bs-market-item .bs-item-icon {width:27px;height:27px}
+.bs-market-item-name {min-width:0}

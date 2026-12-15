@@ -66,7 +66,7 @@ function GardenPlayLink({ game, onPlay, className = 'portfolio-garden__play' }) 
       className={className}
       href={game.play.href}
       onClick={(event) => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || prefersFullPage()) return;
+        if (game.play.fullPage || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || prefersFullPage()) return;
         event.preventDefault();
         onPlay(game);
       }}
@@ -79,7 +79,7 @@ function GardenPlayLink({ game, onPlay, className = 'portfolio-garden__play' }) 
 
 function GardenFilm({ film }) {
   return (
-    <article className="portfolio-garden-film">
+    <article className={film.landscape ? 'portfolio-garden-film portfolio-garden-film--landscape' : 'portfolio-garden-film'}>
       <video
         className="portfolio-garden-film__video"
         controls
@@ -99,9 +99,43 @@ function GardenFilm({ film }) {
   );
 }
 
+function GardenFeaturedGame({ game, onPlay }) {
+  const headingId = `garden-${game.id}-title`;
+  return (
+    <article id={game.id} className="portfolio-garden-lead" aria-labelledby={headingId}>
+      <figure className="portfolio-garden-lead__shot">
+        <img src={game.image.src} alt={game.image.alt} loading="lazy" />
+        {game.caption && <figcaption className="portfolio-garden__meta">{game.caption}</figcaption>}
+      </figure>
+
+      <div className="portfolio-garden-lead__text">
+        <p className="portfolio-garden__kicker">{game.kicker}</p>
+        <h2 id={headingId}>{game.title}</h2>
+        <p className="portfolio-garden-lead__tagline">{game.tagline}</p>
+        <p className="portfolio-garden-lead__summary">{game.summary}</p>
+        <h3>{game.howTitle}</h3>
+        <dl className="portfolio-garden-lead__how">
+          {game.how.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+        {game.play && (
+          <div className="portfolio-garden-lead__cta">
+            <GardenPlayLink game={game} onPlay={onPlay} className="portfolio-garden__play portfolio-garden__play--big" />
+            <span>{game.play.note}</span>
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
 function PortfolioGardenSection({ garden }) {
   const [playing, setPlaying] = useState(null);
-  const { masthead, headline, games, films, neighbor, credits } = garden;
+  const { masthead, headline, bishan, games, films, neighbor, credits } = garden;
 
   return (
     <section id="garden" className="portfolio-section portfolio-garden" aria-label="后花园">
@@ -111,33 +145,8 @@ function PortfolioGardenSection({ garden }) {
         <small>{masthead.lead}</small>
       </div>
 
-      <article className="portfolio-garden-lead" aria-labelledby="garden-lead-title">
-        <figure className="portfolio-garden-lead__shot">
-          <img src={headline.image.src} alt={headline.image.alt} loading="lazy" />
-        </figure>
-
-        <div className="portfolio-garden-lead__text">
-          <p className="portfolio-garden__kicker">{headline.kicker}</p>
-          <h2 id="garden-lead-title">{headline.title}</h2>
-          <p className="portfolio-garden-lead__tagline">{headline.tagline}</p>
-          <p className="portfolio-garden-lead__summary">{headline.summary}</p>
-
-          <h3>{headline.howTitle}</h3>
-          <dl className="portfolio-garden-lead__how">
-            {headline.how.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.text}</dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="portfolio-garden-lead__cta">
-            <GardenPlayLink game={headline} onPlay={setPlaying} className="portfolio-garden__play portfolio-garden__play--big" />
-            <span>{headline.play.note}</span>
-          </div>
-        </div>
-      </article>
+      <GardenFeaturedGame game={headline} onPlay={setPlaying} />
+      <GardenFeaturedGame game={bishan} onPlay={setPlaying} />
 
       <h2 className="portfolio-garden__section-title">{garden.gamesTitle}</h2>
       <div className="portfolio-garden-games">
