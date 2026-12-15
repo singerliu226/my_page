@@ -57,7 +57,6 @@ export const portfolioContent = {
     quickFacts: [
       { label: '实习时间', value: '2026 年 12 月下旬到岗，每周 4 天，连续 3–6 个月' },
       { label: '意向城市', value: '上海' },
-      { label: '代表项目', value: '新传 Mind · 考研备考 AI 工具' },
     ],
     timeline: [
       {

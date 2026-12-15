@@ -28,6 +28,7 @@ describe('Portfolio 首页招聘入口', () => {
     expect(screen.getByText(/喜欢听人讲自己的经历/)).toBeInTheDocument();
     expect(screen.queryByLabelText('AI 产品能力链路')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('代表项目')).not.toBeInTheDocument();
+    expect(screen.queryByText('代表项目')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('产品心得')).not.toBeInTheDocument();
   });
 
