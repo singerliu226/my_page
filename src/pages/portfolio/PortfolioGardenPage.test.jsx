@@ -97,7 +97,7 @@ describe('后花园', () => {
     });
     expect(document.querySelector('video source[src="/media/hey-marvis-web.mp4"]')).not.toBeNull();
     expect(document.querySelector('video source[src="/media/guo-shengri-web.mp4"]')).not.toBeNull();
-    expect(document.querySelector('video source[src="/media/zhe-yi-nian-excerpt.mp4"]')).not.toBeNull();
+    expect(document.querySelector('video source[src="/media/zhe-yi-nian-excerpt-web.mp4"]')).not.toBeNull();
     expect(screen.getByText(/12 秒无声节选/)).toBeInTheDocument();
   });
 

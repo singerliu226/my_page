@@ -102,7 +102,7 @@ export const gardenContent = {
       title: '这一年',
       meta: '古今对话音乐短片 · 12 秒无声节选',
       summary: '古人和现代人坐在同一个小剧场里，聊工作变了、自己的脸被人冒用这些事。我写了剧本和歌词，也负责剪辑。原先想让台上的人轮流唱，可 AI 总把声音配错人。后来就让同一个人在画外唱，台上的人用动作交流。',
-      video: '/media/zhe-yi-nian-excerpt.mp4',
+      video: '/media/zhe-yi-nian-excerpt-web.mp4',
       poster: '/media/zhe-yi-nian.webp',
       posterAlt: '古人与现代人在舞台上看同一份文件',
       landscape: true,
