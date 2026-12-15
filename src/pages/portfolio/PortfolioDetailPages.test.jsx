@@ -39,7 +39,9 @@ describe('Portfolio 详情页回退入口', () => {
     expect(internships.getByText('2026.05 — 至今')).toBeInTheDocument();
     expect(internships.getByText('2025.07 — 2025.11')).toBeInTheDocument();
     expect(internships.getByText(/灵溪大院/)).toBeInTheDocument();
-    expect(internships.getByText(/产品累计注册 376 人/)).toBeInTheDocument();
+    expect(internships.getByText(/独立评估 6 个陪练案例/)).toBeInTheDocument();
+    expect(internships.getByText(/约 100 人通过我的邀请注册了陪练平台/)).toBeInTheDocument();
+    expect(internships.getByText(/珠海教育年会.*团队在现场接触了 200 多位意向用户/)).toBeInTheDocument();
     const independent = within(screen.getByRole('region', { name: '个人项目' }));
     expect(independent.getAllByRole('article')).toHaveLength(1);
     expect(independent.getByText('新传 Mind')).toBeInTheDocument();
