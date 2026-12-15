@@ -10,8 +10,8 @@ import '../../styles/newsroom.css';
 /** 联系页将招聘者的下一步操作集中呈现，避免散落在首页底部。 */
 function PortfolioContactPage() {
   usePageMetadata({
-    title: '联系刘唱 | AI 产品经理',
-    description: '联系刘唱，查看简历、GitHub 与 AI 产品项目材料。',
+    title: '联系刘唱 | 上海 · AI 产品实习生',
+    description: '刘唱的简历和联系方式。2026 年 12 月下旬可在上海到岗，每周 4 天，可连续实习 3–6 个月。',
   });
 
   return (

@@ -25,7 +25,7 @@ function PortfolioHeader({ navItems = [] }) {
         </span>
       </Link>
 
-      <p className="portfolio-header__date">上海 · 2026</p>
+      <p className="portfolio-header__date">上海 · 2027 届</p>
 
       {navItems.length > 0 && (
         <nav className="portfolio-nav" aria-label="个人品牌站导航">

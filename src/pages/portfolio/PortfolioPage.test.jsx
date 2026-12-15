@@ -18,11 +18,14 @@ describe('Portfolio 首页招聘入口', () => {
 
     expect(screen.getByRole('heading', {
       level: 1,
-      name: '我喜欢在生活/工作中发现真实用户问题，在调研后快速搭建，推动实现可验证的 AI 产品闭环。',
+      name: '我做 AI 产品，喜欢先听用户讲一次具体的经历，再做个原型让他们试。',
     })).toBeInTheDocument();
     expect(screen.getByText('刘唱')).toBeInTheDocument();
-    expect(screen.getByText('AI 产品经理｜复旦大学新闻与传播硕士（2027 届）')).toBeInTheDocument();
-    expect(screen.getByText('上海及长三角')).toBeInTheDocument();
+    expect(screen.getByText('AI 产品实习生｜复旦大学新闻与传播硕士（2027 届）')).toBeInTheDocument();
+    expect(screen.getByText('上海')).toBeInTheDocument();
+    expect(screen.getByText('2026 年 12 月下旬到岗，每周 4 天，连续 3–6 个月')).toBeInTheDocument();
+    expect(screen.getByText(/三段 AI 产品实习经历/)).toBeInTheDocument();
+    expect(screen.getByText(/乡村生活游戏《碧山》/)).toBeInTheDocument();
     expect(screen.queryByLabelText('AI 产品能力链路')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('代表项目')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('产品心得')).not.toBeInTheDocument();
@@ -44,6 +47,6 @@ describe('Portfolio 首页招聘入口', () => {
     renderPortfolioPage();
 
     expect(screen.getByRole('link', { name: '下载完整简历' })).toHaveAttribute('href', '/resume/liuchang-resume.pdf');
-    expect(screen.getByText('在盛大健康数据事业群 Lyncia Lab 参与 AI 心理健康产品，推进 C 端女性日常陪伴与 B 端咨询师陪练的研究、产品设计、AI 评测与体验验证。')).toBeInTheDocument();
+    expect(screen.getByText('在盛大健康数据事业群 Lyncia Lab，我负责“灵溪大院”的产品设计和原型开发，参与咨询师陪练评测，也独立写了运营看板 PRD。')).toBeInTheDocument();
   });
 });

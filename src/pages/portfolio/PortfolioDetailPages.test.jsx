@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, expect, test } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import PortfolioExperiencePage from './PortfolioExperiencePage';
 import PortfolioNotesPage from './PortfolioNotesPage';
@@ -31,12 +31,29 @@ describe('Portfolio 详情页回退入口', () => {
     expect(screen.getByRole('link', { name: /返回首页/i })).toHaveAttribute('href', '/');
   });
 
-  test('关键经历页把训练营单列一组，并写明是参营不是实习', () => {
+  test('实习项目归在对应公司，个人项目只列新传 Mind', () => {
+    renderDetailPage(<PortfolioExperiencePage />);
+
+    const internships = within(screen.getByRole('region', { name: '实习经历' }));
+    expect(internships.getAllByRole('article')).toHaveLength(3);
+    expect(internships.getByText('2026.05 — 至今')).toBeInTheDocument();
+    expect(internships.getByText('2025.07 — 2025.11')).toBeInTheDocument();
+    expect(internships.getByText(/灵溪大院/)).toBeInTheDocument();
+    expect(internships.getByText(/产品累计注册 376 人/)).toBeInTheDocument();
+    const independent = within(screen.getByRole('region', { name: '个人项目' }));
+    expect(independent.getAllByRole('article')).toHaveLength(1);
+    expect(independent.getByText('新传 Mind')).toBeInTheDocument();
+    expect(independent.getByText(/自动评分和人工复核/)).toBeInTheDocument();
+    expect(screen.getByText('深圳米姆网络科技')).toBeInTheDocument();
+    expect(screen.getByText('复旦大学')).toBeInTheDocument();
+  });
+
+  test('关键经历页将鹅创营和产品实习分开列出', () => {
     renderDetailPage(<PortfolioExperiencePage />);
 
     expect(screen.getByRole('region', { name: '训练营' })).toBeInTheDocument();
     expect(screen.getByText('腾讯 MPR 第四期「鹅创营」')).toBeInTheDocument();
-    expect(screen.getByText(/是参营项目，不是实习/)).toBeInTheDocument();
+    expect(screen.getByText('传播研习生 · 个人课题与小组作业')).toBeInTheDocument();
   });
 
   test('产品心得页和联系页应提供返回首页按钮', () => {
@@ -59,10 +76,9 @@ describe('Portfolio 详情页回退入口', () => {
   test('项目页保留代表项目与其他项目入口', () => {
     renderDetailPage(<PortfolioWorksPage />);
 
-    expect(screen.getByText('说明：部分作品为 demo 级，仅用于呈现问题判断与产品想法；后续仍将持续完善。')).toBeInTheDocument();
+    expect(screen.getByText(/企业内部项目只展示工作内容和截图/)).toBeInTheDocument();
     expect(screen.getAllByText('新传 Mind').length).toBeGreaterThan(0);
     expect(screen.getByText('灵溪大院')).toBeInTheDocument();
-    expect(screen.getByText('设计伴侣')).toBeInTheDocument();
     expect(screen.getByText('火炬智库 · 董事长数字分身')).toBeInTheDocument();
     expect(screen.getByText('小财神 Pro')).toBeInTheDocument();
     expect(screen.getByText('泊乐歌词工具')).toBeInTheDocument();
@@ -71,8 +87,8 @@ describe('Portfolio 详情页回退入口', () => {
       .toHaveAttribute('href', 'http://47.103.122.202:8799/?invite=lingxi2026');
     expect(screen.getByRole('link', { name: '查看 论文盾' }))
       .toHaveAttribute('href', 'https://aigctest.zeabur.app/');
-    expect(screen.getByRole('link', { name: '查看 设计伴侣' }))
-      .toHaveAttribute('href', 'http://47.103.122.202/');
+    expect(screen.getByRole('link', { name: '查看 新传 Mind' }))
+      .toHaveAttribute('href', 'https://yiqieshunli.zeabur.app/');
     expect(screen.getByRole('link', { name: '查看 泊乐歌词工具' }))
       .toHaveAttribute('href', 'https://boyuewyy.zeabur.app/');
   });
@@ -80,9 +96,9 @@ describe('Portfolio 详情页回退入口', () => {
   test('每个项目都先交代角色、取舍和要说明的限制', () => {
     renderDetailPage(<PortfolioWorksPage />);
 
-    expect(screen.getAllByText('我的角色')).toHaveLength(13);
-    expect(screen.getAllByText('我的取舍')).toHaveLength(13);
-    expect(screen.getAllByText('要说明的')).toHaveLength(13);
+    expect(screen.getAllByText('我的角色')).toHaveLength(12);
+    expect(screen.getAllByText('我的取舍')).toHaveLength(12);
+    expect(screen.getAllByText('要说明的')).toHaveLength(12);
     expect(screen.getByText('团队实践')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '查看 灵溪大院：高玫对话' }))
       .toHaveAttribute('href', 'http://47.103.122.202:8799/?invite=lingxi2026');

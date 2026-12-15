@@ -10,7 +10,7 @@ const capabilityTabs = [
     eyebrow: 'User Insight',
     title: '先把真实问题问出来',
     copy: '从访谈、场景拆解到指标定义，先判断用户为什么需要 AI，再决定产品应该长什么样。',
-    proof: ['30+ 备考学生访谈', '10+ 员工与客户访谈', '需求边界与 PRD 输出'],
+    proof: ['30+ 备考学生访谈', 'CEO 与业务团队需求访谈', '需求边界与 PRD 输出'],
   },
   {
     key: 'content',
@@ -18,7 +18,7 @@ const capabilityTabs = [
     eyebrow: 'Content AI',
     title: '把内容沉淀成知识资产',
     copy: '把专业资料、业务文档、访谈记录和媒体内容整理成可检索、可追溯、可评估的知识底座。',
-    proof: ['6 大主题知识库', '200+ 核心资料整理', '内容可信度判断'],
+    proof: ['100 所院校的 8,448 道真题', '64 份备考资料', '内容可信度判断'],
   },
   {
     key: 'system',
@@ -45,8 +45,8 @@ const projectCards = [
     meta: 'AI 备考专家系统',
     role: '产品 / 设计 / 开发',
     scene: '新传考研学生需要把真题、知识点、练习和反馈统一起来。',
-    ai: 'RAG 知识库、真题分析、AI 作答、四维评估。',
-    result: '核心模块已端到端运行，正在建设回归测试集与 SFT 数据。',
+    ai: 'RAG 知识检索、真题分析、按题型作答和六维评估。',
+    result: '用 24 道题评估答案质量，结合自动评分和人工复核。',
     href: '/works',
     cover: '/portfolio/covers/xinchuang-mind-cover.png',
     tags: ['RAG', '知识库', '评估系统'],
@@ -146,7 +146,7 @@ function PortfolioStyleReferencePage() {
 
   usePageMetadata({
     title: 'AI 产品能力展示型个人站 | 刘唱',
-    description: '刘唱面向 AI 产品经理与内容 AI 产品方向的新版个人主页定位稿。',
+    description: '刘唱的 AI 产品实习作品、项目经历和联系方式。',
   });
 
   useEffect(() => {
@@ -199,10 +199,10 @@ function PortfolioStyleReferencePage() {
       <section className="style-ref-hero" aria-label="AI 产品能力展示首屏">
         <div className="style-ref-hero__inner">
           <div className="style-ref-hero__copy sr-reveal">
-            <p className="style-ref-kicker">AI Product Manager / Content AI</p>
+            <p className="style-ref-kicker">AI Product Intern / Shanghai</p>
             <h1>懂内容，也能把 AI 产品落地。</h1>
             <p className="style-ref-lede">
-              我希望这个个人站第一眼传达的不是“会用工具”，而是能把用户问题、内容资产、模型能力和上线结果组织成一个可靠产品。
+              我在复旦读新闻与传播硕士，做过三段 AI 产品实习，也独立开发了考研备考工具「新传 Mind」。
             </p>
             <div className="style-ref-memory" aria-label="核心记忆点">
               <span>有审美</span>

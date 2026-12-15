@@ -28,7 +28,7 @@ function PortfolioWorksSection({ works }) {
       <div className="portfolio-section__heading">
         <p>深度专栏 · WORKS / VIBE CODING</p>
         <h1>项目 / vibe coding</h1>
-        <small>说明：部分作品为 demo 级，仅用于呈现问题判断与产品想法；后续仍将持续完善。</small>
+        <small>点击项目截图可以试用产品或阅读原文。企业内部项目只展示工作内容和截图。</small>
       </div>
 
       <div className="portfolio-project-list">

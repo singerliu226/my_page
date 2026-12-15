@@ -15,7 +15,7 @@ import '../../styles/newsroom.css';
 function PortfolioExperiencePage() {
   usePageMetadata({
     title: '关键经历 | 刘唱',
-    description: '查看刘唱从内容、媒体到 AI 产品落地的关键经历主线。',
+    description: '刘唱在盛大 Lyncia Lab、FuturX 和界面财联社的 AI 产品实习经历，以及独立项目、腾讯鹅创营和过往工作。',
   });
 
   return (
