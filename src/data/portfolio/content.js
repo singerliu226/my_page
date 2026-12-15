@@ -34,10 +34,10 @@ export const portfolioContent = {
     name: '刘唱',
     identity: 'AI 产品实习生｜复旦大学新闻与传播硕士（2027 届）',
     summaryLabel: '个人总结',
-    headline: '我做 AI 产品，喜欢先听用户讲一次具体的经历，再做个原型让他们试。',
+    headline: '我是个挺喜欢折腾的人。',
     summaryLines: [
-      '我有三段 AI 产品实习经历。在盛大，我负责“灵溪大院”的产品设计和原型开发，参与咨询师陪练评测。此前在 FuturX 做企业知识助手，在界面财联社做投研模型评测。',
-      '我独立开发了考研工具「新传 Mind」。在鹅创营，我做了乡村生活游戏《碧山》、联机寿司店游戏《鹅羽鮨》和三部 AI 短片，也给小组搭了发布日历和协作看板。',
+      '有时候找不到顺手的工具，我就干脆自己做一个。做完发现别人也用得上，我会特别有成就感。',
+      '我也喜欢听人讲自己的经历。听着听着，就会忍不住想，换成是我，当时会怎么做？',
     ],
     portrait: {
       src: '/profile/liuchang-portrait.jpg',
@@ -47,11 +47,9 @@ export const portfolioContent = {
     archive: {
       code: '求职方向',
       label: 'AI 产品实习生',
-      description: '读实验报告《长板效应》 →',
-      href: '/notes/long-board',
     },
     briefKicker: '当前实践',
-    briefCopy: '在腾讯鹅创营，我做了三轮对照实验，看上一部 AI 短片的制作经验能不能帮到下一部。前两轮分别补充经验说明和操作工具，都没省下积分。第三轮复用素材和工程，积分消耗从 174 降到 84。',
+    briefCopy: '我在盛大实习，做心理健康方向的 AI 产品。最近也在腾讯鹅创营做游戏和短片。',
     actions: [
       { label: '查看项目 / vibe coding', href: '/works', type: 'primary', arrow: '→' },
       { label: '下载完整简历', href: '/resume/liuchang-resume.pdf', type: 'secondary', external: true },

@@ -55,13 +55,6 @@ function PortfolioHero({ hero }) {
           </div>
           <p className="portfolio-hero__brief-kicker">{hero.briefKicker ?? '我在做什么'}</p>
           <p className="portfolio-hero__brief-copy">{hero.briefCopy}</p>
-          {hero.archive?.description && (
-            <p className="portfolio-hero__archive-description">
-              {hero.archive.href
-                ? <Link to={hero.archive.href} style={{ color: 'inherit' }}>{hero.archive.description}</Link>
-                : hero.archive.description}
-            </p>
-          )}
           {hero.quickFacts && hero.quickFacts.length > 0 && (
             <dl className="portfolio-hero__facts" aria-label="关键事实">
               {hero.quickFacts.map((fact) => (

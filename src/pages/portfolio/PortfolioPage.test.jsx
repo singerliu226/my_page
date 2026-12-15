@@ -18,14 +18,14 @@ describe('Portfolio 首页招聘入口', () => {
 
     expect(screen.getByRole('heading', {
       level: 1,
-      name: '我做 AI 产品，喜欢先听用户讲一次具体的经历，再做个原型让他们试。',
+      name: '我是个挺喜欢折腾的人。',
     })).toBeInTheDocument();
     expect(screen.getByText('刘唱')).toBeInTheDocument();
     expect(screen.getByText('AI 产品实习生｜复旦大学新闻与传播硕士（2027 届）')).toBeInTheDocument();
     expect(screen.getByText('上海')).toBeInTheDocument();
     expect(screen.getByText('2026 年 12 月下旬到岗，每周 4 天，连续 3–6 个月')).toBeInTheDocument();
-    expect(screen.getByText(/三段 AI 产品实习经历/)).toBeInTheDocument();
-    expect(screen.getByText(/乡村生活游戏《碧山》/)).toBeInTheDocument();
+    expect(screen.getByText(/找不到顺手的工具/)).toBeInTheDocument();
+    expect(screen.getByText(/喜欢听人讲自己的经历/)).toBeInTheDocument();
     expect(screen.queryByLabelText('AI 产品能力链路')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('代表项目')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('产品心得')).not.toBeInTheDocument();
@@ -43,12 +43,11 @@ describe('Portfolio 首页招聘入口', () => {
     expect(screen.getByRole('link', { name: '查看项目 / vibe coding' })).toHaveAttribute('href', '/works');
   });
 
-  test('首页保留简历下载与当前实践事实', () => {
+  test('首页简要介绍近况，保留简历下载', () => {
     renderPortfolioPage();
 
     expect(screen.getByRole('link', { name: '下载完整简历' })).toHaveAttribute('href', '/resume/liuchang-resume.pdf');
-    expect(screen.getByText(/在盛大，我负责“灵溪大院”的产品设计和原型开发/)).toBeInTheDocument();
-    expect(screen.getByText(/在腾讯鹅创营，我做了三轮对照实验/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /读实验报告《长板效应》/ })).toHaveAttribute('href', '/notes/long-board');
+    expect(screen.getByText('我在盛大实习，做心理健康方向的 AI 产品。最近也在腾讯鹅创营做游戏和短片。')).toBeInTheDocument();
+    expect(screen.queryByText(/三轮对照实验|长板效应|积分消耗/)).not.toBeInTheDocument();
   });
 });
