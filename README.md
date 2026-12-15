@@ -77,6 +77,7 @@ node scripts/garden/sync.mjs eyuzu tongsui    # 只同步指定的几项
 - 鹅羽鮨放的是单机包：正式版 `server.js` 原样搬进页面里运行，店里只有电脑客人。联机版要一个常驻的 Node 服务，得另外部署，不在这个仓库里。
 - 碧山使用“回家吃饭”手机部署包。游戏从 `public/play/bishan/index.html` 整页打开，手机会进入横屏布局。
 - 糖水小铺的背景音乐保留原曲。以后要撤下它，加 `--mute-tongsui-bgm` 重新同步，会换成静音占位。
+- 糖水和厨房的站内版本另做了加载调整。糖水会提前请求开场图片，厨房用独立文件加载素材。重新同步这两个原始部署包时，需要把对应的加载调整一并迁入。
 - 页面上的文字和数字在 `src/data/portfolio/garden.js`，素材署名也在那里。
 - 新增长文：在 `src/content/essays/` 放一篇 Markdown，再到 `src/data/portfolio/essays.js` 登记标题和导语。
 

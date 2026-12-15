@@ -103,6 +103,12 @@ async function eyuzu() {
   if (html.includes(lead)) html = html.replace(lead, '这里是单机试玩：其他客人都由电脑扮演。');
   else console.warn('  提示：没找到进店卡片上的原句，单机说明没有写进去');
   html = html.replace(/<title>[^<]*<\/title>/, '<title>鹅羽鮨 · 单机试玩</title>');
+  // 进店卡片先出现，等内嵌脚本绑定了进店操作再启用按钮。
+  html = html.replace('<button id="go" class="btn gold big">掀帘进店</button>', '<button id="go" class="btn gold big" disabled>正在开店…</button>');
+  html = html.replace('</body>', () => `${inline(
+    "const enterShop = document.getElementById('go');\nif (typeof enterShop?.onclick === 'function') {\n  enterShop.textContent = '掀帘进店';\n  enterShop.disabled = false;\n}",
+    '进店按钮',
+  )}\n</body>`);
 
   const target = path.join(playDir, 'eyuzu');
   await rm(target, { recursive: true, force: true });

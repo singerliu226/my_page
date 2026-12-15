@@ -648,7 +648,7 @@ body.narrow #toasts { top: calc(112px + var(--safet)); top: max(calc(112px + var
       <div class="opts" id="lookopts"></div>
     </div>
     <label class="name-row"><span>名字</span><input id="name" maxlength="10" placeholder="给你的企鹅起个名字"></label>
-    <button id="go" class="btn gold big">掀帘进店</button>
+    <button id="go" class="btn gold big" disabled>正在开店…</button>
     <p class="join-tip" id="jointip">WASD / 方向键或点击地面走动 · E 互动 · Enter 聊天</p>
   </div>
 </div>
@@ -6772,6 +6772,13 @@ process.on('unhandledRejection', (err) => { console.error('[uncaught]', err); })
   };
 })();
 
+</script>
+<script>
+const enterShop = document.getElementById('go');
+if (typeof enterShop?.onclick === 'function') {
+  enterShop.textContent = '掀帘进店';
+  enterShop.disabled = false;
+}
 </script>
 </body>
 </html>
