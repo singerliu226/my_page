@@ -1,76 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 
-/**
- * @fileoverview “后花园”页：能直接玩的小游戏和能直接看的短片。
- * 游戏文件很大（最大的约 28 MB），所以只有点了“开始玩”才加载：
- * 电脑上在页内弹出试玩窗，手机上直接整页打开（这几个游戏都是按手机做的）。
- */
-
-/** 试玩窗用的是原生 dialog；测试环境（jsdom）里它可能没有这两个方法，所以调用前先判断 */
-function showDialog(dialog) {
-  if (typeof dialog.showModal === 'function') dialog.showModal();
-  else dialog.setAttribute('open', '');
-}
-
-function closeDialog(dialog) {
-  if (typeof dialog.close === 'function') dialog.close();
-  else dialog.removeAttribute('open');
-}
-
-/** 窄屏或触屏设备：不弹窗，让链接照常整页打开 */
-function prefersFullPage() {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
-  return window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
-}
-
-function GardenPlayDialog({ game, onClose }) {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog || !game) return undefined;
-    showDialog(dialog);
-    return () => closeDialog(dialog);
-  }, [game]);
-
-  if (!game) return null;
-
+function GardenPlayLink({ game, className = 'portfolio-garden__play' }) {
   return (
-    <dialog
-      ref={ref}
-      className="portfolio-garden-dialog"
-      aria-label={`${game.title} 试玩`}
-      onClose={onClose}
-      onClick={(event) => { if (event.target === ref.current) onClose(); }}
-    >
-      <header className="portfolio-garden-dialog__bar">
-        <strong>{game.title}</strong>
-        <span>{game.play.note}</span>
-        <a href={game.play.href} target="_blank" rel="noreferrer">新窗口打开 ↗</a>
-        <button type="button" onClick={onClose}>关闭</button>
-      </header>
-      <iframe
-        className="portfolio-garden-dialog__frame"
-        src={game.play.href}
-        title={`${game.title} 试玩`}
-        allow="autoplay; fullscreen; clipboard-write; web-share; accelerometer; gyroscope"
-      />
-    </dialog>
-  );
-}
-
-/** “开始玩”按钮：电脑上弹试玩窗；手机上、或者按住修饰键点击时，交给浏览器照常打开链接 */
-function GardenPlayLink({ game, onPlay, className = 'portfolio-garden__play' }) {
-  return (
-    <a
-      className={className}
-      href={game.play.href}
-      onClick={(event) => {
-        if (game.play.fullPage || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || prefersFullPage()) return;
-        event.preventDefault();
-        onPlay(game);
-      }}
-    >
+    <a className={className} href={game.play.href}>
       {game.play.label}
       <span aria-hidden="true"> ▸</span>
     </a>
@@ -99,7 +31,7 @@ function GardenFilm({ film }) {
   );
 }
 
-function GardenFeaturedGame({ game, onPlay }) {
+function GardenFeaturedGame({ game }) {
   const headingId = `garden-${game.id}-title`;
   return (
     <article id={game.id} className="portfolio-garden-lead" aria-labelledby={headingId}>
@@ -124,7 +56,7 @@ function GardenFeaturedGame({ game, onPlay }) {
         </dl>
         {game.play && (
           <div className="portfolio-garden-lead__cta">
-            <GardenPlayLink game={game} onPlay={onPlay} className="portfolio-garden__play portfolio-garden__play--big" />
+            <GardenPlayLink game={game} className="portfolio-garden__play portfolio-garden__play--big" />
             <span>{game.play.note}</span>
           </div>
         )}
@@ -134,7 +66,6 @@ function GardenFeaturedGame({ game, onPlay }) {
 }
 
 function PortfolioGardenSection({ garden }) {
-  const [playing, setPlaying] = useState(null);
   const { masthead, headline, bishan, games, films, neighbor, credits } = garden;
 
   return (
@@ -145,8 +76,8 @@ function PortfolioGardenSection({ garden }) {
         <small>{masthead.lead}</small>
       </div>
 
-      <GardenFeaturedGame game={headline} onPlay={setPlaying} />
-      <GardenFeaturedGame game={bishan} onPlay={setPlaying} />
+      <GardenFeaturedGame game={headline} />
+      <GardenFeaturedGame game={bishan} />
 
       <h2 className="portfolio-garden__section-title">{garden.gamesTitle}</h2>
       <div className="portfolio-garden-games">
@@ -167,7 +98,7 @@ function PortfolioGardenSection({ garden }) {
             <p className="portfolio-garden-game__tagline">{game.tagline}</p>
             <p className="portfolio-garden__how"><b>怎么玩</b>{game.how}</p>
             <div className="portfolio-garden-game__cta">
-              <GardenPlayLink game={game} onPlay={setPlaying} />
+              <GardenPlayLink game={game} />
               <span>{game.play.note}</span>
             </div>
           </article>
@@ -207,7 +138,6 @@ function PortfolioGardenSection({ garden }) {
         </ul>
       </footer>
 
-      <GardenPlayDialog game={playing} onClose={() => setPlaying(null)} />
     </section>
   );
 }

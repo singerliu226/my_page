@@ -381,55 +381,6 @@
 
 .portfolio-page--newsroom .portfolio-garden-credits a:hover { color: var(--news-red); }
 
-/* 试玩窗 */
-.portfolio-garden-dialog {
-  width: min(1180px, 96vw);
-  height: min(860px, 92vh);
-  max-width: none;
-  max-height: none;
-  padding: 0;
-  border: 1px solid #1e1b18;
-  background: #1e1b18;
-  color: #fffefa;
-}
-
-.portfolio-garden-dialog[open] { display: flex; flex-direction: column; }
-.portfolio-garden-dialog::backdrop { background: rgba(30, 27, 24, 0.72); }
-
-.portfolio-garden-dialog__bar {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 16px;
-  padding: 10px 14px;
-  font-family: 'Libre Franklin', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 13px;
-}
-
-.portfolio-garden-dialog__bar strong {
-  font-family: 'Newsreader', 'Noto Serif SC', 'Songti SC', STSong, serif;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-}
-
-.portfolio-garden-dialog__bar span { margin-right: auto; color: rgba(255, 254, 250, 0.62); }
-.portfolio-garden-dialog__bar a { color: #fffefa; text-underline-offset: 3px; }
-.portfolio-garden-dialog__bar button {
-  min-height: 36px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 254, 250, 0.6);
-  background: transparent;
-  color: #fffefa;
-  font: inherit;
-  cursor: pointer;
-}
-
-.portfolio-garden-dialog__bar button:hover { background: #fffefa; color: #1e1b18; }
-.portfolio-garden-dialog__bar a:focus-visible,
-.portfolio-garden-dialog__bar button:focus-visible { outline: 2px solid #fffefa; outline-offset: 2px; }
-.portfolio-garden-dialog__frame { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; background: #fffefa; }
-
 @media (max-width: 1000px) {
   .portfolio-page--newsroom .portfolio-garden-lead { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .portfolio-page--newsroom .portfolio-garden-games { grid-template-columns: 1fr; }

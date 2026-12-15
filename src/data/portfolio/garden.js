@@ -43,7 +43,7 @@ export const gardenContent = {
       alt: '《碧山》实机画面：阿公家的瓦屋、自行车、菜地和门前通往溪边的小路',
     },
     caption: '《碧山》实机画面',
-    play: { href: '/play/bishan/index.html', label: '试玩碧山', note: '手机横屏游玩，初次打开需加载素材', fullPage: true },
+    play: { href: '/play/bishan/index.html', label: '试玩碧山', note: '手机横屏游玩，初次打开需加载素材' },
   },
 
   gamesTitle: '还有三个小游戏',
