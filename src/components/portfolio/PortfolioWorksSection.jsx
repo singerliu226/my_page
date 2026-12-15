@@ -1,12 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-/**
- * 项目案例以同一张左右结构卡片呈现：左侧只放可核验的真实界面与链接，
- * 右侧先交代“我的角色、关键取舍、验证边界”，再讲问题、证据与技术。
- */
-
-/** 链接分三种：站外网址和 /play 下的静态页开新窗口；站内页面走前端路由 */
+/** 每个项目分别写小标题，配图和正文共用同一个作品链接。 */
 function linkKind(href = '') {
   if (/^https?:\/\//.test(href) || href.startsWith('/play/')) return 'newTab';
   return href.startsWith('/') ? 'route' : 'plain';
@@ -26,20 +21,15 @@ function PortfolioWorksSection({ works }) {
   return (
     <section id="works" className="portfolio-section portfolio-projects" aria-label="项目案例">
       <div className="portfolio-section__heading">
-        <p>深度专栏 · WORKS / VIBE CODING</p>
-        <h1>项目 / vibe coding</h1>
-        <small>点击项目截图可以试用产品或阅读原文。企业内部项目只展示工作内容和截图。</small>
+        <p>作品选 · WORKS</p>
+        <h1>项目与作品</h1>
+        <small>这里有我独立做的工具，也有和同事、同学一起做的项目。能试用的，我把入口放在了截图上。</small>
       </div>
 
       <div className="portfolio-project-list">
         {works.map((work, index) => {
           const arrow = linkKind(work.href) === 'newTab' ? '↗' : '→';
           const gallery = work.supplementalScreenshots ?? [];
-          const frontmatter = [
-            ['我的角色', work.role ?? work.ownership],
-            ['我的取舍', work.decision],
-            ['要说明的', work.validationLimit],
-          ].filter(([, text]) => text);
           const mediaClass = [
             'portfolio-project-card__media',
             `portfolio-project-card__media--${work.mediaFormat ?? 'pending'}`,
@@ -56,15 +46,15 @@ function PortfolioWorksSection({ works }) {
               {!work.hideMedia && <figure className={mediaClass}>
                 {!work.screenshot && (
                   <div className="portfolio-project-card__asset-pending">
-                    <span>项目视觉素材待补</span>
-                    <p>{work.assetNote ?? '需要提供真实产品截图或可访问体验地址后展示。'}</p>
+                    <span>暂无截图</span>
+                    <p>{work.assetNote ?? '可以先看旁边的项目介绍。'}</p>
                   </div>
                 )}
                 {work.screenshot && work.href && gallery.length > 0 && (
                   <div className="portfolio-project-card__gallery">
                     <WorkLink className="portfolio-project-card__gallery-main" href={work.href} aria-label={`查看 ${work.title}`}>
                       {cover}
-                      <span>查看产品 {arrow}</span>
+                      <span>{work.actionLabel} {arrow}</span>
                     </WorkLink>
                     {gallery.map((shot) => (
                       <WorkLink
@@ -82,13 +72,13 @@ function PortfolioWorksSection({ works }) {
                 {work.screenshot && work.href && gallery.length === 0 && (
                   <WorkLink href={work.href} aria-label={`查看 ${work.title}`}>
                     {cover}
-                    <span>{work.mediaLabel ?? `查看产品 ${arrow}`}</span>
+                    <span>{work.mediaLabel ?? `${work.actionLabel} ${arrow}`}</span>
                   </WorkLink>
                 )}
                 {work.screenshot && !work.href && (
                   <div className="portfolio-project-card__media-static">
                     {cover}
-                    <span>{work.mediaLabel ?? '项目截图 · 暂不公开体验'}</span>
+                    <span>{work.mediaLabel ?? '项目截图'}</span>
                   </div>
                 )}
                 <figcaption>项目 {String(index + 1).padStart(2, '0')} · {work.subtitle}</figcaption>
@@ -97,7 +87,7 @@ function PortfolioWorksSection({ works }) {
               <div className="portfolio-project-card__content">
                 <div className="portfolio-project-card__title">
                   <div className="portfolio-project-card__title-meta">
-                    <p>{work.kicker ?? (work.type === 'external' ? '可在线体验' : '产品实践')}</p>
+                    <p>{work.kicker ?? (work.type === 'external' ? '可在线体验' : '实习项目')}</p>
                     {work.period && <span>{work.period}</span>}
                   </div>
                   <h3>
@@ -107,9 +97,9 @@ function PortfolioWorksSection({ works }) {
                   <span>{work.subtitle}</span>
                 </div>
 
-                {frontmatter.length > 0 && (
+                {work.sections.length > 0 && (
                   <dl className="portfolio-project-card__frontmatter">
-                    {frontmatter.map(([label, text]) => (
+                    {work.sections.map(({ label, text }) => (
                       <div key={label}>
                         <dt>{label}</dt>
                         <dd>{text}</dd>
@@ -120,13 +110,13 @@ function PortfolioWorksSection({ works }) {
 
                 <dl className="portfolio-project-card__details">
                   <div>
-                    <dt>问题与方案</dt>
-                    <dd>{work.description}</dd>
+                    <dt>{work.detail.label}</dt>
+                    <dd>{work.detail.text}</dd>
                   </div>
                 </dl>
 
                 <div className="portfolio-project-card__evidence">
-                  <p>产品证据</p>
+                  <p>{work.highlightsTitle}</p>
                   <ul className="portfolio-bullets portfolio-bullets--compact">
                     {work.practiceHighlights.map((item) => <li key={item}>{item}</li>)}
                   </ul>

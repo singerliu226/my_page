@@ -1,16 +1,13 @@
 import React from 'react';
 
-/**
- * @fileoverview 产品心得专题。
- * 以评测集建设为例，呈现从题域、标准到回归验证的真实产品判断。
- */
+/** 用灵溪大院的例子介绍角色评测。 */
 function PortfolioProductNotesSection({ notes, sectionId }) {
   return (
     <section className="portfolio-product-notes" id={sectionId} aria-label="产品心得">
       <div className="portfolio-section__heading portfolio-section__heading--page">
         <p>评论 · NOTES</p>
         <h1>产品心得与方法</h1>
-        <small>把对 AI 产品质量、边界与用户体验的判断，写成可以复查和持续迭代的标准。</small>
+        <small>这里记了我在做陪伴产品、写需求文档和用 AI 做游戏时遇到的问题。</small>
       </div>
       <div className="portfolio-product-notes__mast">
         <p>{notes.eyebrow}</p>
@@ -31,7 +28,7 @@ function PortfolioProductNotesSection({ notes, sectionId }) {
           ))}
         </ol>
         <aside className="portfolio-product-notes__sidebar">
-          <p>一套评测体系的价值，是明确什么算好、什么不能出错，以及问题该如何被解释。</p>
+          <p>我会把没答好的那段对话存下来。下次改完，再拿原来的问题问一遍。</p>
           <dl>
             {notes.evidence.map((item) => (
               <div key={item.label}>

@@ -240,8 +240,8 @@ async function films() {
 /** B 站学习助手的两个交互示例页：单文件、不联网、没有接模型 */
 async function bili() {
   const source = inCamp('outputs/B站学习助手改进_20261028/交付');
+  // 两个示例页还链接了站内编写的提问模板。同步时只替换页面，保留模板。
   const target = path.join(playDir, 'bili');
-  await rm(target, { recursive: true, force: true });
   await mkdir(target, { recursive: true });
   const pages = { 'index.html': '长视频学习建议_交互样例.html', 'course.html': '我的B站选课表_改版示例.html' };
   for (const [name, from] of Object.entries(pages)) {

@@ -1,9 +1,6 @@
 import React from 'react';
 
-/**
- * @fileoverview 联系方式区块。
- * 页面最终目标不是“展示完毕”，而是把招聘方顺畅地引导到下一步沟通。
- */
+/** 展示联系方式和简历下载入口。 */
 
 /**
  * 联系方式区块。
@@ -20,7 +17,7 @@ function PortfolioContactSection({ contact }) {
       <div className="portfolio-panel portfolio-contact-card">
         <div className="portfolio-section__heading portfolio-section__heading--compact">
           <p>报尾 · CONTACT</p>
-          <h1>如果你觉得我适合你们正在做的产品，欢迎直接联系我</h1>
+          <h1>联系我</h1>
         </div>
 
         <p className="portfolio-contact-card__intro">{contact.intro}</p>

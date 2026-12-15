@@ -1,9 +1,7 @@
 import React from 'react';
 
 /**
- * @fileoverview 展示候选人的工作方法。
- * 这里强调的是判断与落地方式，而不是工具名堆砌，
- * 让招聘方更快理解“为什么她做出的页面和产品有说服力”。
+ * @fileoverview 展示访谈、查证、内测和小组协作的实例。
  */
 
 /**
@@ -18,7 +16,7 @@ function PortfolioMethodSection({ methods }) {
     <section id="method" className="portfolio-section">
       <div className="portfolio-section__heading">
         <p>工作方法</p>
-        <h2>我如何把一个模糊问题推进成可交付产品</h2>
+        <h2>做项目时，我会留意这些细节</h2>
       </div>
 
       <div className="portfolio-method-grid">

@@ -1,18 +1,15 @@
 import React from 'react';
 
-/**
- * @fileoverview 首页能力证据带。
- * 先让招聘方看到能力链路，再进入具体项目，避免首页只留下抽象自我介绍。
- */
+/** 用几个项目说明访谈、原型和评测的做法。 */
 
 function PortfolioCapabilityRail({ items, sectionId }) {
   return (
-    <section className="portfolio-capability-rail" id={sectionId} aria-label="AI 产品能力链路">
+    <section className="portfolio-capability-rail" id={sectionId} aria-label="产品工作">
       <div className="portfolio-capability-rail__heading">
         <p>核心能力</p>
         <div>
-          <h2>从真实问题到可验证结果的产品闭环</h2>
-          <span>以用户洞察定义问题，用产品方案承接 AI 能力，再通过评估与反馈持续迭代。</span>
+          <h2>我怎么做产品</h2>
+          <span>拿新传 Mind 和灵溪大院举两个例子。</span>
         </div>
       </div>
 

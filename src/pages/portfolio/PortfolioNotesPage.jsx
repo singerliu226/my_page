@@ -14,7 +14,7 @@ import '../../styles/newsroom.css';
 function PortfolioNotesPage() {
   usePageMetadata({
     title: '产品心得 | 刘唱',
-    description: '查看刘唱如何将 AI 产品的真人感、质量与安全边界写成可验证标准。',
+    description: '刘唱的产品笔记，写 AI 角色评测、用户访谈和团队协作。',
   });
 
   return (
@@ -25,7 +25,7 @@ function PortfolioNotesPage() {
     >
       <PortfolioProductNotesSection notes={portfolioContent.productNotes} />
       <section aria-labelledby="essay-list-title">
-        <h2 id="essay-list-title" className="portfolio-essay-list__heading">长文 · 可以单独打开读</h2>
+        <h2 id="essay-list-title" className="portfolio-essay-list__heading">我写的几篇文章</h2>
         <ul className="portfolio-essay-list">
           {essays.map((essay) => (
             <li key={essay.slug} className="portfolio-essay-index">

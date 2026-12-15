@@ -62,7 +62,7 @@ function SettingsModal({ open, onClose }) {
       }
     } catch (err) {
       if (err.name === 'AbortError') {
-        message.warning('加载配置超时，请手动检查状态');
+        message.warning('读取设置超时，请点“检查状态”重试');
       }
       /* 其他错误静默处理 */
     } finally {
@@ -73,13 +73,13 @@ function SettingsModal({ open, onClose }) {
   /** 启动浏览器登录 */
   const handleLogin = async () => {
     setLoginLoading(true);
-    message.info('正在打开 Chrome 浏览器，请在弹出的窗口中登录小红书...');
+    message.info('请在新打开的 Chrome 窗口登录小红书');
     try {
       await api.login();
-      message.success('登录成功！');
+      message.success('已登录小红书');
       await loadConfig();
     } catch (err) {
-      message.error('登录失败：' + (err.message || '请重试'));
+      message.error('登录失败，' + (err.message || '请重试'));
     } finally {
       setLoginLoading(false);
     }
@@ -91,13 +91,13 @@ function SettingsModal({ open, onClose }) {
     try {
       const result = await api.checkStatus();
       if (result && (result.logged_in || result.loggedIn)) {
-        message.success('已登录，状态正常！');
+        message.success('已登录小红书');
       } else {
         message.warning('未登录或登录已过期，请重新登录');
       }
       await loadConfig();
     } catch (err) {
-      message.error('状态检查失败：' + (err.message || '请检查服务'));
+      message.error('无法检查登录状态，' + (err.message || '请检查服务'));
     } finally {
       setCheckLoading(false);
     }
@@ -115,7 +115,7 @@ function SettingsModal({ open, onClose }) {
     >
       {configLoading ? (
         <div style={{ textAlign: 'center', padding: 40 }}>
-          <Spin tip="加载配置中..." />
+          <Spin tip="正在读取设置…" />
         </div>
       ) : (
         <>
@@ -124,7 +124,7 @@ function SettingsModal({ open, onClose }) {
           {isLoggedIn ? (
             <Alert
               message="已登录小红书"
-              description="登录状态正常，可以正常搜索和采集"
+              description="现在可以搜索和采集笔记了。"
               type="success"
               icon={<CheckCircleOutlined />}
               showIcon
@@ -132,8 +132,8 @@ function SettingsModal({ open, onClose }) {
             />
           ) : (
             <Alert
-              message="未登录"
-              description="请点击下方按钮，在弹出的 Chrome 窗口中登录小红书"
+              message="未确认登录状态"
+              description="已登录的话，点“检查状态”刷新。还没登录的话，按下面的步骤操作。"
               type="warning"
               icon={<WarningOutlined />}
               showIcon
@@ -141,7 +141,7 @@ function SettingsModal({ open, onClose }) {
             />
           )}
 
-          <Divider orientation="left">登录操作</Divider>
+          <Divider orientation="left">如何登录</Divider>
 
           <Steps
             direction="vertical"
@@ -149,16 +149,16 @@ function SettingsModal({ open, onClose }) {
             current={isLoggedIn ? 2 : 0}
             items={[
               {
-                title: '点击「打开浏览器登录」',
-                description: '系统会自动打开 Chrome 浏览器',
+                title: '点“打开浏览器登录”',
+                description: '连接采集服务后会打开 Chrome 窗口',
               },
               {
                 title: '在 Chrome 中完成登录',
-                description: '使用手机扫码或验证码登录小红书',
+                description: '用手机扫码或输入验证码登录小红书',
               },
               {
                 title: '登录完成',
-                description: '浏览器自动关闭，即可开始搜索',
+                description: 'Chrome 窗口关闭后，回到这里搜索笔记',
               },
             ]}
             style={{ marginBottom: 20 }}
@@ -172,7 +172,7 @@ function SettingsModal({ open, onClose }) {
               loading={loginLoading}
               onClick={handleLogin}
             >
-              {loginLoading ? '等待登录中（请在Chrome中操作）...' : '打开浏览器登录'}
+              {loginLoading ? '等待 Chrome 登录…' : '打开浏览器登录'}
             </Button>
             <Button
               icon={<SyncOutlined />}
@@ -186,7 +186,7 @@ function SettingsModal({ open, onClose }) {
           {isLoggedIn && (
             <Alert
               message="提示"
-              description="如果搜索时出现错误或无结果，可能是登录状态已过期，请重新登录。"
+              description="如果搜不到笔记，可以先检查登录状态。登录过期后需要重新登录。"
               type="info"
               showIcon
               style={{ marginTop: 16, marginBottom: 16 }}
@@ -197,7 +197,7 @@ function SettingsModal({ open, onClose }) {
           <Paragraph type="secondary" style={{ fontSize: 13, marginBottom: 0 }}>
             RedNote Collector v1.0.0 — 小红书内容采集与整理工具
             <br />
-            使用 Puppeteer 真实浏览器操作，安全可靠，不会触发反爬机制。
+            采集服务通过 Puppeteer 操作 Chrome。登录和搜索需要连接该服务。
           </Paragraph>
         </>
       )}

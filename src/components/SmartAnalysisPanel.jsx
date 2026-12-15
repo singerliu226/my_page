@@ -1,6 +1,6 @@
 /**
  * @fileoverview 智能搜索分析面板
- * Agent 模式：用户输入自然语言需求 → AI 自动提取关键词 → 搜索笔记 → 获取详情 → 流式生成分析报告。
+ * Agent 模式：用户输入自然语言需求 → AI 自动提取关键词 → 搜索笔记 → 读取正文 → 流式生成分析报告。
  * 全程通过 SSE 展示实时进度和打字机效果的分析结果。
  */
 
@@ -36,11 +36,11 @@ const { Text, Title } = Typography;
 
 /** 预设智能分析模板 */
 const SMART_TEMPLATES = [
-  { label: '考研院校', prompt: '帮我了解一下新传考研的热门院校和报录比信息' },
-  { label: '热门趋势', prompt: '最近小红书上有什么热门话题和内容趋势' },
-  { label: '产品调研', prompt: '帮我调研一下最近热门的防晒霜产品，分析用户评价和推荐' },
-  { label: '探店攻略', prompt: '帮我搜集上海最近的热门探店推荐，总结值得去的店' },
-  { label: '穿搭参考', prompt: '帮我看看最近流行的夏季穿搭风格和搭配技巧' },
+  { label: '考研院校', prompt: '新传考研的笔记里，哪些学校常被提到？提到报录比时，请注明学校、专业、年份和出处。' },
+  { label: '热门趋势', prompt: '最近哪些话题讨论得多？请列出对应的笔记和互动情况。' },
+  { label: '产品调研', prompt: '大家用过哪些防晒霜？按产品整理好评和差评，标出评价来源。' },
+  { label: '探店攻略', prompt: '上海探店笔记里，大家推荐了哪些店？请整理店名、地址和推荐理由。' },
+  { label: '穿搭参考', prompt: '夏季穿搭笔记里，哪些衣服经常搭配在一起？' },
 ];
 
 /**
@@ -48,10 +48,10 @@ const SMART_TEMPLATES = [
  * @type {Array<{key: string, title: string, icon: React.ReactNode}>}
  */
 const STEP_CONFIG = [
-  { key: 'understand', title: '生成搜索策略', icon: <RobotOutlined /> },
-  { key: 'search', title: '多轮搜索', icon: <SearchOutlined /> },
-  { key: 'detail', title: '获取详情', icon: <FileTextOutlined /> },
-  { key: 'analyze', title: '综合分析', icon: <BulbOutlined /> },
+  { key: 'understand', title: '选关键词', icon: <RobotOutlined /> },
+  { key: 'search', title: '搜索笔记', icon: <SearchOutlined /> },
+  { key: 'detail', title: '读取正文', icon: <FileTextOutlined /> },
+  { key: 'analyze', title: '整理结果', icon: <BulbOutlined /> },
 ];
 
 function SmartAnalysisPanel() {
@@ -79,7 +79,7 @@ function SmartAnalysisPanel() {
   const handleSmartAnalyze = useCallback(async (customPrompt) => {
     const finalPrompt = customPrompt || prompt;
     if (!finalPrompt.trim()) {
-      message.warning('请输入你的需求');
+      message.warning('请先写下想了解的问题');
       return;
     }
 
@@ -157,8 +157,8 @@ function SmartAnalysisPanel() {
         }
       }
     } catch (err) {
-      message.error(err.message || '智能分析失败');
-      if (!result) setResult(`分析失败: ${err.message}`);
+      message.error(err.message || '分析失败');
+      if (!result) setResult(`分析失败，${err.message}`);
     } finally {
       setLoading(false);
     }
@@ -177,18 +177,18 @@ function SmartAnalysisPanel() {
       marginBottom: 16,
       boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginBottom: 16 }}>
         <RobotOutlined style={{ fontSize: 22, color: '#722ed1' }} />
-        <Title level={5} style={{ margin: 0 }}>AI 智能搜索分析</Title>
-        <Tag color="purple">Agent</Tag>
-        <Text type="secondary" style={{ fontSize: 12 }}>输入你的需求，AI 自动搜索并分析小红书笔记</Text>
+        <Title level={5} style={{ margin: 0 }}>搜索并分析</Title>
+        <Tag color="purple">AI</Tag>
+        <Text type="secondary" style={{ fontSize: 12 }}>写下问题，AI 会查找相关笔记并整理答案。</Text>
       </div>
 
       {/* 快捷模板 */}
       <div style={{ marginBottom: 12 }}>
         <Space size={[0, 8]} wrap>
           <BulbOutlined style={{ color: '#faad14', marginRight: 4 }} />
-          <Text type="secondary" style={{ fontSize: 13, marginRight: 4 }}>试试：</Text>
+          <Text type="secondary" style={{ fontSize: 13, marginRight: 4 }}>点选后直接搜索</Text>
           {SMART_TEMPLATES.map((tpl, idx) => (
             <Tag
               key={idx}
@@ -211,7 +211,7 @@ function SmartAnalysisPanel() {
         <TextArea
           value={prompt}
           onChange={e => setPrompt(e.target.value)}
-          placeholder="输入你想了解的内容，例如：帮我了解新传考研的热门院校信息..."
+          placeholder="新传考研的笔记里，大家常提到哪些学校？"
           autoSize={{ minRows: 2, maxRows: 4 }}
           disabled={loading}
           onPressEnter={(e) => {
@@ -317,7 +317,7 @@ function SmartAnalysisPanel() {
               color: '#333',
             }}
           >
-            {result || (loading ? '正在生成分析报告...' : '')}
+            {result || (loading ? '正在整理笔记…' : '')}
           </div>
         </Card>
       )}

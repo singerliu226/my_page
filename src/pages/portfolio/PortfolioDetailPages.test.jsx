@@ -39,7 +39,7 @@ describe('Portfolio 详情页回退入口', () => {
     expect(internships.getByText('2026.05 — 至今')).toBeInTheDocument();
     expect(internships.getByText('2025.07 — 2025.11')).toBeInTheDocument();
     expect(internships.getByText(/灵溪大院/)).toBeInTheDocument();
-    expect(internships.getByText(/独立评估 6 个陪练案例/)).toBeInTheDocument();
+    expect(internships.getByText(/独立评估了 6 个陪练案例/)).toBeInTheDocument();
     expect(internships.getByText(/约 100 人通过我的邀请注册了陪练平台/)).toBeInTheDocument();
     expect(internships.getByText(/珠海教育年会.*团队在现场接触了 200 多位意向用户/)).toBeInTheDocument();
     const independent = within(screen.getByRole('region', { name: '个人项目' }));
@@ -61,8 +61,8 @@ describe('Portfolio 详情页回退入口', () => {
   test('产品心得页和联系页应提供返回首页按钮', () => {
     const { unmount } = renderDetailPage(<PortfolioNotesPage />);
     expect(screen.getByRole('link', { name: /返回首页/i })).toHaveAttribute('href', '/');
-    expect(screen.getByText('从角色设定里派生探针，而不是写形容词')).toBeInTheDocument();
-    expect(screen.getByText('先把问题问准')).toBeInTheDocument();
+    expect(screen.getByText('先看看他平时怎么过日子')).toBeInTheDocument();
+    expect(screen.getByText('先聊上一次怎么用的')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '阅读全文：和 AI 一起做东西，我现在必说的 5 句话' }))
       .toHaveAttribute('href', '/notes/five-sentences');
     expect(screen.getByRole('link', { name: '阅读全文：长板效应：团队怎样用上彼此的 AI 经验' }))
@@ -78,7 +78,7 @@ describe('Portfolio 详情页回退入口', () => {
   test('项目页保留代表项目与其他项目入口', () => {
     renderDetailPage(<PortfolioWorksPage />);
 
-    expect(screen.getByText(/企业内部项目只展示工作内容和截图/)).toBeInTheDocument();
+    expect(screen.getByText(/能试用的，我把入口放在了截图上/)).toBeInTheDocument();
     expect(screen.getAllByText('新传 Mind').length).toBeGreaterThan(0);
     expect(screen.getByText('灵溪大院')).toBeInTheDocument();
     expect(screen.getByText('火炬智库 · 董事长数字分身')).toBeInTheDocument();
@@ -92,12 +92,18 @@ describe('Portfolio 详情页回退入口', () => {
       .toHaveAttribute('href', 'https://yiqieshunli.zeabur.app/');
   });
 
-  test('每个项目都先交代角色、取舍和要说明的限制', () => {
+  test('项目说明写清分工，并为不同作品提供对应的小标题', () => {
     renderDetailPage(<PortfolioWorksPage />);
 
-    expect(screen.getAllByText('我的角色')).toHaveLength(9);
-    expect(screen.getAllByText('我的取舍')).toHaveLength(9);
-    expect(screen.getAllByText('要说明的')).toHaveLength(9);
+    const cases = screen.getAllByRole('article');
+    expect(cases).toHaveLength(9);
+    cases.forEach((card) => {
+      expect(within(card).getByText('我的分工')).toBeInTheDocument();
+      expect(within(card).getAllByRole('definition')).toHaveLength(4);
+      expect(within(card).getAllByRole('listitem').length).toBeGreaterThan(0);
+    });
+    expect(screen.getByText('答案怎么核对')).toBeInTheDocument();
+    expect(screen.getByText('现场聊了什么')).toBeInTheDocument();
     expect(screen.getByText('团队实践')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '查看 灵溪大院：高玫对话' }))
       .toHaveAttribute('href', 'http://47.103.122.202:8799/?invite=lingxi2026');
@@ -109,7 +115,7 @@ describe('Portfolio 详情页回退入口', () => {
     expect(screen.queryByText(/用 AI 做个人作品网站|长板效应|泊乐歌词工具/)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /WorkBuddy Skill|读报告正文/ })).not.toBeInTheDocument();
     expect(screen.getByText('B 站学习助手')).toBeInTheDocument();
-    expect(screen.getByText(/页面没有接模型，示例依据摘要拟写/)).toBeInTheDocument();
+    expect(screen.getByText(/页面没有接入模型。两份建议是我根据视频摘要写的/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '查看 B 站学习助手' })).toHaveAttribute('href', '/play/bili/index.html');
     expect(screen.getByRole('link', { name: '查看 B 站学习助手：选课表' })).toHaveAttribute('href', '/play/bili/course.html');
   });

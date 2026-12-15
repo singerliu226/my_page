@@ -18,7 +18,7 @@ function GardenFilm({ film }) {
         playsInline
         preload="none"
         poster={film.poster}
-        aria-label={`${film.title}：${film.posterAlt}`}
+        aria-label={`《${film.title}》${film.meta}，${film.posterAlt}`}
       >
         <source src={film.video} type="video/mp4" />
       </video>

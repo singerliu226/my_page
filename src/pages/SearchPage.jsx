@@ -59,7 +59,7 @@ function SearchPage() {
     } catch (err) {
       setSearchError(err.message);
       setNotes([]);
-      message.error('搜索失败: ' + err.message);
+      message.error('搜索失败，' + err.message);
     } finally {
       setLoading(false);
     }
@@ -113,13 +113,13 @@ function SearchPage() {
       content: (
         <div>
           <Paragraph>
-            将采集 <strong>{selectedIds.size}</strong> 条笔记的详细内容和评论。
+            将保存这 <strong>{selectedIds.size}</strong> 条笔记的正文和评论。
             <br />
-            请输入本次采集的主题名称：
+            给这组笔记起个名字，方便以后查找。
           </Paragraph>
           <Input
             defaultValue={keywords}
-            placeholder="输入采集主题名称"
+            placeholder="输入主题名称"
             onChange={e => { topicValue = e.target.value; }}
           />
         </div>
@@ -147,7 +147,7 @@ function SearchPage() {
             onOk: () => navigate('/projects/rednote/collections'),
           });
         } catch (err) {
-          message.error('采集失败: ' + err.message);
+          message.error('采集失败，' + err.message);
         } finally {
           setCollectLoading(false);
         }
@@ -193,7 +193,7 @@ function SearchPage() {
         }}>
           <Divider orientation="left" style={{ marginTop: 0 }}>
             <RobotOutlined style={{ color: '#722ed1', marginRight: 6 }} />
-            AI 智能分析
+            AI 分析
             {selectedIds.size > 0
               ? `（已选 ${selectedIds.size} 条笔记）`
               : `（全部 ${notes.length} 条笔记）`}

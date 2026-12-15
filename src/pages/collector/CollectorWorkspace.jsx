@@ -12,6 +12,7 @@ import CollectionPage from '../CollectionPage';
 import ExportPage from '../ExportPage';
 import SettingsModal from '../../components/SettingsModal';
 import usePageMetadata from '../../hooks/usePageMetadata';
+import '../../styles/collector.css';
 
 const { Header, Sider, Content } = Layout;
 const { Title, Text } = Typography;
@@ -41,12 +42,13 @@ function CollectorWorkspace() {
 
   usePageMetadata({
     title: 'RedNote Collector | 小红书内容采集工具',
-    description: 'RedNote Collector：一个用于搜索、采集、整理和导出小红书笔记数据的全栈作品项目。',
+    description: '用 RedNote Collector 按关键词查找小红书笔记，按主题整理正文和评论，导出表格。搜索和导出需要连接采集服务。',
   });
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
       <Header
+        className="collector-heading"
         style={{
           background: '#ff2442',
           display: 'flex',
@@ -56,14 +58,14 @@ function CollectorWorkspace() {
           boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
         }}
       >
-        <Space size={12}>
+        <Space size={12} className="collector-heading__brand">
           <span style={{ fontSize: 24 }}>📕</span>
           <div>
             <Title level={4} style={{ color: '#fff', margin: 0, lineHeight: 1.2 }}>
               RedNote Collector
             </Title>
             <Text style={{ color: 'rgba(255,255,255,0.86)' }}>
-              当前仓库中的作品项目，已迁移为个人站的子路由展示
+              搜索和导出需要连接采集服务
             </Text>
           </div>
           <Tag color="white" style={{ color: '#ff2442', marginLeft: 8 }}>
@@ -71,11 +73,13 @@ function CollectorWorkspace() {
           </Tag>
         </Space>
 
-        <Space size={16}>
+        <Space size={16} className="collector-heading__actions">
           <Link style={{ color: '#fff', fontSize: 14 }} to="/">
             返回个人站
           </Link>
           <SettingOutlined
+            aria-label="设置"
+            title="设置"
             style={{ color: '#fff', fontSize: 20, cursor: 'pointer' }}
             onClick={() => setSettingsOpen(true)}
           />

@@ -220,11 +220,11 @@ function NoteDetailDrawer({ open, note, onClose }) {
         </div>
 
         {/* ===== 正文内容 ===== */}
-        <Divider orientation="left" style={{ fontWeight: 600 }}>正文内容</Divider>
+        <Divider orientation="left" style={{ fontWeight: 600 }}>正文</Divider>
 
         {detailLoading && !content && (
           <div style={{ textAlign: 'center', padding: 32 }}>
-            <Spin tip="正在加载笔记全文..." />
+            <Spin tip="正在读取全文…" />
           </div>
         )}
 
@@ -233,7 +233,7 @@ function NoteDetailDrawer({ open, note, onClose }) {
             type="warning"
             showIcon
             message="无法加载笔记全文"
-            description={`${detailError}。显示的是搜索摘要信息。`}
+            description={`${detailError}。下方仅显示搜索摘要。`}
             style={{ marginBottom: 12 }}
           />
         )}
@@ -254,7 +254,7 @@ function NoteDetailDrawer({ open, note, onClose }) {
           </Paragraph>
         ) : (
           !detailLoading && !detailError && (
-            <Text type="secondary">此笔记暂无文字正文内容</Text>
+            <Text type="secondary">这篇笔记没有文字正文</Text>
           )
         )}
 
@@ -337,13 +337,13 @@ function NoteDetailDrawer({ open, note, onClose }) {
           />
         ) : (
           <Text type="secondary">
-            {detailLoading ? '评论加载中...' : '暂无评论数据'}
+            {detailLoading ? '正在读取评论…' : '暂无评论数据'}
           </Text>
         )}
 
-        {/* ===== AI 智能分析 ===== */}
+        {/* ===== AI 分析 ===== */}
         <Divider orientation="left" style={{ fontWeight: 600 }}>
-          <Space><RobotOutlined style={{ color: '#722ed1' }} /> AI 智能分析</Space>
+          <Space><RobotOutlined style={{ color: '#722ed1' }} /> AI 分析</Space>
         </Divider>
         <AiAnalysisPanel notes={fullNote ? [fullNote] : [note]} />
 
@@ -352,7 +352,7 @@ function NoteDetailDrawer({ open, note, onClose }) {
           <>
             <Divider />
             <Button type="link" icon={<LinkOutlined />} href={noteUrl} target="_blank" style={{ padding: 0 }}>
-              在小红书中打开此笔记
+              去小红书看原文
             </Button>
           </>
         )}

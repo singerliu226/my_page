@@ -58,7 +58,7 @@ function CollectionPage() {
       const data = await api.listCollections();
       setCollections(data || []);
     } catch (err) {
-      message.error('加载数据集列表失败');
+      message.error('无法读取数据集，请检查采集服务后刷新');
     } finally {
       setLoading(false);
     }
@@ -80,7 +80,7 @@ function CollectionPage() {
       const data = await api.getCollection(record.collectionId, params);
       setDetailData(data);
     } catch (err) {
-      message.error('加载详情失败');
+      message.error('无法读取这组笔记，请稍后重试');
     } finally {
       setDetailLoading(false);
     }
@@ -90,7 +90,7 @@ function CollectionPage() {
   const handleDelete = useCallback(async (collectionId) => {
     try {
       await api.deleteCollection(collectionId);
-      message.success('删除成功');
+      message.success('已删除数据集');
       loadCollections();
     } catch (err) {
       message.error('删除失败');
@@ -208,7 +208,7 @@ function CollectionPage() {
 
       {/* 详情抽屉 */}
       <Drawer
-        title={detailData ? `数据集详情：${detailData.topic}` : '加载中...'}
+        title={detailData ? `数据集“${detailData.topic}”` : '加载中...'}
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         width={960}
@@ -256,7 +256,7 @@ function CollectionPage() {
               type="primary"
               onClick={() => detailData && handleView({ collectionId: detailData.collectionId })}
             >
-              应用
+              筛选
             </Button>
           </Space>
         }
@@ -274,12 +274,12 @@ function CollectionPage() {
               scroll={{ x: 800 }}
             />
 
-            {/* AI 智能分析 */}
+            {/* AI 分析 */}
             <Divider />
             <AiAnalysisPanel
               collectionId={detailData.collectionId}
               noteCount={detailData.notes?.length}
-              title="AI 智能分析"
+              title="AI 分析"
             />
           </>
         )}

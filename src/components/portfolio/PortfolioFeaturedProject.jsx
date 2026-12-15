@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-/**
- * @fileoverview 首页精选 AI 项目。
- * 首页只突出一个代表性项目，是为了把“我做过很多”收束成
- * “我最值得先看什么”，让招聘场景的信息判断更高效。
- */
+/** 展示备考工具的截图和评测记录。 */
 
 /**
  * 首页精选项目卡。
@@ -26,8 +22,8 @@ function PortfolioFeaturedProject({ project, sectionId }) {
     <section className="portfolio-featured-project" id={sectionId} aria-label="代表项目">
       <div className="portfolio-featured-project__section-heading">
         <p>代表项目</p>
-        <h2>把能力判断做成真实的产品闭环</h2>
-        <span>以新传 Mind 为例：从真实问题、AI 方案到练习结果的验证。</span>
+        <h2>新传考研的主观题怎么练</h2>
+        <span>点开引用查出处，改完再对照两次作答。</span>
       </div>
 
       <div className="portfolio-featured-project__card">
@@ -58,7 +54,7 @@ function PortfolioFeaturedProject({ project, sectionId }) {
             ))}
           </div>
           <div className="portfolio-featured-project__cover-caption">
-            <span>真实产品界面 · {String(activeScreenshotIndex + 1).padStart(2, '0')} / {String(screenshots.length).padStart(2, '0')}</span>
+            <span>产品截图 · {String(activeScreenshotIndex + 1).padStart(2, '0')} / {String(screenshots.length).padStart(2, '0')}</span>
             <strong>{activeScreenshot.label}</strong>
           </div>
         </div>
@@ -87,7 +83,7 @@ function PortfolioFeaturedProject({ project, sectionId }) {
           </dl>
 
           {project.metrics?.length > 0 && (
-            <div className="portfolio-featured-project__metrics" aria-label="新传 Mind 迭代证据">
+            <div className="portfolio-featured-project__metrics" aria-label="新传 Mind 试用记录">
               {project.metrics.map((metric) => (
                 <div key={metric.label}>
                   <span>{metric.label}</span>

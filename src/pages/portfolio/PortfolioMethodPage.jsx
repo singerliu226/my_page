@@ -15,7 +15,7 @@ import '../../styles/newsroom.css';
 function PortfolioMethodPage() {
   usePageMetadata({
     title: '工作方法 | 刘唱',
-    description: '查看刘唱如何做需求洞察、AI 产品判断与结构化落地。',
+    description: '刘唱做访谈、核对资料和跟进内测的几个例子。',
   });
 
   return (

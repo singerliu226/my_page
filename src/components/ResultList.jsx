@@ -51,9 +51,9 @@ function ResultList({
           description={
             <div>
               <Paragraph style={{ fontSize: 16, color: '#666', marginBottom: 4 }}>
-                输入关键词开始搜索小红书笔记
+                搜到的笔记会显示在这里
               </Paragraph>
-              <Text type="secondary">支持搜索主题、标签、用户等</Text>
+              <Text type="secondary">可以按主题、标签或用户名搜索</Text>
             </div>
           }
         />
@@ -62,8 +62,8 @@ function ResultList({
       /* 搜索失败且未登录 */
       emptyContent = (
         <Alert
-          message="需要登录"
-          description="请先在「设置」中打开浏览器登录小红书，登录后即可搜索。"
+          message="暂时无法搜索"
+          description="请在右上角的“设置”里检查小红书登录状态。如果无法检查，请确认采集服务是否已连接。"
           type="warning"
           showIcon
           icon={<LoginOutlined />}
@@ -82,7 +82,7 @@ function ResultList({
     } else {
       /* 搜索成功但无结果 */
       emptyContent = (
-        <Empty description={`未找到与「${keywords}」相关的笔记，试试其他关键词？`} />
+        <Empty description={`没找到和“${keywords}”相关的笔记。可以换个关键词再搜。`} />
       );
     }
 
@@ -120,7 +120,7 @@ function ResultList({
             全选
           </Checkbox>
           <Text type="secondary">
-            搜索「{keywords}」找到 {notes.length} 条结果，已选 {selectedIds.size} 条
+            “{keywords}”共 {notes.length} 条笔记，已选 {selectedIds.size} 条
           </Text>
         </Space>
         <Button
@@ -130,7 +130,7 @@ function ResultList({
           loading={collectLoading}
           onClick={onCollect}
         >
-          采集选中 ({selectedIds.size})
+          采集这 {selectedIds.size} 条
         </Button>
       </div>
 

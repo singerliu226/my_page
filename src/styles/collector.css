@@ -1,0 +1,19 @@
+@media (max-width: 680px) {
+  header.collector-heading {
+    height: auto;
+    min-height: 64px;
+    line-height: 1.4;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+
+  .collector-heading__brand {
+    flex-wrap: wrap;
+  }
+
+  .collector-heading__actions {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+}

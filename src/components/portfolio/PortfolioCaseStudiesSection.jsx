@@ -1,9 +1,6 @@
 import React from 'react';
 
-/**
- * @fileoverview 深度案例区块。
- * 这个部分的目标不是罗列功能，而是向招聘方解释我在复杂问题里如何做关键取舍。
- */
+/** 显示项目背景、做法和结果。 */
 
 /**
  * 深度案例区块。
@@ -17,7 +14,7 @@ function PortfolioCaseStudiesSection({ caseStudies }) {
     <section id="cases" className="portfolio-section">
       <div className="portfolio-section__heading">
         <p>编辑手记</p>
-        <h2>真正能说明问题的，不是我会哪些工具，而是我如何做关键决策</h2>
+        <h2>做新传 Mind 和灵溪大院时，我怎么选</h2>
       </div>
 
       <div className="portfolio-case-list">
@@ -31,12 +28,12 @@ function PortfolioCaseStudiesSection({ caseStudies }) {
 
             <div className="portfolio-case-card__body">
               <div>
-                <span>背景与洞察</span>
+                <span>为什么做</span>
                 <p>{caseStudy.context}</p>
               </div>
 
               <div>
-                <span>关键取舍</span>
+                <span>怎么做的</span>
                 <ul className="portfolio-bullets">
                   {caseStudy.decisions.map((decision) => (
                     <li key={decision}>{decision}</li>

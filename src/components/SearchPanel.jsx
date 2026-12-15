@@ -47,7 +47,7 @@ function SearchPanel({ onSearch, loading }) {
       }}
     >
       <Search
-        placeholder="输入关键词搜索小红书笔记，例如：旅行攻略、穿搭分享、美食推荐..."
+        placeholder="输入关键词，如“新传考研”"
         allowClear
         enterButton={
           <Space>
@@ -65,7 +65,7 @@ function SearchPanel({ onSearch, loading }) {
         <div style={{ marginTop: 12 }}>
           <Space size={[0, 8]} wrap>
             <HistoryOutlined style={{ color: '#999', marginRight: 4 }} />
-            <Text type="secondary" style={{ fontSize: 13 }}>最近搜索：</Text>
+            <Text type="secondary" style={{ fontSize: 13 }}>最近搜过</Text>
             {history.map((item, idx) => (
               <Tag
                 key={idx}

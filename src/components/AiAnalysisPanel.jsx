@@ -33,12 +33,12 @@ const { Text, Title } = Typography;
 
 /** 预设分析模板 */
 const PROMPT_TEMPLATES = [
-  { label: '内容总结', prompt: '请帮我总结这些笔记的核心内容和关键信息' },
-  { label: '趋势分析', prompt: '分析这些笔记反映的内容趋势和用户偏好，找出流量密码' },
-  { label: '爆款拆解', prompt: '分析互动量最高的笔记，拆解其爆款要素（标题、封面、内容结构、话题选择）' },
-  { label: '竞品调研', prompt: '从竞品分析的角度，总结这些笔记的内容策略、差异化特点和值得借鉴的做法' },
-  { label: '选题建议', prompt: '基于这些笔记的数据，给我推荐 5 个可能获得高互动量的选题方向和写作建议' },
-  { label: '用户画像', prompt: '根据笔记内容和评论，分析目标受众的用户画像（年龄、兴趣、痛点、消费偏好）' },
+  { label: '内容总结', prompt: '这些笔记各自在讲什么？请概括主要内容，列出共同点和分歧。' },
+  { label: '趋势分析', prompt: '哪些话题的互动较多？请结合这批笔记的点赞、评论和收藏情况举例。' },
+  { label: '高互动笔记', prompt: '把互动量高的笔记放在一起，比较它们的标题、封面、写法和选题。' },
+  { label: '竞品调研', prompt: '这些笔记提到了哪些同类产品？用户分别看重什么，又在抱怨什么？' },
+  { label: '选题建议', prompt: '根据这些笔记和互动数据，列出 5 个可以继续写的选题，说明理由和写法。' },
+  { label: '用户画像', prompt: '根据笔记和评论，整理读者提到的兴趣、困扰和消费偏好。年龄只记录本人明确提到的信息。' },
 ];
 
 /**
@@ -76,7 +76,7 @@ function AiAnalysisPanel({ notes, collectionId, noteCount, title }) {
   const handleAnalyze = useCallback(async (customPrompt) => {
     const finalPrompt = customPrompt || prompt;
     if (!finalPrompt.trim()) {
-      message.warning('请输入分析需求');
+      message.warning('请先写下想分析的问题');
       return;
     }
 
@@ -135,7 +135,7 @@ function AiAnalysisPanel({ notes, collectionId, noteCount, title }) {
       }
     } catch (err) {
       message.error(err.message || '分析请求失败');
-      setResult(`❌ 分析失败: ${err.message}`);
+      setResult(`分析失败，${err.message}`);
     } finally {
       setLoading(false);
     }
@@ -168,8 +168,8 @@ function AiAnalysisPanel({ notes, collectionId, noteCount, title }) {
         <Alert
           type="warning"
           showIcon
-          message="AI 服务未配置"
-          description="请在项目根目录 .env 文件中填写 DASHSCOPE_API_KEY 后重启服务"
+          message="暂时无法使用 AI 分析"
+          description="请确认分析服务已连接并配置好密钥，再试一次。"
           style={{ marginBottom: 12, borderRadius: 8 }}
           closable
         />
@@ -179,7 +179,7 @@ function AiAnalysisPanel({ notes, collectionId, noteCount, title }) {
       <div style={{ marginBottom: 12 }}>
         <Space size={[0, 8]} wrap>
           <BulbOutlined style={{ color: '#faad14', marginRight: 4 }} />
-          <Text type="secondary" style={{ fontSize: 13, marginRight: 4 }}>快捷分析：</Text>
+          <Text type="secondary" style={{ fontSize: 13, marginRight: 4 }}>点选后直接分析</Text>
           {PROMPT_TEMPLATES.map((tpl, idx) => (
             <Tag
               key={idx}
@@ -202,7 +202,7 @@ function AiAnalysisPanel({ notes, collectionId, noteCount, title }) {
         <TextArea
           value={prompt}
           onChange={e => setPrompt(e.target.value)}
-          placeholder="输入你的分析需求，例如：帮我总结这些笔记的核心观点和共同趋势..."
+          placeholder="这些笔记提到了哪些相同的问题？"
           autoSize={{ minRows: 2, maxRows: 4 }}
           disabled={loading}
           onPressEnter={(e) => {
@@ -271,7 +271,7 @@ function AiAnalysisPanel({ notes, collectionId, noteCount, title }) {
               color: '#333',
             }}
           >
-            {result || (loading ? '正在分析中，请稍候...' : '')}
+            {result || (loading ? '正在分析笔记…' : '')}
           </div>
         </Card>
       )}

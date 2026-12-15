@@ -188,21 +188,21 @@ function ExportPage() {
         </Button>
       </div>
 
-      {/* 新建导出 */}
+      {/* 导出数据集 */}
       <Card
         size="small"
         style={{ marginBottom: 16, borderRadius: 12 }}
-        title="新建导出"
+        title="导出数据集"
       >
-        <Space>
+        <Space wrap style={{ maxWidth: '100%' }} styles={{ item: { maxWidth: '100%' } }}>
           <Select
             placeholder="选择数据集"
-            style={{ width: 300 }}
+            style={{ width: 300, maxWidth: '100%' }}
             value={selectedCollection}
             onChange={setSelectedCollection}
             options={collections.map(c => ({
               value: c.collectionId,
-              label: `${c.topic} (${c.noteCount}条, ${dayjs(c.createdAt).format('MM-DD HH:mm')})`,
+              label: `${c.topic}（${c.noteCount} 条，${dayjs(c.createdAt).format('MM-DD HH:mm')}）`,
             }))}
             allowClear
             showSearch
@@ -233,7 +233,7 @@ function ExportPage() {
         />
       ) : (
         <Card style={{ borderRadius: 12 }}>
-          <Empty description="暂无导出文件，请先采集数据再进行导出" />
+          <Empty description="还没有导出的文件。选一个数据集，再点“导出”。" />
         </Card>
       )}
 

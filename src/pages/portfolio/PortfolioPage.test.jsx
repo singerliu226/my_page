@@ -41,7 +41,7 @@ describe('Portfolio 首页招聘入口', () => {
     expect(screen.getByRole('link', { name: '后花园' })).toHaveAttribute('href', '/garden');
     expect(screen.getByRole('link', { name: '心得' })).toHaveAttribute('href', '/notes');
     expect(screen.getByRole('link', { name: '联系' })).toHaveAttribute('href', '/contact');
-    expect(screen.getByRole('link', { name: '查看项目 / vibe coding' })).toHaveAttribute('href', '/works');
+    expect(screen.getByRole('link', { name: '看我做的项目' })).toHaveAttribute('href', '/works');
   });
 
   test('首页简要介绍近况，保留简历下载', () => {

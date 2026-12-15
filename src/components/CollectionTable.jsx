@@ -90,8 +90,8 @@ function CollectionTable({ collections, loading, onView, onDelete, onExport }) {
             导出
           </Button>
           <Popconfirm
-            title="确认删除？"
-            description="删除后数据将无法恢复"
+            title="删除这组笔记？"
+            description="删除后无法恢复这组笔记和评论。"
             onConfirm={() => onDelete(record.collectionId)}
             okText="删除"
             cancelText="取消"

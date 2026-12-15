@@ -1,11 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-/**
- * @fileoverview 首页经历总览时间轴。
- * 采用横向时间轴，是为了让用户在第一屏更直观地感受到成长路径，
- * 而不是阅读纵向长列表。
- */
+/** 在时间轴上查看求学和实习经历。 */
 
 /**
  * 横向经历时间轴。
@@ -22,8 +18,8 @@ function PortfolioTimelineOverview({ timeline, sectionId }) {
   const [lockedIndex, setLockedIndex] = useState(null);
   const previewBase = useMemo(() => ({
     detailTime: 'Overview',
-    title: '经济学 → 新闻传播 → AI 产品，三条路径正在收束成一条主线。',
-    summary: '把鼠标放到时间点上看每一段的具体动作，了解能力如何从内容训练走向 AI 产品实践。',
+    title: '我的求学和实习经历',
+    summary: '选一个时间点，看看那段时间我在做什么。',
     details: [],
   }), []);
 

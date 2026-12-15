@@ -44,14 +44,14 @@ describe('长文阅读页', () => {
     expect(screen.getByRole('cell', { name: '174 / 84' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: '第三轮同一任务的积分与制作历时对比' }))
       .toHaveAttribute('src', '/portfolio/covers/long-board-round3.png');
-    expect(screen.getByText(/原文照录/)).toBeInTheDocument();
+    expect(screen.getByText(/“AI 风向标”报告整理/)).toBeInTheDocument();
   });
 
-  test('Spec 那篇带着文末的判断闭环', () => {
+  test('Spec 那篇用会议纪要举例，文末保留写需求时的问题', () => {
     renderEssay('spec-is-a-contract');
 
-    expect(screen.getByRole('heading', { name: 'Spec 不是文档，而是一份协作契约' })).toBeInTheDocument();
-    expect(screen.getByLabelText('我的 AI 产品判断闭环')).toHaveTextContent('回写下一轮判断');
+    expect(screen.getByRole('heading', { name: '比如，让 AI 帮我整理一份会议纪要' })).toBeInTheDocument();
+    expect(screen.getByLabelText('下次写需求时，我会再问一遍')).toHaveTextContent('下一版还要拿哪些例子再试？');
   });
 
   test('地址里的文章名不存在时回到心得页', () => {

@@ -19,8 +19,8 @@ const { Text } = Typography;
 /** 导出格式选项 */
 const FORMAT_OPTIONS = [
   { value: 'all', label: '全部格式', desc: 'Markdown + Excel + JSON', icon: '📦' },
-  { value: 'markdown', label: 'Markdown', desc: '结构化报告文档', icon: '📝' },
-  { value: 'excel', label: 'Excel', desc: '多Sheet数据表格', icon: '📊' },
+  { value: 'markdown', label: 'Markdown', desc: '方便阅读的报告', icon: '📝' },
+  { value: 'excel', label: 'Excel', desc: '含多个工作表', icon: '📊' },
   { value: 'json', label: 'JSON', desc: '结构化数据', icon: '💾' },
 ];
 
@@ -45,9 +45,9 @@ function ExportDialog({ open, collection, onClose }) {
     try {
       const result = await api.exportCollection(collection.collectionId, format);
       setExportResult(result);
-      message.success('导出成功！');
+      message.success('文件已导出');
     } catch (err) {
-      message.error('导出失败: ' + err.message);
+      message.error('导出失败，' + err.message);
     } finally {
       setLoading(false);
     }
@@ -77,7 +77,7 @@ function ExportDialog({ open, collection, onClose }) {
 
   return (
     <Modal
-      title={`导出数据集${collection ? ': ' + collection.topic : ''}`}
+      title={`导出数据集${collection ? '“' + collection.topic + '”' : ''}`}
       open={open}
       onCancel={handleClose}
       footer={null}
@@ -92,7 +92,7 @@ function ExportDialog({ open, collection, onClose }) {
             style={{ marginBottom: 16 }}
           />
 
-          <Text strong style={{ display: 'block', marginBottom: 8 }}>选择导出格式：</Text>
+          <Text strong style={{ display: 'block', marginBottom: 8 }}>选择导出格式</Text>
 
           <Radio.Group
             value={format}
@@ -142,7 +142,7 @@ function ExportDialog({ open, collection, onClose }) {
       ) : (
         <>
           <Alert
-            message="导出成功！"
+            message="文件已导出"
             type="success"
             icon={<CheckCircleOutlined />}
             showIcon

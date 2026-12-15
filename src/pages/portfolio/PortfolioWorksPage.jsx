@@ -14,8 +14,8 @@ import '../../styles/newsroom.css';
 
 function PortfolioWorksPage() {
   usePageMetadata({
-    title: '项目 / vibe coding | 刘唱',
-    description: '查看刘唱基于真实需求做出的项目、页面与案例拆解。',
+    title: '项目与作品 | 刘唱',
+    description: '刘唱的备考工具、AI 陪伴社区原型、人物专访和鹅创营小组项目。',
   });
 
   return (
