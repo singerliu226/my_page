@@ -93,7 +93,7 @@ export const gardenContent = {
       title: 'Hey, Marvis',
       meta: '像素闯关式产品短片 · 2 分 12 秒',
       summary: '文件误删了，电脑又卡住了，偏偏这时候还断了网。小企鹅碰到的这些麻烦，来自我在小红书收回的 51 份问卷和 5 次访谈。我整理出 29 条有效反馈，挑了几个场景写成游戏关卡，让 Marvis 来帮忙。',
-      video: '/media/hey-marvis.mp4',
+      video: '/media/hey-marvis-web.mp4',
       poster: '/media/hey-marvis.webp',
       posterAlt: '小企鹅站在书桌上喊“Hey, Marvis!”',
     },
