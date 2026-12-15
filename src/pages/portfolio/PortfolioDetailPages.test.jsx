@@ -83,7 +83,6 @@ describe('Portfolio 详情页回退入口', () => {
     expect(screen.getByText('灵溪大院')).toBeInTheDocument();
     expect(screen.getByText('火炬智库 · 董事长数字分身')).toBeInTheDocument();
     expect(screen.getByText('小财神 Pro')).toBeInTheDocument();
-    expect(screen.getByText('泊乐歌词工具')).toBeInTheDocument();
     expect(screen.getByText('论文盾')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '查看 灵溪大院' }))
       .toHaveAttribute('href', 'http://47.103.122.202:8799/?invite=lingxi2026');
@@ -91,28 +90,24 @@ describe('Portfolio 详情页回退入口', () => {
       .toHaveAttribute('href', 'https://aigctest.zeabur.app/');
     expect(screen.getByRole('link', { name: '查看 新传 Mind' }))
       .toHaveAttribute('href', 'https://yiqieshunli.zeabur.app/');
-    expect(screen.getByRole('link', { name: '查看 泊乐歌词工具' }))
-      .toHaveAttribute('href', 'https://boyuewyy.zeabur.app/');
   });
 
   test('每个项目都先交代角色、取舍和要说明的限制', () => {
     renderDetailPage(<PortfolioWorksPage />);
 
-    expect(screen.getAllByText('我的角色')).toHaveLength(12);
-    expect(screen.getAllByText('我的取舍')).toHaveLength(12);
-    expect(screen.getAllByText('要说明的')).toHaveLength(12);
+    expect(screen.getAllByText('我的角色')).toHaveLength(9);
+    expect(screen.getAllByText('我的取舍')).toHaveLength(9);
+    expect(screen.getAllByText('要说明的')).toHaveLength(9);
     expect(screen.getByText('团队实践')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '查看 灵溪大院：高玫对话' }))
       .toHaveAttribute('href', 'http://47.103.122.202:8799/?invite=lingxi2026');
   });
 
-  test('鹅创营的两个课题进了项目页，各自写明没验证的部分', () => {
+  test('项目页移除三个案例，保留 B 站学习助手的体验入口', () => {
     renderDetailPage(<PortfolioWorksPage />);
 
-    expect(screen.getByText('长板效应')).toBeInTheDocument();
-    expect(screen.getByText(/前两轮积分持平/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '查看 长板效应' })).toHaveAttribute('href', '/notes/long-board');
-
+    expect(screen.queryByText(/用 AI 做个人作品网站|长板效应|泊乐歌词工具/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /WorkBuddy Skill|读报告正文/ })).not.toBeInTheDocument();
     expect(screen.getByText('B 站学习助手')).toBeInTheDocument();
     expect(screen.getByText(/页面没有接模型，示例依据摘要拟写/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '查看 B 站学习助手' })).toHaveAttribute('href', '/play/bili/index.html');
@@ -124,7 +119,6 @@ describe('Portfolio 详情页回退入口', () => {
 
     expect(screen.getByRole('heading', { name: /轻鹅易举美食街/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /微信小微隐私研究/ })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /用 AI 做个人作品网站/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /阅读人民日报客户端原文/ }))
       .toHaveAttribute('href', 'https://www.peopleapp.com/column/30047133626-500005868009');
   });
