@@ -84,7 +84,7 @@ export const gardenContent = {
       title: '过生日',
       meta: '剧情动画 · 1 分 55 秒',
       summary: '五位同事想给马维斯一个生日惊喜，结果音乐放早了，蛋糕也压坏了。我写了剧本和分镜，挑好镜头后再剪辑。看完初剪才发现，没读过剧本的人可能看不懂这场误会，我又补了几处提示。',
-      video: '/media/guo-shengri.mp4',
+      video: '/media/guo-shengri-web.mp4',
       poster: '/media/guo-shengri.webp',
       posterAlt: '六个戴围巾的角色围在蛋糕旁',
     },

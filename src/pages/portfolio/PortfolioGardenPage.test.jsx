@@ -96,7 +96,7 @@ describe('后花园', () => {
       expect(film).toHaveAttribute('poster');
     });
     expect(document.querySelector('video source[src="/media/hey-marvis.mp4"]')).not.toBeNull();
-    expect(document.querySelector('video source[src="/media/guo-shengri.mp4"]')).not.toBeNull();
+    expect(document.querySelector('video source[src="/media/guo-shengri-web.mp4"]')).not.toBeNull();
     expect(document.querySelector('video source[src="/media/zhe-yi-nian-excerpt.mp4"]')).not.toBeNull();
     expect(screen.getByText(/12 秒无声节选/)).toBeInTheDocument();
   });
