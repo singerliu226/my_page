@@ -47,6 +47,8 @@ describe('Portfolio 首页招聘入口', () => {
     renderPortfolioPage();
 
     expect(screen.getByRole('link', { name: '下载完整简历' })).toHaveAttribute('href', '/resume/liuchang-resume.pdf');
-    expect(screen.getByText('在盛大健康数据事业群 Lyncia Lab，我负责“灵溪大院”的产品设计和原型开发，参与咨询师陪练评测，也独立写了运营看板 PRD。')).toBeInTheDocument();
+    expect(screen.getByText(/在盛大，我负责“灵溪大院”的产品设计和原型开发/)).toBeInTheDocument();
+    expect(screen.getByText(/在腾讯鹅创营，我做了三轮对照实验/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /读实验报告《长板效应》/ })).toHaveAttribute('href', '/notes/long-board');
   });
 });

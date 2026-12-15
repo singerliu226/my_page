@@ -36,8 +36,8 @@ export const portfolioContent = {
     summaryLabel: '个人总结',
     headline: '我做 AI 产品，喜欢先听用户讲一次具体的经历，再做个原型让他们试。',
     summaryLines: [
-      '我有三段 AI 产品实习经历，做过多角色陪伴社区、企业知识助手和投研模型评测。访谈了 30 多位备考的学生后，我独立开发了新传考研工具「新传 Mind」。',
-      '在鹅创营，我做了乡村生活游戏《碧山》、联机寿司店游戏《鹅羽鮨》和三部 AI 短片，还给值周小组做了发布日历和协作看板。',
+      '我有三段 AI 产品实习经历。在盛大，我负责“灵溪大院”的产品设计和原型开发，参与咨询师陪练评测。此前在 FuturX 做企业知识助手，在界面财联社做投研模型评测。',
+      '我独立开发了考研工具「新传 Mind」。在鹅创营，我做了乡村生活游戏《碧山》、联机寿司店游戏《鹅羽鮨》和三部 AI 短片，也给小组搭了发布日历和协作看板。',
     ],
     portrait: {
       src: '/profile/liuchang-portrait.jpg',
@@ -47,10 +47,11 @@ export const portfolioContent = {
     archive: {
       code: '求职方向',
       label: 'AI 产品实习生',
-      description: '用户研究 · 原型开发 · 模型评测',
+      description: '读实验报告《长板效应》 →',
+      href: '/notes/long-board',
     },
     briefKicker: '当前实践',
-    briefCopy: '在盛大健康数据事业群 Lyncia Lab，我负责“灵溪大院”的产品设计和原型开发，参与咨询师陪练评测，也独立写了运营看板 PRD。',
+    briefCopy: '在腾讯鹅创营，我做了三轮对照实验，看上一部 AI 短片的制作经验能不能帮到下一部。前两轮分别补充经验说明和操作工具，都没省下积分。第三轮复用素材和工程，积分消耗从 174 降到 84。',
     actions: [
       { label: '查看项目 / vibe coding', href: '/works', type: 'primary', arrow: '→' },
       { label: '下载完整简历', href: '/resume/liuchang-resume.pdf', type: 'secondary', external: true },
