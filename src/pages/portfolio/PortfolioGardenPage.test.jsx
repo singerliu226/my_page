@@ -43,12 +43,19 @@ describe('后花园', () => {
   });
 
   test('页面引用的游戏、短片和配图文件都在 public 目录里', () => {
+    const images = [
+      gardenContent.headline.image,
+      gardenContent.bishan.image,
+      ...gardenContent.games.flatMap((game) => [game.image, game.extra].filter(Boolean)),
+    ];
     const files = [
+      ...images.flatMap((image) => [
+        image.src,
+        ...image.srcSet.split(', ').map((entry) => entry.split(' ')[0]),
+      ]),
       gardenContent.headline.play.href,
-      gardenContent.headline.image.src,
       gardenContent.bishan.play.href,
-      gardenContent.bishan.image.src,
-      ...gardenContent.games.flatMap((game) => [game.play.href, game.image.src, game.extra?.src]),
+      ...gardenContent.games.map((game) => game.play.href),
       ...gardenContent.films.flatMap((film) => [film.video, film.poster]),
       ...gardenContent.credits.flatMap((credit) => (credit.links ?? []).map((link) => link.href)),
     ].filter((file) => file && file.startsWith('/'));
@@ -71,8 +78,11 @@ describe('后花园', () => {
     renderGarden();
 
     const caseStudy = screen.getByRole('article', { name: '碧山' });
-    expect(within(caseStudy).getByRole('img')).toHaveAttribute('src', '/portfolio/garden/bishan-yard.jpg');
+    expect(within(caseStudy).getByRole('img')).toHaveAttribute('src', '/portfolio/garden/bishan-yard-800.webp');
     expect(within(caseStudy).getByText(/阿粟进不去，饭也做不成/)).toBeInTheDocument();
+    const firstImage = within(screen.getByRole('article', { name: '鹅羽鮨' })).getByRole('img');
+    expect(firstImage).toHaveAttribute('loading', 'eager');
+    expect(firstImage).toHaveAttribute('fetchpriority', 'high');
   });
 
   test('三部短片可以直接播放，标出无声节选', () => {

@@ -1,4 +1,7 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+
+// 花园窄屏时改为单列，桌面显示左栏截图。
+const featuredImageSizes = '(max-width: 640px) calc(100vw - 30px), (max-width: 1000px) calc(100vw - 48px), (max-width: 1248px) calc(51.923vw - 47.77px), 600px';
 
 function GardenPlayLink({ game, className = 'portfolio-garden__play' }) {
   return (
@@ -10,14 +13,28 @@ function GardenPlayLink({ game, className = 'portfolio-garden__play' }) {
 }
 
 function GardenFilm({ film }) {
+  const videoRef = useRef(null);
+  const [posterReady, setPosterReady] = useState(() => typeof IntersectionObserver === 'undefined');
+
+  useEffect(() => {
+    if (posterReady) return undefined;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setPosterReady(true);
+    }, { rootMargin: '240px 0px' });
+    observer.observe(videoRef.current);
+    return () => observer.disconnect();
+  }, [posterReady]);
+
   return (
     <article className={film.landscape ? 'portfolio-garden-film portfolio-garden-film--landscape' : 'portfolio-garden-film'}>
       <video
+        ref={videoRef}
         className="portfolio-garden-film__video"
         controls
         playsInline
         preload="none"
-        poster={film.poster}
+        poster={posterReady ? film.poster : undefined}
         aria-label={`《${film.title}》${film.meta}，${film.posterAlt}`}
       >
         <source src={film.video} type="video/mp4" />
@@ -31,12 +48,20 @@ function GardenFilm({ film }) {
   );
 }
 
-function GardenFeaturedGame({ game }) {
+function GardenFeaturedGame({ game, priority = false }) {
   const headingId = `garden-${game.id}-title`;
   return (
     <article id={game.id} className="portfolio-garden-lead" aria-labelledby={headingId}>
       <figure className="portfolio-garden-lead__shot">
-        <img src={game.image.src} alt={game.image.alt} loading="lazy" />
+        <img
+          src={game.image.src}
+          srcSet={game.image.srcSet}
+          sizes={featuredImageSizes}
+          alt={game.image.alt}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          decoding="async"
+        />
         {game.caption && <figcaption className="portfolio-garden__meta">{game.caption}</figcaption>}
       </figure>
 
@@ -76,7 +101,7 @@ function PortfolioGardenSection({ garden }) {
         <small>{masthead.lead}</small>
       </div>
 
-      <GardenFeaturedGame game={headline} />
+      <GardenFeaturedGame game={headline} priority />
       <GardenFeaturedGame game={bishan} />
 
       <h2 className="portfolio-garden__section-title">{garden.gamesTitle}</h2>
@@ -85,11 +110,11 @@ function PortfolioGardenSection({ garden }) {
           <article key={game.id} className="portfolio-garden-game">
             <div className="portfolio-garden-game__shots">
               <figure className="portfolio-garden-game__device">
-                <img src={game.image.src} alt={game.image.alt} loading="lazy" />
+                <img src={game.image.src} srcSet={game.image.srcSet} alt={game.image.alt} loading="lazy" decoding="async" />
               </figure>
               {game.extra && (
                 <figure className="portfolio-garden-game__extra">
-                  <img src={game.extra.src} alt={game.extra.alt} loading="lazy" />
+                  <img src={game.extra.src} srcSet={game.extra.srcSet} alt={game.extra.alt} loading="lazy" decoding="async" />
                   <figcaption>{game.extra.caption}</figcaption>
                 </figure>
               )}

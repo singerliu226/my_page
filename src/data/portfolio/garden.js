@@ -22,7 +22,7 @@ export const gardenContent = {
     ],
     play: { href: '/play/eyuzu/index.html', label: '进店坐坐', note: '约 0.4 MB' },
     image: {
-      src: '/portfolio/garden/eyu-store.jpg',
+      src: '/portfolio/garden/eyu-store-800.webp', srcSet: '/portfolio/garden/eyu-store-480.webp 480w, /portfolio/garden/eyu-store-800.webp 800w, /portfolio/garden/eyu-store-1200.webp 1200w',
       alt: '《鹅羽鮨》单机版里，企鹅围坐在吧台和餐桌旁吃寿司',
     },
   },
@@ -39,7 +39,7 @@ export const gardenContent = {
       { label: '改法', text: '后来我加了个条件，阿粟得先走到灶台前才能开火。再堵门试，阿粟进不去，饭也做不成。' },
     ],
     image: {
-      src: '/portfolio/garden/bishan-yard.jpg',
+      src: '/portfolio/garden/bishan-yard-800.webp', srcSet: '/portfolio/garden/bishan-yard-480.webp 480w, /portfolio/garden/bishan-yard-800.webp 800w, /portfolio/garden/bishan-yard-1200.webp 1200w, /portfolio/garden/bishan-yard-1600.webp 1600w',
       alt: '《碧山》里阿公家的瓦屋、自行车、菜地和通往溪边的小路',
     },
     caption: '《碧山》实机画面',
@@ -54,8 +54,8 @@ export const gardenContent = {
       tagline: '亲手做一碗 3D 糖水',
       how: '先挑碗和勺子，再选底料、加配料。淋上奶，撒点装饰，给这碗糖水起个名字，就能保存成品卡了。',
       play: { href: '/play/tongsui/index.html', label: '做一碗', note: '约 21 MB' },
-      image: { src: '/portfolio/garden/tongsui-play.jpg', alt: '《糖水小铺》里放在木桌上的一碗糖水' },
-      extra: { src: '/portfolio/garden/tongsui-card.jpg', alt: '糖水小铺导出的成品卡', caption: '成品卡' },
+      image: { src: '/portfolio/garden/tongsui-play-h250.webp', srcSet: '/portfolio/garden/tongsui-play-h250.webp 1x, /portfolio/garden/tongsui-play-h500.webp 2x', alt: '《糖水小铺》里放在木桌上的一碗糖水' },
+      extra: { src: '/portfolio/garden/tongsui-card-h250.webp', srcSet: '/portfolio/garden/tongsui-card-h250.webp 1x, /portfolio/garden/tongsui-card-h500.webp 2x', alt: '糖水小铺导出的成品卡', caption: '成品卡' },
     },
     {
       id: 'kitchen',
@@ -63,7 +63,7 @@ export const gardenContent = {
       tagline: '四篮食材随便搭，出餐才知道有多黑暗',
       how: '按顺序从主料、配料、调料和“小灵感”四个篮子里挑，一共选 4 到 11 样。下锅后，鹅老板会给这道菜的正宗度、暗黑度和可食性打分。',
       play: { href: '/play/kitchen/index.html', label: '做一单', note: '约 28 MB，第一次打开要等一会儿' },
-      image: { src: '/portfolio/garden/kitchen-soup.jpg', alt: '《胡闹鹅厨房》出餐卡上的“被全网拉黑的虾米汤”和三项评分' },
+      image: { src: '/portfolio/garden/kitchen-soup-h250.webp', srcSet: '/portfolio/garden/kitchen-soup-h250.webp 1x, /portfolio/garden/kitchen-soup-h500.webp 2x', alt: '《胡闹鹅厨房》出餐卡上的“被全网拉黑的虾米汤”和三项评分' },
     },
     {
       id: 'luck',
@@ -71,8 +71,8 @@ export const gardenContent = {
       tagline: '拿这板霉豆腐出出气',
       how: '沿虚线划六刀，把一板霉豆腐切成 16 块。按住一块往外拖，松手就甩走了。清空一板可以再来一板，也可以收工领一张小票。',
       play: { href: '/play/luck/index.html', label: '切一板', note: '约 7 MB' },
-      image: { src: '/portfolio/garden/luck-cut.jpg', alt: '《鹅来切霉运》里一板等着切开的霉豆腐' },
-      extra: { src: '/portfolio/garden/luck-poster.jpg', alt: '鹅来切霉运的收工小票', caption: '收工小票' },
+      image: { src: '/portfolio/garden/luck-cut-h250.webp', srcSet: '/portfolio/garden/luck-cut-h250.webp 1x, /portfolio/garden/luck-cut-h500.webp 2x', alt: '《鹅来切霉运》里一板等着切开的霉豆腐' },
+      extra: { src: '/portfolio/garden/luck-poster-h250.webp', srcSet: '/portfolio/garden/luck-poster-h250.webp 1x, /portfolio/garden/luck-poster-h500.webp 2x', alt: '鹅来切霉运的收工小票', caption: '收工小票' },
     },
   ],
 
@@ -85,7 +85,7 @@ export const gardenContent = {
       meta: '剧情动画 · 1 分 55 秒',
       summary: '五位同事想给马维斯一个生日惊喜，结果音乐放早了，蛋糕也压坏了。我写了剧本和分镜，挑好镜头后再剪辑。看完初剪才发现，没读过剧本的人可能看不懂这场误会，我又补了几处提示。',
       video: '/media/guo-shengri.mp4',
-      poster: '/media/guo-shengri.jpg',
+      poster: '/media/guo-shengri.webp',
       posterAlt: '六个戴围巾的角色围在蛋糕旁',
     },
     {
@@ -94,7 +94,7 @@ export const gardenContent = {
       meta: '像素闯关式产品短片 · 2 分 12 秒',
       summary: '文件误删了，电脑又卡住了，偏偏这时候还断了网。小企鹅碰到的这些麻烦，来自我在小红书收回的 51 份问卷和 5 次访谈。我整理出 29 条有效反馈，挑了几个场景写成游戏关卡，让 Marvis 来帮忙。',
       video: '/media/hey-marvis.mp4',
-      poster: '/media/hey-marvis.jpg',
+      poster: '/media/hey-marvis.webp',
       posterAlt: '小企鹅站在书桌上喊“Hey, Marvis!”',
     },
     {
@@ -103,7 +103,7 @@ export const gardenContent = {
       meta: '古今对话音乐短片 · 12 秒无声节选',
       summary: '古人和现代人坐在同一个小剧场里，聊工作变了、自己的脸被人冒用这些事。我写了剧本和歌词，也负责剪辑。原先想让台上的人轮流唱，可 AI 总把声音配错人。后来就让同一个人在画外唱，台上的人用动作交流。',
       video: '/media/zhe-yi-nian-excerpt.mp4',
-      poster: '/media/zhe-yi-nian.jpg',
+      poster: '/media/zhe-yi-nian.webp',
       posterAlt: '古人与现代人在舞台上看同一份文件',
       landscape: true,
     },
