@@ -55,20 +55,42 @@
   border-bottom: 1px solid var(--news-ink);
 }
 
+.portfolio-page--newsroom .portfolio-garden-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.portfolio-page--newsroom .portfolio-garden-preview__base,
+.portfolio-page--newsroom .portfolio-garden-preview__sharp {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-page--newsroom .portfolio-garden-preview__sharp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  visibility: hidden;
+}
+
+.portfolio-page--newsroom .portfolio-garden-preview__sharp.is-ready { visibility: visible; }
+.portfolio-page--newsroom .portfolio-garden-lead__shot .portfolio-garden-preview__base { position: absolute; inset: 0; width: 100%; }
+
 .portfolio-page--newsroom .portfolio-garden-lead__shot { margin: 0; }
 .portfolio-page--newsroom .portfolio-garden-lead + .portfolio-garden-lead { border-top: 0; }
 .portfolio-page--newsroom .portfolio-garden-lead__shot figcaption { margin-top: 8px; }
-.portfolio-page--newsroom .portfolio-garden-lead__shot img {
+.portfolio-page--newsroom .portfolio-garden-lead__shot .portfolio-garden-preview {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1280 / 800;
   border: 1px solid var(--news-ink);
   background: #14122a;
-  object-fit: cover;
 }
 
-.portfolio-page--newsroom #bishan .portfolio-garden-lead__shot img { aspect-ratio: 16 / 9; }
+.portfolio-page--newsroom #bishan .portfolio-garden-lead__shot .portfolio-garden-preview { aspect-ratio: 16 / 9; }
 
 .portfolio-page--newsroom .portfolio-garden-game__extra figcaption {
   margin-top: 8px;
@@ -200,7 +222,7 @@
 }
 
 .portfolio-page--newsroom .portfolio-garden-game__shots figure { height: 100%; margin: 0; }
-.portfolio-page--newsroom .portfolio-garden-game__shots img {
+.portfolio-page--newsroom .portfolio-garden-game__shots .portfolio-garden-preview {
   display: block;
   width: auto;
   height: 100%;
@@ -208,9 +230,9 @@
   background: var(--news-white);
 }
 
-.portfolio-page--newsroom .portfolio-garden-game__device img { border-color: var(--news-ink); border-radius: 12px; }
+.portfolio-page--newsroom .portfolio-garden-game__device .portfolio-garden-preview { border-color: var(--news-ink); border-radius: 12px; }
 .portfolio-page--newsroom .portfolio-garden-game__extra { display: flex; flex-direction: column; }
-.portfolio-page--newsroom .portfolio-garden-game__extra img { height: calc(100% - 26px); }
+.portfolio-page--newsroom .portfolio-garden-game__extra .portfolio-garden-preview { height: calc(100% - 26px); }
 
 .portfolio-page--newsroom .portfolio-garden-game h3 {
   margin: 0;

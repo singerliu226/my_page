@@ -78,9 +78,14 @@ describe('后花园', () => {
     renderGarden();
 
     const caseStudy = screen.getByRole('article', { name: '碧山' });
-    expect(within(caseStudy).getByRole('img')).toHaveAttribute('src', '/portfolio/garden/bishan-yard-800.webp');
+    expect(within(caseStudy).getByRole('img')).toHaveAttribute('src', expect.stringMatching(/^data:image\/jpeg;base64,/));
+    const sharp = caseStudy.querySelector('.portfolio-garden-preview__sharp');
+    expect(sharp).toHaveAttribute('src', '/portfolio/garden/bishan-yard-800.webp');
+    fireEvent.error(sharp);
+    expect(sharp).not.toHaveClass('is-ready');
+    expect(within(caseStudy).getByRole('img')).toHaveAttribute('src', expect.stringMatching(/^data:image\/jpeg;base64,/));
     expect(within(caseStudy).getByText(/阿粟进不去，饭也做不成/)).toBeInTheDocument();
-    const firstImage = within(screen.getByRole('article', { name: '鹅羽鮨' })).getByRole('img');
+    const firstImage = screen.getByRole('article', { name: '鹅羽鮨' }).querySelector('.portfolio-garden-preview__sharp');
     expect(firstImage).toHaveAttribute('loading', 'eager');
     expect(firstImage).toHaveAttribute('fetchpriority', 'high');
   });
@@ -93,7 +98,7 @@ describe('后花园', () => {
     films.forEach((film) => {
       expect(film).toHaveAttribute('controls');
       expect(film).toHaveAttribute('preload', 'none');
-      expect(film).toHaveAttribute('poster');
+      expect(film).toHaveAttribute('poster', expect.stringMatching(/^data:image\/jpeg;base64,/));
     });
     expect(document.querySelector('video source[src="/media/hey-marvis-web.mp4"]')).not.toBeNull();
     expect(document.querySelector('video source[src="/media/guo-shengri-web.mp4"]')).not.toBeNull();
