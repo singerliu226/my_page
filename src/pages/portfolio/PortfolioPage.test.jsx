@@ -21,11 +21,12 @@ describe('Portfolio 首页招聘入口', () => {
       name: '我是个挺喜欢折腾的人。',
     })).toBeInTheDocument();
     expect(screen.getByText('刘唱')).toBeInTheDocument();
-    expect(screen.getByText('AI 产品实习生｜复旦大学新闻与传播硕士（2027 届）')).toBeInTheDocument();
+    expect(screen.getByText('AI 产品经理｜复旦大学新闻与传播硕士')).toBeInTheDocument();
     expect(screen.getByText('上海')).toBeInTheDocument();
-    expect(screen.getByText('2026 年 12 月下旬到岗，每周 4 天，连续 3–6 个月')).toBeInTheDocument();
-    expect(screen.getByText(/找不到顺手的工具/)).toBeInTheDocument();
-    expect(screen.getByText(/喜欢听人讲自己的经历/)).toBeInTheDocument();
+    expect(screen.getByText('2027 届校招')).toBeInTheDocument();
+    expect(screen.queryByText(/到岗|每周 4 天|连续实习|AI 产品实习生/)).not.toBeInTheDocument();
+    expect(screen.getByText(/不知道自己的答案该怎么改/)).toBeInTheDocument();
+    expect(screen.getByText(/只读到了第二稿/)).toBeInTheDocument();
     expect(screen.queryByLabelText('AI 产品能力链路')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('代表项目')).not.toBeInTheDocument();
     expect(screen.queryByText('代表项目')).not.toBeInTheDocument();
@@ -47,8 +48,10 @@ describe('Portfolio 首页招聘入口', () => {
   test('首页简要介绍近况，保留简历下载', () => {
     renderPortfolioPage();
 
-    expect(screen.getByRole('link', { name: '下载完整简历' })).toHaveAttribute('href', '/resume/liuchang-resume.pdf');
-    expect(screen.getByText('我在盛大实习，做心理健康方向的 AI 产品。最近也在腾讯鹅创营做游戏和短片。')).toBeInTheDocument();
+    const resume = screen.getByRole('link', { name: '下载产品简历' });
+    expect(resume).toHaveAttribute('href', '/resume/liuchang-resume.pdf');
+    expect(resume).toHaveAttribute('download', '刘唱-复旦大学-2027届-AI产品经理-上海.pdf');
+    expect(screen.getByText(/两位专家分别打了 3 分和 6 分/)).toBeInTheDocument();
     expect(screen.queryByText(/三轮对照实验|长板效应|积分消耗/)).not.toBeInTheDocument();
   });
 });

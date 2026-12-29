@@ -72,13 +72,17 @@ describe('Portfolio 详情页回退入口', () => {
     unmount();
 
     renderDetailPage(<PortfolioContactPage />);
+    expect(screen.getByText(/参加 2027 届校招/)).toBeInTheDocument();
+    expect(screen.queryByText(/到岗|每周 4 天|实习时间/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /AI 产品经理简历/ }))
+      .toHaveAttribute('href', '/resume/liuchang-resume.pdf');
     expect(screen.getByRole('link', { name: /返回首页/i })).toHaveAttribute('href', '/');
   });
 
   test('项目页保留代表项目与其他项目入口', () => {
     renderDetailPage(<PortfolioWorksPage />);
 
-    expect(screen.getByText(/能试用的，我把入口放在了截图上/)).toBeInTheDocument();
+    expect(screen.getByText(/看产品界面或试用原型/)).toBeInTheDocument();
     expect(screen.getAllByText('新传 Mind').length).toBeGreaterThan(0);
     expect(screen.getByText('灵溪大院')).toBeInTheDocument();
     expect(screen.getByText('火炬智库 · 董事长数字分身')).toBeInTheDocument();
@@ -89,7 +93,9 @@ describe('Portfolio 详情页回退入口', () => {
     expect(screen.getByRole('link', { name: '查看 论文盾' }))
       .toHaveAttribute('href', 'https://aigctest.zeabur.app/');
     expect(screen.getByRole('link', { name: '查看 新传 Mind' }))
-      .toHaveAttribute('href', 'https://yiqieshunli.zeabur.app/');
+      .toHaveAttribute('href', '/portfolio/covers/xinchuang-mind-assistant.png');
+    expect(screen.getByRole('link', { name: '查看 新传 Mind' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByText(/600 份回答写成 60 份/)).toBeInTheDocument();
   });
 
   test('项目说明写清分工，并为不同作品提供对应的小标题', () => {

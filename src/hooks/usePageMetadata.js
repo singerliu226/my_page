@@ -1,4 +1,7 @@
-import { useEffect } from 'react';
+import { createContext, useContext, useEffect } from 'react';
+
+// 翻页时的两张临时页面只负责显示，不写入浏览器标题和摘要。
+export const PagePreviewContext = createContext(false);
 
 /**
  * @fileoverview 页面元信息管理 Hook。
@@ -14,7 +17,10 @@ import { useEffect } from 'react';
  * @param {string} options.description - 页面描述
  */
 function usePageMetadata({ title, description }) {
+  const isPreview = useContext(PagePreviewContext);
   useEffect(() => {
+    if (isPreview) return undefined;
+
     const previousTitle = document.title;
     let metaDescription = document.querySelector('meta[name="description"]');
     const previousDescription = metaDescription?.getAttribute('content') ?? '';
@@ -32,7 +38,7 @@ function usePageMetadata({ title, description }) {
       document.title = previousTitle;
       metaDescription?.setAttribute('content', previousDescription);
     };
-  }, [description, title]);
+  }, [description, title, isPreview]);
 }
 
 export default usePageMetadata;

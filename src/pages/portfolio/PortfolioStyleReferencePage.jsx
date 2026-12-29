@@ -199,14 +199,14 @@ function PortfolioStyleReferencePage() {
       <section className="style-ref-hero" aria-label="个人介绍">
         <div className="style-ref-hero__inner">
           <div className="style-ref-hero__copy sr-reveal">
-            <p className="style-ref-kicker">AI Product Intern / Shanghai</p>
+            <p className="style-ref-kicker">AI Product Manager / Shanghai</p>
             <h1>我是刘唱，在复旦读新闻与传播。</h1>
             <p className="style-ref-lede">
               读研期间，我做了三段 AI 产品实习，也给备考新闻传播专业的同学做了个练题工具，叫「新传 Mind」。
             </p>
             <div className="style-ref-memory" aria-label="在校与求职信息">
-              <span>2027 届硕士</span>
-              <span>AI 产品实习</span>
+              <span>2027 届校招</span>
+              <span>AI 产品经理</span>
               <span>上海</span>
             </div>
           </div>
@@ -374,7 +374,7 @@ function PortfolioStyleReferencePage() {
           <a href="mailto:singer226@163.com">singer226@163.com</a>
           <a href="tel:15202171290">152 0217 1290</a>
           <a href="https://github.com/singerliu226" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="/resume/liuchang-resume.pdf" target="_blank" rel="noreferrer">下载简历</a>
+          <a href="/resume/liuchang-resume.pdf" target="_blank" rel="noreferrer">查看产品简历</a>
         </div>
       </section>
     </main>

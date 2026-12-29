@@ -15,14 +15,13 @@ export const portfolioHomeTabs = portfolioNavItems;
 
 export const portfolioContent = {
   hero: {
-    eyebrow: 'AI PRODUCT PORTFOLIO · 2026',
+    eyebrow: '2027 届校招 · 上海',
     name: '刘唱',
-    identity: 'AI 产品实习生｜复旦大学新闻与传播硕士（2027 届）',
-    summaryLabel: '个人总结',
+    identity: 'AI 产品经理｜复旦大学新闻与传播硕士',
     headline: '我是个挺喜欢折腾的人。',
     summaryLines: [
-      '有时候找不到顺手的工具，我就干脆自己做一个。做完发现别人也用得上，我会特别有成就感。',
-      '我也喜欢听人讲自己的经历。做采访也好，做产品也好，我常常想多问一句，“当时你为什么会这么选？”',
+      '和 30 多位考研的同学聊过后，我发现不少人看得懂范文，却不知道自己的答案该怎么改。我做了新传 Mind，让 AI 对着他们写的答案提建议。',
+      '有一次，我想看看 AI 能不能说出第二稿改对了什么。屏幕上明明有两份答案，我去查了模型实际收到的材料，才发现它只读到了第二稿。',
     ],
     portrait: {
       src: '/profile/liuchang-portrait.jpg',
@@ -31,16 +30,16 @@ export const portfolioContent = {
     },
     archive: {
       code: '求职方向',
-      label: 'AI 产品实习生',
+      label: 'AI 产品经理',
     },
-    briefKicker: '当前实践',
-    briefCopy: '我在盛大实习，做心理健康方向的 AI 产品。最近也在腾讯鹅创营做游戏和短片。',
+    briefKicker: '在盛大做产品评测',
+    briefCopy: '同一段会谈，两位专家分别打了 3 分和 6 分。和他们聊过后，我建议取消平台强制封顶的评分规则，团队采纳了。',
     actions: [
       { label: '看我做的项目', href: '/works', type: 'primary', arrow: '→' },
-      { label: '下载完整简历', href: '/resume/liuchang-resume.pdf', type: 'secondary', external: true },
+      { label: '下载产品简历', href: '/resume/liuchang-resume.pdf', type: 'secondary', external: true, download: '刘唱-复旦大学-2027届-AI产品经理-上海.pdf' },
     ],
     quickFacts: [
-      { label: '实习时间', value: '2026 年 12 月下旬到岗，每周 4 天，连续 3–6 个月' },
+      { label: '求职类型', value: '2027 届校招' },
       { label: '意向城市', value: '上海' },
     ],
     timeline: [
@@ -109,7 +108,6 @@ export const portfolioContent = {
     title: '新传 Mind',
     subtitle: '新闻传播考研工具',
     cover: '/portfolio/covers/xinchuang-mind-assistant.png',
-    liveHref: 'https://yiqieshunli.zeabur.app/',
     screenshots: [
       {
         src: '/portfolio/covers/xinchuang-mind-assistant.png',
@@ -242,7 +240,7 @@ export const portfolioContent = {
       summary: '我负责 AI 陪伴社区「灵溪大院」的产品设计和原型开发。五位街坊各有各的作息，什么时候会主动找人聊天也不一样。',
       highlights: [
         '梳理了 17 款同类产品，深入试用其中 11 款。和团队一起分析了 198 个妈妈账号的 1,393 条小红书笔记。',
-        '参与咨询师陪练平台的需求讨论。我独立评估了 6 个陪练案例，再对照两位认知行为疗法（CBT）专家的评分修订标准。心理安全单独检查。',
+        '我独立评估了 6 个陪练案例。两位专家给同一段会谈的“协作”分别打了 3 分和 6 分。我发现只要正反例同时出现，平台就把评分上限锁在 3 分。团队采纳了我的建议，取消硬性上限，把正反例改作评分参考。',
         '团队想知道用户从哪里来，练到哪一步，之后有没有回来。为此，我独立写了运营看板的需求文档，做了原型。我还牵头制定了 17 项内测指标。',
         '维护近 20 个内测群，跟进使用反馈。截至 2026 年 11 月 9 日，约 100 人通过我的邀请注册了陪练平台。',
         '在小红书等平台开设「灵溪实验室」账号，负责珠海教育年会的展台和产品宣讲。团队在现场接触了 200 多位意向用户。',
@@ -298,7 +296,7 @@ export const portfolioContent = {
       highlights: [
         '和 30 多位学生聊过备考经历后，我把查资料、核对答案和练习主观题放进了同一个工具。',
         '整理 64 份资料和 100 所院校的 8,448 道真题，按题型设计答题和批改流程。',
-        '我选了 24 道题，按 6 个维度检查答案。新版本发布前，要经过自动评分和人工复核。',
+        '我选了 24 道题，按 6 个维度检查答案。新版本发布前，要经过自动评分和人工复核。改版后重测错题，同时抽查之前答对的题。',
       ],
     },
     {
@@ -355,37 +353,41 @@ export const portfolioContent = {
   ],
   works: [
     {
-      type: 'external',
+      type: 'internal',
+      kicker: '产品设计与评测',
       title: '新传 Mind',
       subtitle: '新闻传播考研助手',
       identityTag: '独立项目',
       period: '2026.02 — 至今',
       sections: [
         { label: '我的分工', text: '我访谈了 30 多位备考的学生，自己做了产品设计、原型开发和评测。' },
-        { label: '为什么做', text: '我考研时，光是找资料、筛资料就花了不少时间。后来和同学聊，发现手上有了资料，拿到 AI 给的答案，还是得翻回去查一遍。' },
+        { label: '为什么做', text: '看懂范文以后，很多同学还是不知道自己的答案差在哪儿。我让 AI 找出原答案里缺少论据的地方，给出改写建议，学生再回到原题重写。' },
         { label: '答案怎么核对', text: '我把出处放在答案旁边。点开引用就能看教材或讲义的原文，不用再从头找一遍。' },
       ],
-      detail: { label: '主观题怎么练', text: '先自己写一遍，看完批改意见再改。两次答案放在一起，就能看出哪一部分补充了论据，哪一部分还没说清楚。' },
-      highlightsTitle: '题库和评测',
+      detail: { label: '试用后改了什么', text: '我原以为大家会常来练题，内测中用得最多的却是背诵和知识库。有同学说功能太多，无从下手。我把练习和背诵单独列出来，让他们能从对话直接进入。' },
+      highlightsTitle: 'AI 能看出第二稿改对了什么吗？',
       practiceHighlights: [
         '我整理了 64 份资料和 100 所院校的 8,448 道真题，按题型设计答题和批改流程。',
-        '我选了 24 道题，按 6 个维度评估回答。系统先打分，我再复核。这组题用来比较版本，不能据此推算考研能提多少分。',
+        '我选了 24 道题，从 6 个维度比较版本。系统先打分，我再对照讲义和答卷复核。',
+        '测试二稿批改时，页面能对比两次作答，模型收到的却只有第二稿。我另做了一次补测，把材料和两稿给全。它认出了两处修改，又把 600 份回答写成 60 份。',
+        '我把漏传初稿和模型读错数字分开记录。补测验证了问题出在哪儿，正式版本还要用同一份答卷复测。',
       ],
       tech: ['React', 'RAG', '评测集设计', 'AI 学习工具'],
       screenshot: '/portfolio/covers/xinchuang-mind-assistant.png',
       screenshotAlt: '新传 Mind 主动学习伙伴界面',
       mediaFormat: 'portrait',
-      href: 'https://yiqieshunli.zeabur.app/',
-      actionLabel: '在线体验',
+      href: '/portfolio/covers/xinchuang-mind-assistant.png',
+      actionLabel: '查看界面原图',
     },
     {
       type: 'external',
+      kicker: '原型展示',
       title: '灵溪大院',
       subtitle: '给妈妈们做的 AI 陪伴社区原型',
       identityTag: '团队实践',
       period: '2026.07',
       sections: [
-        { label: '我的分工', text: '在盛大实习时，我负责大院的产品设计、原型开发和角色评测。' },
+        { label: '我的分工', text: '我在盛大实习时负责产品设计、原型开发和角色评测。团队最终没有上线这个原型，我把可复用的设计整理给了团队。' },
         { label: '谁住在大院里', text: '搬进大院以后，你会认识五位街坊。可以单独找人说话，也可以看看他们最近在忙些什么。' },
         { label: '什么时候搭话', text: '刚见面就问私事，多少有些唐突。每个街坊都有自己的作息。熟悉程度变了，主动打招呼的时机、愿意聊的话题也会变。' },
       ],
@@ -405,7 +407,7 @@ export const portfolioContent = {
       mediaFormat: 'wide',
       mediaLabel: '试试和街坊聊天',
       href: 'http://47.103.122.202:8799/?invite=lingxi2026',
-      actionLabel: '在线体验',
+      actionLabel: '体验原型',
     },
     {
       type: 'internal',
@@ -605,9 +607,9 @@ export const portfolioContent = {
   ],
   contact: {
     intro:
-      '我在找上海的 AI 产品实习。2026 年 12 月下旬可以到岗，每周 4 天，能连续实习 3–6 个月。',
+      '我在复旦大学读新闻与传播硕士，参加 2027 届校招，希望在上海做 AI 产品经理。',
     coverTitle: 'Contact',
-    primary: { label: '简历 PDF', value: '下载完整简历', href: '/resume/liuchang-resume.pdf' },
+    primary: { label: '2027 届校招 · PDF', value: 'AI 产品经理简历', href: '/resume/liuchang-resume.pdf' },
     channels: [
       { label: 'GitHub', value: 'singerliu226', href: 'https://github.com/singerliu226' },
       { label: '邮箱', value: 'singer226@163.com', href: 'mailto:singer226@163.com' },

@@ -30,13 +30,13 @@ function PortfolioFeaturedProject({ project, sectionId }) {
         <div className="portfolio-featured-project__cover">
           <a
             className="portfolio-featured-project__live-cover"
-            href={project.liveHref}
+            href={activeScreenshot.src}
             target="_blank"
             rel="noreferrer"
-            aria-label={`在线体验 ${project.title}`}
+            aria-label={`查看 ${project.title} 界面原图`}
           >
             <img src={activeScreenshot.src} alt={activeScreenshot.alt} />
-            <span>在线体验 ↗</span>
+            <span>查看界面原图 ↗</span>
           </a>
           <div className="portfolio-featured-project__carousel" role="tablist" aria-label="新传 Mind 产品截图">
             {screenshots.map((screenshot, index) => (
@@ -99,8 +99,8 @@ function PortfolioFeaturedProject({ project, sectionId }) {
               {project.actionLabel}
               <span aria-hidden="true">→</span>
             </Link>
-            <a className="portfolio-featured-project__link portfolio-featured-project__link--live" href={project.liveHref} target="_blank" rel="noreferrer">
-              在线体验
+            <a className="portfolio-featured-project__link portfolio-featured-project__link--live" href={activeScreenshot.src} target="_blank" rel="noreferrer">
+              查看界面原图
               <span aria-hidden="true">↗</span>
             </a>
           </div>

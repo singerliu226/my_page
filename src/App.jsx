@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useLayoutEffect, useRef, useState } from 'react';
 import { PageFlip } from 'page-flip';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { PagePreviewContext } from './hooks/usePageMetadata';
 
 const PortfolioPage = lazy(() => import('./pages/portfolio/PortfolioPage'));
 const PortfolioExperiencePage = lazy(() => import('./pages/portfolio/PortfolioExperiencePage'));
@@ -87,6 +88,7 @@ function SoftPaperTurn({ children, previous, location }) {
  */
 export function PageTurn({ children, canUsePaper = () => true }) {
   const location = useLocation();
+  const navigationType = useNavigationType();
   const hasRendered = useRef(false);
   const previousLocation = useRef(location);
   const turnId = useRef(0);
@@ -105,6 +107,10 @@ export function PageTurn({ children, canUsePaper = () => true }) {
     turnId.current = id;
     previousLocation.current = location;
 
+    if (navigationType === 'PUSH' && !location.hash && previous.pathname !== location.pathname && window.scrollY > 0) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
     if (!canUsePaper(previous) || !canUsePaper(location)) {
       return undefined;
     }
@@ -116,7 +122,7 @@ export function PageTurn({ children, canUsePaper = () => true }) {
     }, PAGE_TURN_DURATION);
 
     return () => window.clearTimeout(timeout);
-  }, [location.hash, location.key, location.pathname, location.search]);
+  }, [location.hash, location.key, location.pathname, location.search, navigationType]);
 
   return (
     <div
@@ -126,7 +132,9 @@ export function PageTurn({ children, canUsePaper = () => true }) {
     >
       <div className="site-page-turn__content">{renderAtLocation(children, location)}</div>
       {turn && (
-        <SoftPaperTurn children={children} previous={turn.previous} location={location} />
+        <PagePreviewContext.Provider value={true}>
+          <SoftPaperTurn children={children} previous={turn.previous} location={location} />
+        </PagePreviewContext.Provider>
       )}
     </div>
   );

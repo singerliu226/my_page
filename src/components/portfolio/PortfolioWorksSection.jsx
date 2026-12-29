@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 /** 每个项目分别写小标题，配图和正文共用同一个作品链接。 */
 function linkKind(href = '') {
-  if (/^https?:\/\//.test(href) || href.startsWith('/play/')) return 'newTab';
+  if (/^https?:\/\//.test(href) || href.startsWith('/play/') || href.startsWith('/portfolio/covers/')) return 'newTab';
   return href.startsWith('/') ? 'route' : 'plain';
 }
 
@@ -23,7 +23,7 @@ function PortfolioWorksSection({ works }) {
       <div className="portfolio-section__heading">
         <p>作品选 · WORKS</p>
         <h1>项目与作品</h1>
-        <small>这里有我独立做的工具，也有和同事、同学一起做的项目。能试用的，我把入口放在了截图上。</small>
+        <small>我把做产品时碰到的难题和当时的选择写在这里。点开配图，可以看产品界面或试用原型。</small>
       </div>
 
       <div className="portfolio-project-list">

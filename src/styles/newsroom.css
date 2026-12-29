@@ -636,6 +636,8 @@
   .portfolio-page--newsroom .portfolio-hero__summary-block { margin-top: 22px; }
   .portfolio-page--newsroom .portfolio-hero h2 { font-size: clamp(2.15rem, 10vw, 3.3rem); }
   .portfolio-page--newsroom .portfolio-hero__summary { grid-template-columns: 1fr; gap: 8px; }
+  .portfolio-page--newsroom .portfolio-hero__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio-page--newsroom .portfolio-hero__action { justify-content: center; gap: 10px; padding: 0 8px; }
   .portfolio-page--newsroom .portfolio-hero__facts { grid-template-columns: 1fr; }
   .portfolio-page--newsroom .portfolio-capability-rail__heading { grid-template-columns: 1fr; gap: 10px; }
   .portfolio-page--newsroom .portfolio-featured-project__cover { min-height: 320px; }

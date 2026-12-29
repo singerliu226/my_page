@@ -1,6 +1,7 @@
 import React from 'react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import usePageMetadata from './hooks/usePageMetadata';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import App, { PageTurn } from './App';
 
@@ -133,6 +134,34 @@ describe('个人主页路由', () => {
     renderAt('/projects/rednote/collections');
 
     expect(await screen.findByText(/RedNote Collector 真实工具工作区/i)).toBeInTheDocument();
+  });
+
+  test('翻页结束后标题和摘要仍对应当前页', () => {
+    function TestPage({ title }) {
+      usePageMetadata({ title, description: title + '摘要' });
+      return <main>{title}</main>;
+    }
+    vi.useFakeTimers();
+    try {
+      render(
+        <MemoryRouter initialEntries={['/']}>
+          <Link to="/contact">联系我</Link>
+          <PageTurn>
+            <Routes>
+              <Route path="/" element={<TestPage title="首页" />} />
+              <Route path="/contact" element={<TestPage title="校招简历" />} />
+            </Routes>
+          </PageTurn>
+        </MemoryRouter>,
+      );
+      fireEvent.click(screen.getByRole('link', { name: '联系我' }));
+      act(() => vi.advanceTimersByTime(1500));
+      expect(screen.queryByTestId('site-page-turn-paper')).not.toBeInTheDocument();
+      expect(document.title).toBe('校招简历');
+      expect(document.querySelector('meta[name="description"]')).toHaveAttribute('content', '校招简历摘要');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   test('站内路由切换时只在展示层添加翻报纸动效', () => {

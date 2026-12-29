@@ -15,7 +15,6 @@ function PortfolioHero({ hero }) {
           <p className="portfolio-eyebrow">{hero.eyebrow}</p>
           {hero.identity && <p className="portfolio-hero__identity">{hero.identity}</p>}
           <div className="portfolio-hero__summary-block" aria-label="个人简介">
-            <p className="portfolio-hero__summary-label">{hero.summaryLabel ?? '个人总结'}</p>
             <h1>{hero.headline}</h1>
             <div className="portfolio-hero__summary">
               {hero.summaryLines.map((line) => (
@@ -30,7 +29,7 @@ function PortfolioHero({ hero }) {
 
                 if (action.external) {
                   return (
-                    <a key={action.label} className={className} href={action.href} target="_blank" rel="noreferrer">
+                    <a key={action.label} className={className} href={action.href} download={action.download} target="_blank" rel="noreferrer">
                       {action.label}
                       <span aria-hidden="true">{action.arrow ?? '↗'}</span>
                     </a>

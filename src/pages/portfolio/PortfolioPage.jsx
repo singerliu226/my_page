@@ -19,8 +19,8 @@ import '../../styles/newsroom.css';
  */
 function PortfolioPage() {
   usePageMetadata({
-    title: '刘唱 | AI 产品实习生 · 复旦大学 2027 届',
-    description: '刘唱，复旦大学新闻与传播硕士，2027 届。三段 AI 产品实习经历，独立开发新传 Mind。2026 年 12 月下旬可在上海到岗，每周 4 天，可连续实习 3–6 个月。',
+    title: '刘唱 | AI 产品经理 · 复旦大学 2027 届校招 · 上海',
+    description: '刘唱，复旦大学新闻与传播硕士，2027 届校招，求职方向为上海的 AI 产品经理。独立开发新传 Mind，在盛大、FuturX 和界面财联社参与 AI 产品设计与评测。',
   });
 
   return (
