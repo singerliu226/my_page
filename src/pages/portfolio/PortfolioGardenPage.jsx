@@ -9,11 +9,11 @@ import '../../styles/portfolio.css';
 import '../../styles/newsroom.css';
 import '../../styles/garden.css';
 
-/** 后花园收录鹅创营的小游戏和短片。 */
+/** 后花园收录鹅创营的小游戏、漫画手记和短片。 */
 function PortfolioGardenPage() {
   usePageMetadata({
     title: '后花园 | 刘唱',
-    description: '刘唱在鹅创营做的游戏和短片。可以试玩《鹅羽鮨》单机版、《碧山》等五款游戏，看动画《过生日》和产品短片《Hey, Marvis》，以及音乐短片《这一年》的无声节选。',
+    description: '刘唱在鹅创营的作品。试玩《鹅羽鮨》《碧山》等五款游戏，读《值周驿站》漫画手记，看动画《过生日》、产品短片《Hey, Marvis》和音乐短片《这一年》的无声节选。',
   });
 
   return (

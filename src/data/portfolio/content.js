@@ -426,7 +426,7 @@ export const portfolioContent = {
       highlightsTitle: '后来怎么改的',
       practiceHighlights: [
         '大家还是习惯在群里报进度，我就照着群消息补记，看板主要用来查排期和找文件。',
-        '值周结束后，我把这周的分工、发布时间和成品整理好，交给下一组。',
+        '六家店的作品散在群聊里。我按开店顺序写了《值周驿站》的分镜，把游戏入口放进漫画。读到哪家店，就能进去玩。',
       ],
       tech: ['活动策划', '团队协作', 'WorkBuddy'],
       screenshot: '/portfolio/covers/goose-week.jpg',

@@ -193,6 +193,24 @@
   line-height: 1.8;
 }
 
+.portfolio-page--newsroom .portfolio-garden-comic .portfolio-garden__section-lead {
+  max-width: none;
+  color: var(--news-ink);
+  font-size: 16px;
+}
+
+@media (min-width: 920px) {
+  .portfolio-page--newsroom .portfolio-garden-comic {
+    display: grid;
+    grid-template-columns: 1fr 1.18fr;
+    column-gap: 4%;
+  }
+
+  .portfolio-page--newsroom .portfolio-garden-comic h2 {
+    grid-column: 1 / -1;
+  }
+}
+
 /* 三个单机小游戏 */
 .portfolio-page--newsroom .portfolio-garden-games {
   display: grid;

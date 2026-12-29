@@ -16,6 +16,14 @@ function renderGarden() {
 }
 
 describe('后花园', () => {
+  test('小游戏之后展示漫画创作手记，不公开内部工作资料', () => {
+    renderGarden();
+    const notes = screen.getByRole('region', { name: '《值周驿站》漫画手记' });
+    expect(notes).toHaveTextContent('10 章、40 格');
+    expect(notes).toHaveTextContent('《我们这条街》');
+    expect(notes.querySelector('a, iframe')).toBeNull();
+  });
+
   test('五款游戏都有直接跳转的试玩链接', () => {
     renderGarden();
 

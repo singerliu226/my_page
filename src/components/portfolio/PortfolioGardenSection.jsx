@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 // 花园窄屏时改为单列，桌面显示左栏截图。
 const featuredImageSizes = '(max-width: 640px) calc(100vw - 30px), (max-width: 1000px) calc(100vw - 48px), (max-width: 1248px) calc(51.923vw - 47.77px), 600px';
@@ -103,6 +103,12 @@ function GardenFeaturedGame({ game, priority = false }) {
 
 function PortfolioGardenSection({ garden }) {
   const { masthead, headline, bishan, games, films, neighbor, credits } = garden;
+  const comicNotes = useRef(null);
+
+  useEffect(() => {
+    if (window.location.hash !== '#comic-notes') return;
+    comicNotes.current?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }, []);
 
   return (
     <section id="garden" className="portfolio-section portfolio-garden" aria-label="后花园">
@@ -140,6 +146,13 @@ function PortfolioGardenSection({ garden }) {
           </article>
         ))}
       </div>
+
+      <section id="comic-notes" ref={comicNotes} aria-labelledby="comic-title" className="portfolio-garden-comic">
+        <h2 className="portfolio-garden__section-title" id="comic-title">{garden.comic.title}</h2>
+        {garden.comic.paragraphs.map((paragraph) => (
+          <p className="portfolio-garden__section-lead" key={paragraph}>{paragraph}</p>
+        ))}
+      </section>
 
       <h2 className="portfolio-garden__section-title">{garden.filmsTitle}</h2>
       <p className="portfolio-garden__section-lead">{garden.filmsLead}</p>
